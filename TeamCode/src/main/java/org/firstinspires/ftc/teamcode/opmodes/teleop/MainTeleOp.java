@@ -34,7 +34,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Power;
  *
  * Loop speed (11/29): fast reads are on (Power.useFastReads(): all encoder and switch readings of a hub in one go), so
  * the robot reacts to buttons sooner. "Loop time" on the screen shows how long one loop takes (lower = quicker reactions).
- * The launcher's "Speed graph" shows the flywheel speed over the last 3 seconds.
+ * The launcher's "Speed error graph" shows how far the flywheel speed was from its target over the last 3 seconds.
  */
 public abstract class MainTeleOp extends LinearOpMode {
 

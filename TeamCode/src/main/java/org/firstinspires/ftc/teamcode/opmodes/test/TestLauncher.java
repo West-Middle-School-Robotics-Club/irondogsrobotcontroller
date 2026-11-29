@@ -40,7 +40,7 @@ import java.util.Arrays;
  *   HOLD Left Bumper    SHOOT: trigger servo to FIRE AND intake + water wheel ON, so the balls are fed in.
  *                       Let go = trigger back to REST, intake back to what X set. Also measures the shot ("Last shot")
  *   HOLD R2 (right trigger), VELOCITY mode only: SLOW STEP, the flywheel holds Launcher.SLOW_STEP_RPM (500) instead
- *                       of the target. Let go = back to the target. Watch the "Speed graph" (hard braking, see Launcher)
+ *                       of the target. Let go = back to the target. Watch the "Speed error graph" (hard braking, see Launcher)
  *   POWER mode (starts at Launcher.DEFAULT_SPIN_POWER, the power Main TeleOp uses):
  *     Dpad UP / DOWN or R2 / L2   test power +/- POWER_STEP (2.5%)
  *     Y                           100% power
@@ -72,7 +72,8 @@ import java.util.Arrays;
  * Loop speed (11/29): the trigger gate is handled FIRST in each loop, the gains are only sent to the hub when they change,
  * and fast reads are on (Power.useFastReads()), so LB opens the gate as soon as possible. "Loop time" shows how long one
  * loop takes. The rest of the delay is the servo itself travelling from REST to FIRE (less travel = quicker).
- * "Speed graph" = the flywheel speed over the last 3 seconds (newest bar on the right).
+ * "Speed error graph" = speed minus target over the last 3 seconds (newest bar on the right; middle = on target,
+ * lower = too slow). VELOCITY mode while spinning only: POWER mode has no target.
  *
  * Speed stuck at 0? Check the flywheel's encoder cable (11/25: the cables' pinout was wrong). Don't use VELOCITY
  * mode until the speed reads right: with no encoder, the hub thinks the flywheel is stopped and pushes it at FULL power.
@@ -349,7 +350,11 @@ public class TestLauncher extends LinearOpMode {
             telemetry.addData("Intake + water wheel", intakeOn ? "ON (feeding)"
                     : gamepad1.left_bumper ? "ON while shooting (LB)" : "off   (X to start, or hold LB to shoot)");
             telemetry.addData("Speed", "%.0f RPM", speed);
-            launcher.addSpeedGraph(telemetry);
+            // The speed being held: only in VELOCITY mode while spinning (this test drives the motor itself, so it
+            // tells the graph its target). 0 = no target (POWER mode or stopped): no error graph.
+            double graphTarget = velocityMode && isSpinning && directMotor != null
+                    ? (slowStep ? Launcher.SLOW_STEP_RPM : targetRpm) : 0.0;
+            launcher.addSpeedGraph(telemetry, graphTarget);
             telemetry.addData("Loop time", "%.0f ms", loopMs);
             if (directMotor != null) {
                 // Not changing when you turn the flywheel BY HAND (motor off)? The hub gets nothing from the encoder:
@@ -361,7 +366,8 @@ public class TestLauncher extends LinearOpMode {
                 boolean slowNow = slowStep && isSpinning;
                 double holding = slowNow ? Launcher.SLOW_STEP_RPM : targetRpm;
                 telemetry.addData("Target", "%.0f RPM%s", holding, slowNow ? "  (SLOW STEP, R2 held)" : "");
-                telemetry.addData("Speed error", "%.0f RPM", holding - speed);
+                // speed - target, the same as the graph: - = too slow, + = too fast
+                telemetry.addData("Speed error", "%+.0f RPM  (- = too slow)", speed - holding);
                 telemetry.addData("PIDF", gainText());
                 telemetry.addData("Changing", "%s, step %s", GAIN_NAMES[pickedGain], trim(GAIN_STEPS[stepIndex]));
             } else {

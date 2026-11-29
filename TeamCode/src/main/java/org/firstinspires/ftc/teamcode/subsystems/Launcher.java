@@ -42,8 +42,8 @@ public class Launcher {
     // Trigger (gate) servo positions (0.0 to 1.0). REST blocks the ball path, FIRE opens it.
     // TODO(#5): find these with "Launcher Test" (hold left bumper = FIRE).
     // Note 11/6: changed firing position to move farther back
-    public static final double TRIGGER_REST_POSITION = 0.0;
-    public static final double TRIGGER_FIRE_POSITION = 1.0;
+    public static final double TRIGGER_REST_POSITION = 0.1;
+    public static final double TRIGGER_FIRE_POSITION = 0.8;
 
     // Flywheel power (0 to 1), decision 032. TODO(#5): tune with "Launcher Test" and a hit-rate test.
     public static final double DEFAULT_SPIN_POWER = 0.67;
@@ -88,11 +88,13 @@ public class Launcher {
     // the motor BACKWARDS (hard braking), unlike stop(), which only cuts the power and lets it coast.
     public static final double SLOW_STEP_RPM = 500.0;
 
-    // Speed graph on the Driver Station (addSpeedGraph): one bar per GRAPH_SAMPLE_S, GRAPH_SAMPLES bars,
-    // so the line shows the last GRAPH_SAMPLES x GRAPH_SAMPLE_S seconds (30 x 0.1 = 3 s). Newest bar on the right.
+    // Speed ERROR graph on the Driver Station (addSpeedGraph): speed minus target, one bar per GRAPH_SAMPLE_S,
+    // GRAPH_SAMPLES bars, so the line shows the last GRAPH_SAMPLES x GRAPH_SAMPLE_S seconds (30 x 0.1 = 3 s).
+    // Newest bar on the right. Middle = on target, lower = too slow.
     public static final int GRAPH_SAMPLES = 30;
     public static final double GRAPH_SAMPLE_S = 0.1;
-    // The graph is at least this many RPM tall, so the small speed jitter (about 40 RPM) doesn't look like big jumps.
+    // The graph is at least this many RPM tall (half above 0, half below), so the small speed jitter (about 40 RPM)
+    // doesn't look like big jumps.
     public static final double GRAPH_MIN_SPAN_RPM = 300.0;
 
     private final DcMotorEx launcherMotor;
@@ -104,8 +106,9 @@ public class Launcher {
     // The motor's run mode, remembered here so we don't ask the hub every loop (each question takes a few ms)
     private DcMotor.RunMode motorMode = DcMotor.RunMode.RUN_WITHOUT_ENCODER;
 
-    // Speed graph: the last GRAPH_SAMPLES speeds, oldest first once full (a ring: graphNext is where the next one goes)
-    private final double[] graphRpm = new double[GRAPH_SAMPLES];
+    // Speed error graph: the last GRAPH_SAMPLES errors (speed - target), oldest first once full (a ring: graphNext is
+    // where the next one goes)
+    private final double[] graphError = new double[GRAPH_SAMPLES];
     private int graphCount = 0;
     private int graphNext = 0;
     private final ElapsedTime graphTimer = new ElapsedTime();
@@ -297,45 +300,59 @@ public class Launcher {
         }
     }
 
-    /**
-     * A live graph of the flywheel speed on the Driver Station: one line of bars, the newest on the RIGHT, covering the
-     * last GRAPH_SAMPLES x GRAPH_SAMPLE_S seconds. Taller bar = faster. Call it every loop (it adds a bar every
-     * GRAPH_SAMPLE_S). The graph stretches to fit the speeds on it (at least GRAPH_MIN_SPAN_RPM tall), and the line
-     * under it says what the top and bottom of the bars mean.
-     */
+    /** The SPEED ERROR graph, for the speed this class is holding (Main TeleOp). See addSpeedGraph(telemetry, targetRpm). */
     public void addSpeedGraph(Telemetry telemetry) {
+        addSpeedGraph(telemetry, getTargetRpm());
+    }
+
+    /**
+     * A live graph of the flywheel SPEED ERROR on the Driver Station: speed minus targetRpm. One line of bars, the newest
+     * on the RIGHT, covering the last GRAPH_SAMPLES x GRAPH_SAMPLE_S seconds. Call it every loop (it adds a bar every
+     * GRAPH_SAMPLE_S).
+     *   Bars in the MIDDLE = on target.  LOWER bars = too slow (e.g. right after a ball).  HIGHER bars = too fast.
+     * The graph always includes 0 (on target) and is at least GRAPH_MIN_SPAN_RPM tall (at least +-150), so the small
+     * jitter (about 40 RPM) doesn't look like big jumps. The line under it says what the top and bottom mean.
+     * targetRpm = 0 or less (not holding a speed, e.g. POWER mode): no graph, just a line saying so.
+     * Launcher Test passes its own target, because in VELOCITY mode it drives the motor itself.
+     */
+    public void addSpeedGraph(Telemetry telemetry, double targetRpm) {
         if (launcherMotor == null) {
+            return;
+        }
+        if (targetRpm <= 0) {
+            graphCount = 0;   // start a fresh graph when a target is set again
+            telemetry.addData("Speed error graph", "none: not holding a speed (no target)");
             return;
         }
         if (graphCount == 0 || graphTimer.seconds() >= GRAPH_SAMPLE_S) {
             graphTimer.reset();
-            graphRpm[graphNext] = Math.abs(getRpm());
+            graphError[graphNext] = Math.abs(getRpm()) - targetRpm;   // + = too fast, - = too slow
             graphNext = (graphNext + 1) % GRAPH_SAMPLES;
             graphCount = Math.min(graphCount + 1, GRAPH_SAMPLES);
         }
 
-        // Lowest and highest speed on the graph
+        // Lowest and highest error on the graph
         int oldest = (graphNext - graphCount + GRAPH_SAMPLES) % GRAPH_SAMPLES;
         double low = Double.MAX_VALUE;
-        double high = 0.0;
+        double high = -Double.MAX_VALUE;
         for (int i = 0; i < graphCount; i++) {
-            double rpm = graphRpm[(oldest + i) % GRAPH_SAMPLES];
-            low = Math.min(low, rpm);
-            high = Math.max(high, rpm);
+            double error = graphError[(oldest + i) % GRAPH_SAMPLES];
+            low = Math.min(low, error);
+            high = Math.max(high, error);
         }
-        // The top is the fastest speed (or the target, if higher), the bottom at least GRAPH_MIN_SPAN_RPM below it
-        double top = Math.max(high, getTargetRpm());
-        double bottom = Math.max(0.0, Math.min(low, top - GRAPH_MIN_SPAN_RPM));
-        double span = Math.max(1.0, top - bottom);
+        // At least half of GRAPH_MIN_SPAN_RPM above AND below 0, so 0 (on target) is always on the graph
+        double top = Math.max(high, GRAPH_MIN_SPAN_RPM / 2);
+        double bottom = Math.min(low, -GRAPH_MIN_SPAN_RPM / 2);
+        double span = top - bottom;
 
         StringBuilder bars = new StringBuilder();
         for (int i = 0; i < graphCount; i++) {
-            double rpm = graphRpm[(oldest + i) % GRAPH_SAMPLES];
-            int level = (int) Math.round((rpm - bottom) / span * (GRAPH_BARS.length - 1));
+            double error = graphError[(oldest + i) % GRAPH_SAMPLES];
+            int level = (int) Math.round((error - bottom) / span * (GRAPH_BARS.length - 1));
             bars.append(GRAPH_BARS[Math.max(0, Math.min(GRAPH_BARS.length - 1, level))]);
         }
-        telemetry.addData("Speed graph", bars.toString());
-        telemetry.addData("  graph", "top %.0f, bottom %.0f RPM | last %.1f s: low %.0f, high %.0f",
-                top, bottom, graphCount * GRAPH_SAMPLE_S, low, high);
+        telemetry.addData("Speed error graph", bars.toString());
+        telemetry.addData("  graph", "speed - target %.0f. Top %+.0f, bottom %+.0f RPM | last %.1f s: low %+.0f, high %+.0f",
+                targetRpm, top, bottom, graphCount * GRAPH_SAMPLE_S, low, high);
     }
 }
