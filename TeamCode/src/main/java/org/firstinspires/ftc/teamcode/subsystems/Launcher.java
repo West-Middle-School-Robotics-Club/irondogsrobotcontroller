@@ -42,7 +42,7 @@ public class Launcher {
     // Trigger (gate) servo positions (0.0 to 1.0). REST blocks the ball path, FIRE opens it.
     // TODO(#5): find these with "Launcher Test" (hold left bumper = FIRE).
     // Note 11/6: changed firing position to move farther back
-    public static final double TRIGGER_REST_POSITION = 0.1;
+    public static final double TRIGGER_REST_POSITION = 0.3;
     public static final double TRIGGER_FIRE_POSITION = 0.8;
 
     // Flywheel power (0 to 1), decision 032. TODO(#5): tune with "Launcher Test" and a hit-rate test.
