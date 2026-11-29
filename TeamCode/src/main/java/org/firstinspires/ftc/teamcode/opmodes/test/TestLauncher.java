@@ -39,14 +39,15 @@ import java.util.Arrays;
  *   X                   Intake + water wheel ON / OFF, the shooting way (intake IN, water wheel UP), to feed balls
  *   HOLD Left Bumper    SHOOT: trigger servo to FIRE AND intake + water wheel ON, so the balls are fed in.
  *                       Let go = trigger back to REST, intake back to what X set. Also measures the shot ("Last shot")
- *   HOLD RIGHT STICK    (press it down) VELOCITY mode: SLOW STEP, the flywheel holds Launcher.SLOW_STEP_RPM (500) instead
+ *   HOLD R2 (right trigger), VELOCITY mode only: SLOW STEP, the flywheel holds Launcher.SLOW_STEP_RPM (500) instead
  *                       of the target. Let go = back to the target. Watch the "Speed graph" (hard braking, see Launcher)
  *   POWER mode (starts at Launcher.DEFAULT_SPIN_POWER, the power Main TeleOp uses):
  *     Dpad UP / DOWN or R2 / L2   test power +/- POWER_STEP (2.5%)
  *     Y                           100% power
  *     Dpad RIGHT                  COPY the speed now to the VELOCITY target, so both modes run at the SAME speed
  *   VELOCITY mode:
- *     R2 / L2 (triggers)          target speed +/- TARGET_STEP_RPM, one step per press
+ *     L2 (left trigger)           target speed - TARGET_STEP_RPM, one step per press. (R2 = SLOW STEP since 11/29:
+ *                                 to RAISE the target, use dpad RIGHT in POWER mode to copy a speed)
  *     Dpad LEFT / RIGHT           pick P, I, D or F
  *     Dpad UP / DOWN              raise / lower the picked gain by the step (applied right away)
  *     Y                           next step size: 1 -> 10 -> 0.1 -> 1
@@ -87,7 +88,7 @@ public class TestLauncher extends LinearOpMode {
     // ---- Test settings (not robot tunables) ----
     static final double START_TARGET_RPM = 3000.0;      // VELOCITY mode starts at this target (RPM)
     static final double POWER_STEP = 0.025;             // POWER mode: dpad / R2 / L2 change of the test power (2.5%)
-    static final double TARGET_STEP_RPM = 100.0;        // R2 / L2 change of the target (RPM)
+    static final double TARGET_STEP_RPM = 100.0;        // L2 lowers the target by this (RPM), VELOCITY mode
     static final double[] GAIN_STEPS = {0.1, 1.0, 10.0};  // gain step sizes to pick from (add more here if needed)
     static final int START_STEP_INDEX = 1;              // start changing gains by GAIN_STEPS[1] = 1.0
     static final double RECOVERED_FRACTION = 0.97;      // "back to speed" = at least 97% of the speed before the shot
@@ -202,10 +203,8 @@ public class TestLauncher extends LinearOpMode {
             boolean yPressed = gamepad1.yWasPressed();
 
             if (velocityMode) {
-                // R2 / L2 = target speed.  Dpad + Y = PIDF gains (same as gamepad 2, so one person can tune alone)
-                if (r2Pressed) {
-                    targetRpm += TARGET_STEP_RPM;
-                } else if (l2Pressed) {
+                // L2 = target speed down (R2 = SLOW STEP, below).  Dpad + Y = PIDF gains (same as gamepad 2, so one person can tune alone)
+                if (l2Pressed) {
                     targetRpm = Math.max(0.0, targetRpm - TARGET_STEP_RPM);
                 }
                 if (rightPressed) {
@@ -280,7 +279,7 @@ public class TestLauncher extends LinearOpMode {
             }
 
             // ---------- Run the flywheel ----------
-            boolean slowStep = gamepad1.right_stick_button;  // held = SLOW STEP (VELOCITY mode only)
+            boolean slowStep = velocityMode && r2Down;  // R2 held = SLOW STEP (VELOCITY mode only)
             if (velocityMode && directMotor != null) {
                 if (isSpinning) {
                     // Sends new gains / a new target as soon as they change
@@ -339,8 +338,8 @@ public class TestLauncher extends LinearOpMode {
             telemetry.addLine("=== LAUNCHER TEST: " + (velocityMode ? "VELOCITY (PIDF)" : "POWER") + " mode ===");
             telemetry.addLine("GP1: A spin | B stop | RB switch mode | X intake | hold LB SHOOT (gate + intake)");
             if (velocityMode) {
-                telemetry.addLine("GP1: R2/L2 target | dpad L/R pick gain | dpad U/D change | Y step size");
-                telemetry.addLine("GP1: hold RIGHT STICK (press) = SLOW STEP to " + (int) Launcher.SLOW_STEP_RPM + " RPM");
+                telemetry.addLine("GP1: L2 target -" + (int) TARGET_STEP_RPM + " | dpad L/R pick gain | dpad U/D change | Y step size");
+                telemetry.addLine("GP1: hold R2 = SLOW STEP to " + (int) Launcher.SLOW_STEP_RPM + " RPM");
                 telemetry.addLine("GP2 (optional): dpad = same | RB/LB step x10 / 10");
             } else {
                 telemetry.addLine("GP1: dpad U/D or R2/L2 power | Y = 100% | dpad R = copy speed to VELOCITY target");
@@ -361,7 +360,7 @@ public class TestLauncher extends LinearOpMode {
             if (velocityMode) {
                 boolean slowNow = slowStep && isSpinning;
                 double holding = slowNow ? Launcher.SLOW_STEP_RPM : targetRpm;
-                telemetry.addData("Target", "%.0f RPM%s", holding, slowNow ? "  (SLOW STEP, right stick held)" : "");
+                telemetry.addData("Target", "%.0f RPM%s", holding, slowNow ? "  (SLOW STEP, R2 held)" : "");
                 telemetry.addData("Speed error", "%.0f RPM", holding - speed);
                 telemetry.addData("PIDF", gainText());
                 telemetry.addData("Changing", "%s, step %s", GAIN_NAMES[pickedGain], trim(GAIN_STEPS[stepIndex]));

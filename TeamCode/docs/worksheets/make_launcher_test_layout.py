@@ -28,6 +28,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "launcher-test-la
 POWER_STEP = "%g%%" % (float(now("POWER_STEP")) * 100)       # "2.5%"
 TARGET_STEP = "%g" % float(now("TARGET_STEP_RPM"))           # "100"
 START_TARGET = "%g" % float(now("START_TARGET_RPM"))         # "3000"
+SLOW_STEP = "%g" % float(now("SLOW_STEP_RPM"))               # "500" (Launcher.java)
 
 # The buttons both modes share (gamepad 1)
 SHARED = {
@@ -49,8 +50,8 @@ POWER = dict(SHARED, **{
 
 VELOCITY = dict(SHARED, **{
     "RB": ("Switch to POWER mode", "if spinning, keeps spinning at the test power"),
-    "RT": ("TARGET + " + TARGET_STEP + " RPM", "one step per press. Starts at " + START_TARGET + " RPM"),
-    "LT": ("TARGET - " + TARGET_STEP + " RPM", "one step per press"),
+    "RT": ("SLOW STEP (hold)", SLOW_STEP + " RPM, let go = back to the target"),
+    "LT": ("TARGET - " + TARGET_STEP + " RPM", "one step per press. Starts at " + START_TARGET + " RPM"),
     "DL": ("PICK the gain: back", "F <- D <- I <- P. Starts on F"),
     "DR": ("PICK the gain: next", "P -> I -> D -> F"),
     "DU": ("RAISE the picked gain", "by the step size on screen"),
@@ -117,7 +118,7 @@ def main():
                 "The hub holds a TARGET speed. One person can tune it all on gamepad 1. R1 goes back to POWER mode.")
     box(c, 0.45, 0.55, 10.1, 1.25, "How to tune  (write the numbers down: the test forgets them when it stops!)", [
         [("1. F first: ", True), ("pick F, set it to the F estimate (page 1). Set P, I and D to 0. "
-                                  "R2 / L2 to the target, then A.", False)],
+                                  "L2 / POWER-mode dpad RIGHT for the target, then A.", False)],
         [("2. Then P: ", True), ("hold L1 for a few balls in a row. Raise P (step 10, then 1) until the speed comes "
                                  "back fast with no shaking.", False)],
         [("3. Target: ", True), ("about 85-90% of the 100% speed, so the motor has power left to recover after "

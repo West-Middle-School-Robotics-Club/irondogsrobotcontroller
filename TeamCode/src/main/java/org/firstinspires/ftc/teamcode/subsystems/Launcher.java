@@ -62,7 +62,7 @@ public class Launcher {
 
     // The flywheel counts as READY once it spins at least this fast (RPM). About 95% of TARGET_RPM.
     // Note 11/26: 3040 = 95% of 3200. Was a 2000 placeholder. Change it together with TARGET_RPM.
-    // Note 11/29: 2755 = 95% of 2900 (the new target). Then 3230 = 95% of 3400 (target raised the same day).
+    // Note 11/29: 2755 (team). 95% of 2900 at first; the target is now 2800, so 2755 is about 98% of it.
     public static final double READY_RPM = 2755.0;
 
     // Steady speed (decision 071). Tuned in "Launcher Test" VELOCITY mode (tuning guide, Launcher section).
@@ -73,7 +73,7 @@ public class Launcher {
     // The speed the hub holds (RPM). Note 11/26: 3200 = about what 70% power gave (3171-3214).
     // Landings looked consistent by eye; TODO(#5): hit-rate test on the field (Sunday 11/29).
     // Shots short with the speed steady? Raise this and READY_RPM with it.
-    // Note 11/29: 2900 with the new gains below (was 3200), then raised to 3400 by the team the same day.
+    // Note 11/29: tried 2900 and 3400 the same day; now 2800 (team, with P 30 and F 15.5).
     public static final double TARGET_RPM = 2800.0;
     // The hub's PIDF gains for speed. F = the power needed for the speed, P brings the speed back after a shot,
     // I fixes an error that stays, D damps wobble.
@@ -82,8 +82,8 @@ public class Launcher {
     public static final double VELOCITY_D = 0.0;
     public static final double VELOCITY_F = 15.5;
 
-    // SLOW STEP (11/29): while the operator holds the button (Main TeleOp: gamepad 2 RIGHT BUMPER; Launcher Test:
-    // press the RIGHT STICK on gamepad 1), the flywheel holds this speed instead; let go = back to its normal speed.
+    // SLOW STEP (11/29): while the operator holds the button (Main TeleOp: gamepad 2 RIGHT TRIGGER; Launcher Test:
+    // gamepad 1 RIGHT TRIGGER, VELOCITY mode), the flywheel holds this speed instead; let go = back to its normal speed.
     // A step down and back up, to see how the speed control reacts. Careful: to slow down this fast the hub pushes
     // the motor BACKWARDS (hard braking), unlike stop(), which only cuts the power and lets it coast.
     public static final double SLOW_STEP_RPM = 500.0;
