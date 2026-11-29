@@ -29,7 +29,7 @@ public class Drivetrain {
     // false = RUN_WITHOUT_ENCODER (power = % of battery voltage, plain and simple)
     // true  = RUN_USING_ENCODER (power = % of top speed, the hub uses the encoders to hold that speed)
     // Note 11/11: false. With encoders the hub's speed loop surged at low powers in Basic Auton (lurch, stop, lurch).
-    public static final boolean USE_ENCODER_SPEED_CONTROL = false;
+    public static final boolean USE_ENCODER_SPEED_CONTROL = true;
 
     private final DcMotor frontLeftDrive;
     private final DcMotor frontRightDrive;
