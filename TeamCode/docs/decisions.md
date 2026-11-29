@@ -715,3 +715,10 @@ Issue: #5
 Context: To tune the flywheel's speed control the team wants to see how it reacts to a sudden change: drop the speed, then go back. `stop()` (B in Launcher Test) only cuts the power, so the flywheel coasts down slowly; that isn't a step.
 Decision: Holding the operator's RIGHT BUMPER (gamepad 2) in Main TeleOp makes the flywheel hold `Launcher.SLOW_STEP_RPM` (500); letting go = back to its normal speed (`spinUp()`). In Launcher Test the same step is on gamepad 1's right stick button (VELOCITY mode). The new speed graph (`Launcher.addSpeedGraph()`) shows the result. Slowing down that fast makes the hub push the motor backwards (hard braking), so use it for tuning, not in every match. `OperatorControls.SLOW_STEP_ENABLED = false` switches it off (e.g. before a competition).
 Who: Mentor (11/29)
+
+## 075 – SLOW STEP moves to the right trigger  (2026-11-29)
+Status: Accepted. Changes 074 (the button only)
+Issue: #5
+Context: Decision 074 put the flywheel SLOW STEP on the operator's right bumper (Main TeleOp) and the right stick button (Launcher Test). The team prefers the right trigger in both.
+Decision: Main TeleOp: hold gamepad 2's RIGHT TRIGGER (past halfway, like EJECT on the left trigger). Launcher Test: hold gamepad 1's R2 in VELOCITY mode. In Launcher Test VELOCITY mode, R2 no longer raises the target: L2 still lowers it, and dpad RIGHT in POWER mode copies a speed to the target. In POWER mode R2 still raises the test power. Everything else from 074 stays.
+Who: Mentor (11/29)

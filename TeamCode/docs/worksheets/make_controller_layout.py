@@ -34,6 +34,7 @@ LAUNCHER = {  # gamepad 2 (OperatorControls.java), decisions 029, 035, 062
     "Y": ("LAUNCH (hold)", "every ball: NECTAR and POLLEN"),
     "A": ("WATER WHEEL on/off", "Starts OFF: press A to send balls up!"),
     "LT": ("EJECT (hold)", "pushes balls out; let go = water wheel off"),
+    "RT": ("FLYWHEEL SLOW STEP (hold)", "tuning: %g RPM, let go = back to normal" % float(now("SLOW_STEP_RPM"))),
 }
 
 # (key, button name, anchor x, anchor y). Positions are in inches on a landscape page.

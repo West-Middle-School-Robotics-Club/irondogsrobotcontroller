@@ -220,7 +220,7 @@ story += controls([
     ["A", "start / stop the flywheel at the test power"],
     ["B", "STOP the flywheel"],
     ["RIGHT BUMPER", "switch POWER mode / VELOCITY (PIDF) mode"],
-    ["R2 / L2 (triggers)", "POWER: test power +2.5% / -2.5%.  VELOCITY: target +/- " + now("TARGET_STEP_RPM") + " RPM (one step per press)"],
+    ["R2 / L2 (triggers)", "POWER: test power +2.5% / -2.5%.  VELOCITY: HOLD R2 = SLOW STEP (" + now("SLOW_STEP_RPM") + " RPM, let go = back to the target); L2 = target -" + now("TARGET_STEP_RPM") + " RPM. To raise the target: dpad RIGHT in POWER mode copies a speed"],
     ["Dpad UP / DOWN", "POWER: test power +2.5% / -2.5%.  VELOCITY: raise / lower the picked gain"],
     ["Dpad LEFT / RIGHT", "VELOCITY: pick P, I, D or F"],
     ["Y", "POWER: test power 100%.  VELOCITY: next gain step (1, 10, 0.1)"],
