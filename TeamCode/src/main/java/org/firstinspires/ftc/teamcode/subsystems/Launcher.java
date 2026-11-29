@@ -63,7 +63,7 @@ public class Launcher {
     // The flywheel counts as READY once it spins at least this fast (RPM). About 95% of TARGET_RPM.
     // Note 11/26: 3040 = 95% of 3200. Was a 2000 placeholder. Change it together with TARGET_RPM.
     // Note 11/29: 2755 = 95% of 2900 (the new target). Then 3230 = 95% of 3400 (target raised the same day).
-    public static final double READY_RPM = 3230.0;
+    public static final double READY_RPM = 2755.0;
 
     // Steady speed (decision 071). Tuned in "Launcher Test" VELOCITY mode (tuning guide, Launcher section).
     // false = back to fixed power (DEFAULT_SPIN_POWER), e.g. if the flywheel encoder stops working.
@@ -74,16 +74,13 @@ public class Launcher {
     // Landings looked consistent by eye; TODO(#5): hit-rate test on the field (Sunday 11/29).
     // Shots short with the speed steady? Raise this and READY_RPM with it.
     // Note 11/29: 2900 with the new gains below (was 3200), then raised to 3400 by the team the same day.
-    public static final double TARGET_RPM = 3400.0;
+    public static final double TARGET_RPM = 2800.0;
     // The hub's PIDF gains for speed. F = the power needed for the speed, P brings the speed back after a shot,
     // I fixes an error that stays, D damps wobble.
-    // Note 11/29: tried P 15, I 4, D 2, F 2 (about 2900 RPM); the team then set P 510 (on purpose, not a typo), I 0, D 0, F 16.2 (PR #104),
-    //   with the target raised to 3400.
-    // Note 11/26 (old gains): F 15.5 alone held 3200; P 20 (lowest 3130 during 4 balls), I 0, D 0.
-    public static final double VELOCITY_P = 40.0;
+    public static final double VELOCITY_P = 30.0;
     public static final double VELOCITY_I = 0.0;
     public static final double VELOCITY_D = 0.0;
-    public static final double VELOCITY_F = 16.2;
+    public static final double VELOCITY_F = 15.5;
 
     // SLOW STEP (11/29): while the operator holds the button (Main TeleOp: gamepad 2 RIGHT BUMPER; Launcher Test:
     // press the RIGHT STICK on gamepad 1), the flywheel holds this speed instead; let go = back to its normal speed.
