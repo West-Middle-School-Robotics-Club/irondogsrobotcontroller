@@ -33,14 +33,16 @@ teamcode/
     │   │   ├── CompetitionAutonRedNear.java / BlueNear ← "Auton Red / Blue Near" (Timed Auton, Spot.COMPETITION)
     │   │   └── CompetitionAutonRedFar.java / BlueFar   ← "Auton Red / Blue Far" (Main Auton, FarSpot.COMPETITION)
     │   ├── main/               ← "Main Auton" group: Pinpoint, robot moves from a (0, 0, 0) start (060, 066, 068)
-    │   │   ├── MainAuton.java  ← the shared code and ALL the paths (NEAR / FAR x EDGE / CORNER / COMPETITION)
-    │   │   └── MainAuton{Red,Blue}{Near,Far}{Edge,Corner}.java ← 8 small files: "Main Auton Red Near Edge", ...
+    │   │   ├── MainAuton.java  ← the shared code and ALL the paths (NEAR / FAR x BACK / FRONT / COMPETITION)
+    │   │   └── MainAuton{Red,Blue}{Near,Far}{Back,Front}.java ← 8 small files: "Main Auton Red Near Back", ...
     │   ├── timed/              ← "Timed Auton" group: no sensors, set power for a set time (054, 057, 069)
-    │   │   ├── TimedAuton.java ← the shared code and ALL the times (NEAR / FAR x EDGE / CORNER / COMPETITION)
-    │   │   └── TimedAuton{Red,Blue}{Near,Far}{Edge,Corner}.java ← 8 small files: "Timed Auton Red Near Edge", ...
-    │   └── shoot/              ← "Shoot Auton" group: Main Auton FAR EDGE that shoots first
+    │   │   ├── TimedAuton.java ← the shared code and ALL the times (NEAR / FAR x BACK / FRONT / COMPETITION)
+    │   │   └── TimedAuton{Red,Blue}{Near,Far}{Back,Front}.java ← 8 small files: "Timed Auton Red Near Back", ...
+    │   │   ├── TimedShootAuton.java ← Shoot Auton's shot + the park routes by time
+    │   │   └── TimedShootAuton{,UnderHive}{Red,Blue}{Front,Back}.java ← 8 small files: "Timed Shoot Red Front", ...
+    │   └── shoot/              ← "Shoot Auton" group: Main Auton FAR BACK that shoots first
     │       ├── ShootAuton.java
-    │       └── ShootAutonRedFar.java / BlueFar ← "Shoot Auton Red / Blue Far"
+    │       └── ShootAuton{,UnderHive}{Red,Blue}{Front,Back}.java ← 8 small files: "Shoot Auton Red Front", "Shoot Auton Under Hive Red Front", ...
     ├── test/               ← test and tuning OpModes ("Tests" group). ALL HIDDEN with @Disabled (decision 052), Intake Test too since 11/13
         ├── AllianceCameraTest.java ← shared code for the red/blue camera tests (#7)
         ├── BlueCameraTest.java ← camera as BLUE: only tags 38-45 are targets
