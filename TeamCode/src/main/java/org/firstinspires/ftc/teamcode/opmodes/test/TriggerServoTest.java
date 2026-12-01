@@ -48,7 +48,9 @@ public class TriggerServoTest extends LinearOpMode {
     static final double FIRE_STEP_FINE_DEGREES = 1.0;
     static final double FIRE_STEP_BIG_DEGREES = 5.0;
     static final double STICK_DEGREES_PER_S = 30.0; // right stick all the way = turns this many degrees per second
-    static final double STICK_DEADZONE = 0.1;
+    // Stick readings smaller than this are ignored. 0.1 was too small: a drifting stick (resting at 0.1-0.2) kept
+    // sending the gate to FIRE (11/30). The screen shows the stick reading.
+    static final double STICK_DEADZONE = 0.25;
 
     @Override
     public void runOpMode() {
@@ -74,6 +76,7 @@ public class TriggerServoTest extends LinearOpMode {
         }
 
         boolean lbWasDown = false;
+        boolean stickWasPushed = false;
         loopTimer.reset();
         while (opModeIsActive()) {
             double dt = Math.min(0.1, loopTimer.seconds());  // seconds since the last loop (capped, in case of a hiccup)
@@ -98,10 +101,14 @@ public class TriggerServoTest extends LinearOpMode {
                 at = "FIRE";
             }
             double stick = gamepad1.right_stick_x;   // right = +, left = -
-            if (Math.abs(stick) > STICK_DEADZONE) {
+            boolean stickPushed = Math.abs(stick) > STICK_DEADZONE;
+            if (stickPushed) {
                 fireDegrees += stick * STICK_DEGREES_PER_S * dt;
-                at = "FIRE";                          // the gate follows the stick
+                if (!stickWasPushed) {
+                    at = "FIRE";   // only at the MOMENT the stick is pushed, so A / B still work while it's held or drifts
+                }
             }
+            stickWasPushed = stickPushed;
             // Keep FIRE inside the servo's range (position 0 to 1)
             fireDegrees = Math.max(-rest * range, Math.min((1.0 - rest) * range, fireDegrees));
             double fire = rest + fireDegrees / range;
@@ -126,6 +133,7 @@ public class TriggerServoTest extends LinearOpMode {
             telemetry.addLine("A rest | B / hold LB fire | dpad U/D rest | right stick L/R or dpad R/L fire angle | RB step");
             telemetry.addLine();
             telemetry.addData("Gate now at", at);
+            telemetry.addData("Right stick", "%.2f  (ignored below %.2f)", stick, STICK_DEADZONE);
             telemetry.addData("REST", "%.2f   (step %.2f)", rest, restStep);
             telemetry.addData("FIRE", "%+.1f deg from REST  (position %.3f, step %.0f deg)", fireDegrees, fire, fireStep);
             if (fire <= 0.0 || fire >= 1.0) {
