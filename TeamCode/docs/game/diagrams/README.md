@@ -8,6 +8,10 @@ Printable diagrams for alliance planning, practice and the engineering portfolio
 | `alliance-sheet.pdf` | Bring to alliance planning before each match: what we can do, what the partner can do, a field to draw both AUTO routes, and the agreed plan |
 | `auton-near.pdf` | **Auton NEAR** route (Timed Auton NEAR) (#22): Red and Blue start, waypoints, park spot, the steps table, and a 5-run test log |
 | `auton-far.pdf` | **Auton FAR** route (Main Auton FAR), same layout |
+| `shoot-park-front.pdf`, `shoot-park-back.pdf` | **Shoot Auton** PARK routes (Front / Back): starts at C1 (Blue D6), shoots, then parks. Used by Shoot Auton **and** Timed Shoot (same route, different driving). Red and Blue drawn, what happens, the steps, a 5-run test log |
+| `shoot-hive-front.pdf`, `shoot-hive-back.pdf` | The same for the alternate route **under the HIVE** (Shoot Auton Under Hive / Timed Shoot Under Hive) |
+| `main-near-front.pdf`, `main-near-back.pdf`, `main-far-front.pdf`, `main-far-back.pdf` | **Main Auton** (coordinates, Pinpoint) route for each spot: Red and Blue drawn, the steps, a 5-run test log. Read from the paths in `MainAuton.java` |
+| `timed-near-front.pdf`, `timed-near-back.pdf`, `timed-far-front.pdf`, `timed-far-back.pdf` | **Timed Auton** (times, no sensors) route for each spot. The distances drawn are ESTIMATES worked out from the times in `TimedAuton.java` (15.5 in/s forward + 7.5 in coasting, 11 in/s sideways + 3 in), so re-run the script after tuning the times |
 
 **Drive team guide** (which OpMode to pick, the INIT screen, the **start delay**, the lights): `TeamCode/docs/worksheets/basic-auton-guide.pdf`
 
@@ -23,7 +27,7 @@ coordinates (decision 011) and, later, the real AUTO routes.
 
 ## Route sheets come from the code
 `make_diagrams.py` **reads the robot size, start positions and waypoints straight out of
-`opmodes/auto/BasicAuton.java`**, so the route pictures always match what the robot really does.
+`opmodes/auto/BasicAuton.java`** (and the Shoot Auton routes out of `opmodes/auto/shoot/ShootAuton.java`), so the route pictures always match what the robot really does.
 Change a position in the code, re-run the script, and commit the new PDFs with the code change.
 
 ## Coming next
