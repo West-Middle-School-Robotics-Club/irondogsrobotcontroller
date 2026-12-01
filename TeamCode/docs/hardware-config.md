@@ -98,7 +98,7 @@ Each motor port has a matching **encoder port** with the same number. Ports on t
 | Config name | Device type | Hub / Port | Notes |
 |---|---|---|---|
 | `launcherMotor` | Motor (DcMotorEx) | Control Hub / motor port 2 | The flywheel. **goBILDA 5203 Series Yellow Jacket Motor, 5203-2402-0001: 6000 RPM, 1:1 (no gearbox), 28 encoder ticks per turn** (checked 11/23). Configure the exact goBILDA type in the Driver Station. Runs at a fixed power in `RUN_WITHOUT_ENCODER` (decision 032); the encoder is read for "READY" and telemetry |
-| `launcherTriggerServo` | Servo | Expansion Hub / servo port 4 | Positional **gate** in front of the flywheel (decision 029): REST = in the way (blocks balls), FIRE = moved clear so the water wheel feeds balls through. Operator holds **Y**. Positions in `Launcher.java` |
+| `launcherTriggerServo` | Servo | Expansion Hub / servo port 4 | Positional **gate** in front of the flywheel (decision 029): REST = in the way (blocks balls), FIRE = moved clear so the water wheel feeds balls through. Operator holds **Y**. Positions in `Launcher.java`: FIRE = REST + 45°. The servo itself must be in **SERVO mode** (set with the servo programmer), **not continuous**: until 11/30 it was continuous by mistake, so it stalled and got hot. Find REST with **Trigger Servo Test**. Model: confirm (the code assumes a goBILDA 2000 series, 270° over the SDK's range) |
 
 ## Camera (`subsystems/Camera.java`, issue #7, decisions 015, 016)
 

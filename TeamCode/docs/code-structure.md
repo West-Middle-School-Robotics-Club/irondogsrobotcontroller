@@ -54,6 +54,7 @@ teamcode/
         ├── PinpointTest.java
         ├── RedCameraTest.java ← camera as RED: only tags 30-37 are targets
         ├── TestLauncher.java ← test whether the launcher flywheel motor spins (#5)
+        ├── TriggerServoTest.java ← find the trigger gate's REST position and its FIRE angle (either way) live with the gamepad (#5)
         └── TurretTest.java ← turn the (continuous) turret with the dpad, learn the ELC encoder, calibrate (#31)
     └── archive/            ← old programs kept for reference, HIDDEN with @Disabled (decision 052)
         ├── BasicAutonRedNear.java / RedFar / BlueNear / BlueFar ← the old Basic Auton OpModes (field coordinates, 058, 060)

@@ -23,7 +23,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
  *   launcherTriggerServo  POSITIONAL servo that works as a GATE in front of the flywheel (decisions 024, 029).
  *                  REST = in the way, so balls can't reach the flywheel. FIRE = moved clear, so the
  *                  water wheel (Intake) can feed balls through. The operator holds Y to launch.
- *                  Config type: "Servo". Missing = OFFLINE, no crash.
+ *                  Config type: "Servo". The servo itself must be in SERVO mode (not continuous): FIRE is
+ *                  TRIGGER_TRAVEL_DEGREES (45) from REST. Missing = OFFLINE, no crash.
  *
  * Speed control, two ways (USE_VELOCITY_CONTROL picks):
  *   false = fixed POWER (decision 032): RUN_WITHOUT_ENCODER at DEFAULT_SPIN_POWER. Simple, but the flywheel
@@ -39,11 +40,23 @@ public class Launcher {
     public static final String FLYWHEEL_NAME = "launcherMotor";
     public static final String TRIGGER_SERVO_NAME = "launcherTriggerServo";
 
-    // Trigger (gate) servo positions (0.0 to 1.0). REST blocks the ball path, FIRE opens it.
-    // TODO(#5): find these with "Launcher Test" (hold left bumper = FIRE).
-    // Note 11/6: changed firing position to move farther back
+    // Trigger (gate) servo. It must be in SERVO mode (set with the servo programmer), NOT continuous mode.
+    // Note 11/30: it was in continuous mode by mistake. Then a position means a SPEED, not an angle, so REST and FIRE
+    // both kept the servo turning into its stops: it stalled and got hot. Now in servo mode: a position = an angle.
+    //
+    // Position 0.0 to 1.0 = TRIGGER_SERVO_RANGE_DEGREES of swing. A goBILDA 2000 series servo in servo mode swings
+    // 300 degrees over 500-2500 us; the SDK sends 600-2400 us for 0.0-1.0, so 0.0 to 1.0 = 270 degrees.
+    // TODO(#5): confirm the servo model. Another servo = another range (check its spec sheet).
+    public static final double TRIGGER_SERVO_RANGE_DEGREES = 270.0;
+    // REST blocks the ball path. TODO(#5): find it again with "Launcher Test" now that the servo is in servo mode
+    // (0.2 was set while it was in continuous mode, so it may not be where the gate blocks).
     public static final double TRIGGER_REST_POSITION = 0.2;
-    public static final double TRIGGER_FIRE_POSITION = 0.9;
+    // How far the gate turns from REST to FIRE (opens the ball path), in degrees. 45 since 11/30.
+    public static final double TRIGGER_TRAVEL_DEGREES = 45.0;
+    // FIRE = REST + 45 degrees, worked out from the numbers above (0.2 + 45 / 270 = 0.367), so it stays 45 degrees from
+    // REST when REST changes. Gate opening the wrong way? Change the + to a -.
+    public static final double TRIGGER_FIRE_POSITION =
+            TRIGGER_REST_POSITION + TRIGGER_TRAVEL_DEGREES / TRIGGER_SERVO_RANGE_DEGREES;
 
     // Flywheel power (0 to 1), decision 032. TODO(#5): tune with "Launcher Test" and a hit-rate test.
     public static final double DEFAULT_SPIN_POWER = 0.68;

@@ -30,7 +30,7 @@ Most of these have a **printable worksheet** in `TeamCode/docs/worksheets/` (see
 | `SLOW_MODE_SCALE` | `opmodes/teleop/DriverControls.java` | `0.5` | Hold a bumper: slow, for lining up (OFF for now: `SPEED_MODES_ENABLED = false`) |
 | `TURBO_SCALE` | `opmodes/teleop/DriverControls.java` | `1.0` | Hold a trigger: full speed (OFF for now: `SPEED_MODES_ENABLED = false`) |
 | `SNAP_ANGLE_DEGREES` | `opmodes/teleop/DriverControls.java` | `20.0` | Straight-line assist: how forgiving it is |
-| `DEFAULT_SPIN_POWER` | `subsystems/Launcher.java` | `0.67` | Flywheel power (it runs the whole match) |
+| `DEFAULT_SPIN_POWER` | `subsystems/Launcher.java` | `0.68` | Flywheel power (it runs the whole match) |
 | `X_POD_OFFSET_MM` | `subsystems/Odometry.java` | `0.0` | Where the X odometry pod is, sideways from the turning center |
 | `Y_POD_OFFSET_MM` | `subsystems/Odometry.java` | `0.0` | Where the Y odometry pod is, forward from the turning center |
 
@@ -193,12 +193,14 @@ Worksheet: `launcher-test.pdf`. Test with **Launcher Test**. Issue #5, decision 
 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
-| `DEFAULT_SPIN_POWER` | `0.67` | Flywheel power (0 to 1). Only used when `USE_VELOCITY_CONTROL = false`. 0.67 since 11/29 (set by the team, PR #104); 0.70 on 11/23 (set on the robot, after 0.75 and 0.73 earlier that day); 0.83 on 11/15 ("the sweet spot arc" after more testing); 0.70 on 11/14 (shots overshot in the competition matches; was 0.75 on 11/12, 1.0 from 11/8 testing, 0.45 before, decision 041) | Hit-rate test at a few powers; pick the most accurate | 🔧 |
+| `DEFAULT_SPIN_POWER` | `0.68` | Flywheel power (0 to 1). Only used when `USE_VELOCITY_CONTROL = false`. 0.68 since 11/30 (team); 0.67 on 11/29 (PR #104); 0.70 on 11/23 (set on the robot, after 0.75 and 0.73 earlier that day); 0.83 on 11/15 ("the sweet spot arc" after more testing); 0.70 on 11/14 (shots overshot in the competition matches; was 0.75 on 11/12, 1.0 from 11/8 testing, 0.45 before, decision 041) | Hit-rate test at a few powers; pick the most accurate | 🔧 |
 | `MOTOR_REVERSED` | `true` | Flywheel direction | Launcher Test: balls must go OUT | 🔧 |
 | `ENCODER_TICKS_PER_REV` | `28.0` | Encoder ticks per turn of the flywheel motor's shaft, to show the speed in RPM. Depends on the motor: 6000 RPM = 28.0, 1620 RPM = 103.8, 1150 RPM = 145.1, 435 RPM = 384.5 | Read the RPM on the motor's label. Check: at 100% power "Launcher Speed" should be a bit under the label's RPM | ✅ 5203-2402-0001 = 6000 RPM, 1:1 (11/23) |
 | `READY_RPM` | `2755.0` | The flywheel counts as READY at this speed (RPM). About 95% of `TARGET_RPM`: change them together. 2755 since 11/29 (about 98% of the 2800 target; 3230 for 3400 earlier that day); 3040 on 11/26; a 2000 placeholder before (and `READY_VELOCITY_THRESHOLD`, 1000 ticks/s, until 11/23) | 95% of `TARGET_RPM` | ✅ 11/29 |
-| `TRIGGER_REST_POSITION` | `0.3` | Trigger gate position that **blocks** the balls (0 to 1). 0.3 since 11/30 (team); 0.1 on 11/29, 0.0 before: the servo got warm, likely pushing against a stop | Launcher Test, left bumper. The servo must NOT hum / buzz at rest (= pushing against a stop: it gets hot and slow) | 🔧 11/29 |
-| `TRIGGER_FIRE_POSITION` | `0.8` | Trigger gate position that **lets balls through**. 0.8 since 11/29 (was 1.0): less travel = opens faster, and no pushing against a stop | Launcher Test, hold left bumper: the balls must get through, and the servo must not hum / buzz | 🔧 11/29 |
+| `TRIGGER_SERVO_RANGE_DEGREES` | `270.0` | How many degrees the trigger servo swings from position 0 to 1. goBILDA 2000 series in servo mode: 300° over 500–2500 µs; the SDK sends 600–2400 µs, so 270° | The servo's spec sheet. **Confirm the servo model** | 🔧 11/30 |
+| `TRIGGER_REST_POSITION` | `0.2` | Trigger gate position that **blocks** the balls (0 to 1). ⚠️ Until 11/30 the servo was in **continuous** mode by mistake (a position = a speed, so it kept pushing into its stops, stalled and got hot), so 0.2 must be found again in servo mode | **Trigger Servo Test**: A, dpad up / down until the gate blocks and the servo is quiet (no humming) | 🔧 find again |
+| `TRIGGER_TRAVEL_DEGREES` | `45.0` | How far the gate turns from REST to FIRE, in degrees. 45 since 11/30 | **Trigger Servo Test**: push the right stick left or right until the gate just clears the balls (+ a few degrees); the screen shows the degrees | 🔧 11/30 |
+| `TRIGGER_FIRE_POSITION` | `TRIGGER_REST_POSITION + TRIGGER_TRAVEL_DEGREES / TRIGGER_SERVO_RANGE_DEGREES` | Gate position that **lets balls through**: REST + 45° (0.2 + 45 / 270 = 0.367), worked out in the code so it stays 45° from REST. Opens the wrong way: change the + to a - (Trigger Servo Test says which) | Don't type a number here: change REST or the travel | 🔧 11/30 |
 
 **Steady speed (velocity control, PIDF), decision 071. ON since 11/26.** With fixed power (decision 032) the flywheel spins slower on a tired battery and right after each ball. With `USE_VELOCITY_CONTROL = true` the hub holds `TARGET_RPM` instead, and `DEFAULT_SPIN_POWER` is only used if it's switched off. Tuned 11/26 in Launcher Test with 4 balls per test: the lowest speed was 2914 on fixed power (70%), 3130 with the 11/26 gains (P 20, F 15.5). **11/29:** the team tried P 15, I 4, D 2, F 2 at 2900 RPM, then P 510 / F 16.2 (PR #104), P 40 at 3400 RPM, and now **P 30, I 0, D 0, F 15.5 at 2800 RPM**. Watch the **Speed error graph** (speed minus target: middle = on target, lower = too slow) after spin-up, after each ball and after the slow step.
 
@@ -207,7 +209,7 @@ Worksheet: `launcher-test.pdf`. Test with **Launcher Test**. Issue #5, decision 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
 | `USE_VELOCITY_CONTROL` | `true` | `false` = fixed power (`DEFAULT_SPIN_POWER`). `true` = hold `TARGET_RPM` with the gains below (Main TeleOp and Shoot Auton). Set `false` if the flywheel encoder stops working | | ✅ 11/26 |
-| `TARGET_RPM` | `2800.0` | The speed the hub holds (RPM). Change `READY_RPM` with it (95%) | Hit-rate test. 2800 since 11/29 (set by the team; 2900 and 3400 tried earlier that day); 3200 on 11/26 (about what 70% power gave) | 🔧 11/29 |
+| `TARGET_RPM` | `2900.0` | The speed the hub holds (RPM). Change `READY_RPM` with it (95%) | Hit-rate test. 2900 since 11/30 (team; `READY_RPM` 2755 = 95%); 2800, 3400 and 2900 tried on 11/29; 3200 on 11/26 (about what 70% power gave) | 🔧 11/29 |
 | `VELOCITY_F` | `15.5` | Feedforward: the power for the target speed | 11/29: back to 15.5 (team; 2.0 and 16.2 tried that day). Also 15.5 on 11/26 ("F estimate" said 15.3; 15.5 held 3200 alone) | 🔧 11/29 |
 | `VELOCITY_P` | `30.0` | Pushes harder the further the speed is below the target: brings it back after a shot. Too much = the speed shakes around the target | 11/29: 30 set by the team (15, 510 and 40 tried that day). Was 20 on 11/26 (lowest speed over 4 balls: P 0 → 3000, 10 → 3100, 20 → 3130) | 🔧 11/29 |
 | `VELOCITY_I` | `0.0` | Fixes an error that stays. Too much = the speed overshoots and swings | 11/29: 0 (PR #104; 4 tried earlier that day) | 🔧 11/29 |
