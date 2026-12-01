@@ -48,13 +48,14 @@ public class Launcher {
     // 300 degrees over 500-2500 us; the SDK sends 600-2400 us for 0.0-1.0, so 0.0 to 1.0 = 270 degrees.
     // TODO(#5): confirm the servo model. Another servo = another range (check its spec sheet).
     public static final double TRIGGER_SERVO_RANGE_DEGREES = 270.0;
-    // REST blocks the ball path. TODO(#5): find it again with "Launcher Test" now that the servo is in servo mode
-    // (0.2 was set while it was in continuous mode, so it may not be where the gate blocks).
-    public static final double TRIGGER_REST_POSITION = 0.2;
-    // How far the gate turns from REST to FIRE (opens the ball path), in degrees. 45 since 11/30.
+    // REST blocks the ball path. Found with "Trigger Servo Test" (dpad up / down).
+    // Note 11/30: 0.21, found in servo mode (0.2 before was set while the servo was in continuous mode).
+    public static final double TRIGGER_REST_POSITION = 0.20;
+    // How far the gate turns from REST to FIRE (opens the ball path), in degrees. Found with "Trigger Servo Test"
+    // (right stick). Note 11/30: 50.5 (was a 45 starting guess).
     public static final double TRIGGER_TRAVEL_DEGREES = 45.0;
-    // FIRE = REST + 45 degrees, worked out from the numbers above (0.2 + 45 / 270 = 0.367), so it stays 45 degrees from
-    // REST when REST changes. Gate opening the wrong way? Change the + to a -.
+    // FIRE = REST + the travel, worked out from the numbers above (0.21 + 50.5 / 270 = 0.397), so it stays the same
+    // angle from REST when REST changes. + = confirmed 11/30 with Trigger Servo Test. Opening the wrong way? + to -.
     public static final double TRIGGER_FIRE_POSITION =
             TRIGGER_REST_POSITION + TRIGGER_TRAVEL_DEGREES / TRIGGER_SERVO_RANGE_DEGREES;
 
