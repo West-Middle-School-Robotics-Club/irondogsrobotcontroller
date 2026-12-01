@@ -33,6 +33,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Uses the servo directly (test-only, code-structure rule 8).
  */
 // Shown on the Driver Station while the trigger is being set up. Hide it afterwards: add @Disabled above @TeleOp (052).
+@Disabled
 @TeleOp(name = "Trigger Open Close Test", group = "Tests")
 public class TriggerOpenCloseTest extends LinearOpMode {
 
