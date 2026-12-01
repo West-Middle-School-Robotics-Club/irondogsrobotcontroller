@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.test;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -32,7 +33,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Flywheel OFF (this test doesn't run it), no balls, hands clear of the gate.
  * Uses the servo directly (test-only, code-structure rule 8).
  */
-// Shown on the Driver Station while the trigger is being set up. Hide it afterwards: add @Disabled above @TeleOp (052).
+// Hidden on the Driver Station (decision 052). To use it: delete the @Disabled line below, then build and deploy.
 @Disabled
 @TeleOp(name = "Trigger Open Close Test", group = "Tests")
 public class TriggerOpenCloseTest extends LinearOpMode {
