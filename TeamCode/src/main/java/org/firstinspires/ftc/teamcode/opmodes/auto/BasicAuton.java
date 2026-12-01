@@ -79,11 +79,6 @@ public abstract class BasicAuton extends LinearOpMode {
         return path;
     }
 
-    /** The "SET UP:" line shown during INIT. A test OpMode can override this to say where it really starts. */
-    protected String setupInstructions() {
-        return setupText(route(), alliance());
-    }
-
     // ------------------------------------------------------------------------------------------------
     // ROBOT SIZE, measured 11/3: 456.59 mm x 406.19 mm (hardware-config.md). Update if the robot changes.
     // ------------------------------------------------------------------------------------------------
@@ -118,7 +113,7 @@ public abstract class BasicAuton extends LinearOpMode {
             pose(22, 36, 0),    // LEAVE: 85 in forward, up column B (x -63 -> 22). The HIVE is in column C, to the right
             pose(22, 58, 0),    // PARK: 22 in LEFT (y 36 -> 58), on the line between rows 4 and 5, partly in the LOADING ZONE
     };
-    // Same moves as Main Auton FAR EDGE was (forward 85, left 22; MAIN_FAR_EDGE_PATH is 83 / 22 since 11/23), so the route sheet shows what we run (060).
+    // Same moves as Main Auton FAR BACK was (forward 85, left 22; MAIN_FAR_BACK_PATH is 83 / 22 since 11/23), so the route sheet shows what we run (060).
     // Park between rows 4 and 5: the robot spans x 13-31, y 50-66; the row 4/5 line is x = 24. The LOADING ZONE is
     // x 24.5-47.5, y 61-72, so the robot is partly in it, and x 31-47.5 (most of row 5) is left for our partner.
 
@@ -194,7 +189,6 @@ public abstract class BasicAuton extends LinearOpMode {
             }
 
             telemetry.addData("AUTON", "%s  %s  (lights are %s)", alliance, route, allianceColor);
-            telemetry.addLine("SET UP: " + setupInstructions());
             telemetry.addLine("Wrong one? Stop and pick the right Auton."); // decision 064
             telemetry.addData("Start delay", "%d s   (dpad up/down to change)", delaySeconds);
             telemetry.addData("Start position", poseText(start));
@@ -406,17 +400,6 @@ public abstract class BasicAuton extends LinearOpMode {
         // Driving straight forward: all 4 the same. Strafing: front-left and back-right the opposite of the other two.
         robot.drivetrain.addTelemetry(telemetry);
         telemetry.update();
-    }
-
-    /** How to place the robot, in plain words for the drive team (shown during INIT). Always BACK to a wall (046). */
-    static String setupText(Route route, Alliance alliance) {
-        boolean red = alliance == Alliance.RED;
-        if (route == Route.NEAR) {
-            return red ? "tile A6, BACK touching the RED wall, FRONT facing into the field"
-                       : "tile F1, BACK touching the BLUE wall, FRONT facing into the field";
-        }
-        return red ? "tile B1, BACK touching the AUDIENCE wall, FRONT facing the FAR wall"
-                   : "tile E6, BACK touching the FAR wall, FRONT facing the AUDIENCE";
     }
 
     /** A position, in inches and degrees (a RED field position, or a Main Auton position from its 0, 0, 0 start). */

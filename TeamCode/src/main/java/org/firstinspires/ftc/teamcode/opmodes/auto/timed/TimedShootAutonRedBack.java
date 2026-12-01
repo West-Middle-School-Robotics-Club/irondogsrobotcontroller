@@ -1,0 +1,19 @@
+package org.firstinspires.ftc.teamcode.opmodes.auto.timed;
+
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+
+import org.firstinspires.ftc.teamcode.opmodes.auto.shoot.ShootAuton;
+
+/**
+ * Timed Shoot Auton for RED, BACK: starts at the back center of tile C1, shoots, then parks (by time,
+ * no sensors) between tiles A5 and A4. All the code and the times are in TimedShootAuton; this file only picks the spot.
+ * After AUTO, "Main TeleOp RED" is queued up automatically.
+ */
+@Autonomous(name = "Timed Shoot Red Back", group = "Timed Shoot Auton", preselectTeleOp = "Main TeleOp RED")
+public class TimedShootAutonRedBack extends TimedShootAuton {
+
+    @Override
+    protected ShootAuton.ShootSpot shootSpot() {
+        return ShootAuton.ShootSpot.BACK;
+    }
+}

@@ -5,12 +5,12 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.opmodes.auto.BasicAuton;
 
 /**
- * Timed Auton for BLUE, FAR start, EDGE spot (tile E6, BACK touching the FAR wall, FRONT facing the AUDIENCE).
+ * Timed Auton for RED, FAR start, BACK spot (tile B1, BACK touching the AUDIENCE wall, FRONT facing the FAR wall).
  * All the code (and the times) are in TimedAuton; this file only picks the route and the spot.
- * After AUTO, "Main TeleOp BLUE" is queued up automatically.
+ * After AUTO, "Main TeleOp RED" is queued up automatically.
  */
-@Autonomous(name = "Timed Auton Blue Far Edge", group = "Timed Auton", preselectTeleOp = "Main TeleOp BLUE")
-public class TimedAutonBlueFarEdge extends TimedAuton {
+@Autonomous(name = "Timed Auton Red Far Back", group = "Timed Auton", preselectTeleOp = "Main TeleOp RED")
+public class TimedAutonRedFarBack extends TimedAuton {
 
     @Override
     protected BasicAuton.Route route() {
@@ -19,6 +19,6 @@ public class TimedAutonBlueFarEdge extends TimedAuton {
 
     @Override
     protected Spot spot() {
-        return Spot.EDGE;
+        return Spot.BACK;
     }
 }

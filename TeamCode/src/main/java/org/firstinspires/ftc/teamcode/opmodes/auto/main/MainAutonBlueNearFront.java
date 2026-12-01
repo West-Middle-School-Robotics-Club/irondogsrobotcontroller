@@ -5,13 +5,13 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.Alliance;
 
 /**
- * Main Auton for BLUE, NEAR start, EDGE spot (tile F1, BACK touching the BLUE wall, FRONT facing into the field).
- * Drives MAIN_NEAR_EDGE_PATH (the numbers are in MainAuton.java). RED and BLUE drive the same moves.
+ * Main Auton for BLUE, NEAR start, FRONT spot (tile F1, BACK touching the BLUE wall, FRONT facing into the field).
+ * Drives MAIN_NEAR_FRONT_PATH (the numbers are in MainAuton.java). RED and BLUE drive the same moves.
  * All the code is in MainAuton (and BasicAuton); this file only picks the alliance, the route and the spot.
  * After AUTO, "Main TeleOp BLUE" is queued up automatically.
  */
-@Autonomous(name = "Main Auton Blue Near Edge", group = "Main Auton", preselectTeleOp = "Main TeleOp BLUE")
-public class MainAutonBlueNearEdge extends MainAuton {
+@Autonomous(name = "Main Auton Blue Near Front", group = "Main Auton", preselectTeleOp = "Main TeleOp BLUE")
+public class MainAutonBlueNearFront extends MainAuton {
 
     @Override
     protected Alliance alliance() {
@@ -25,6 +25,6 @@ public class MainAutonBlueNearEdge extends MainAuton {
 
     @Override
     protected NearSpot nearSpot() {
-        return NearSpot.EDGE;
+        return NearSpot.FRONT;
     }
 }
