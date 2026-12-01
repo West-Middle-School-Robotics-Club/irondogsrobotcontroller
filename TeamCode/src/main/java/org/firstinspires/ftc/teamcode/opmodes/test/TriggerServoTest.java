@@ -62,8 +62,7 @@ public class TriggerServoTest extends LinearOpMode {
 
         double rest = Launcher.TRIGGER_REST_POSITION;
         // The FIRE angle from REST, in degrees: + = toward position 1, - = toward position 0. Starts from the code.
-        double fireDegrees = (Launcher.TRIGGER_FIRE_POSITION >= Launcher.TRIGGER_REST_POSITION ? 1 : -1)
-                * Launcher.TRIGGER_TRAVEL_DEGREES;
+        double fireDegrees = (Launcher.TRIGGER_FIRE_POSITION - Launcher.TRIGGER_REST_POSITION) * range;
         boolean fineSteps = true;
         String at = "not moved yet";
         ElapsedTime loopTimer = new ElapsedTime();
@@ -146,13 +145,7 @@ public class TriggerServoTest extends LinearOpMode {
             telemetry.addLine();
             telemetry.addLine("--- Put in Launcher.java ---");
             telemetry.addLine(String.format("TRIGGER_REST_POSITION = %.2f;", rest));
-            telemetry.addLine(String.format("TRIGGER_TRAVEL_DEGREES = %.1f;", Math.abs(fireDegrees)));
-            boolean codeIsPlus = Launcher.TRIGGER_FIRE_POSITION >= Launcher.TRIGGER_REST_POSITION;
-            if ((fireDegrees >= 0) != codeIsPlus) {
-                telemetry.addLine("TRIGGER_FIRE_POSITION: change the " + (codeIsPlus ? "+ to a -" : "- to a +"));
-            } else {
-                telemetry.addLine("TRIGGER_FIRE_POSITION: keep the " + (codeIsPlus ? "+" : "-"));
-            }
+            telemetry.addLine(String.format("TRIGGER_FIRE_POSITION = %.2f;", fire));
             telemetry.update();
         }
         // Stopping leaves the servo where it is (a servo holds its last position until the robot is turned off)

@@ -68,7 +68,7 @@ def main():
                                "the balls, then a few degrees more. Dpad R / L to fine-tune.", False)],
         [("3. Check: ", True), ("hold LB and let go a few times: REST blocks, FIRE clears, servo quiet at both.", False)],
         [("4. Save: ", True), ("copy the \"Put in Launcher.java\" lines from the screen into Launcher.java "
-                               "(REST, TRAVEL_DEGREES, keep + or change to -).", False)],
+                               "(REST and FIRE positions).", False)],
     ], size=9.5)
 
     c.setFont("Helvetica", 7.5)

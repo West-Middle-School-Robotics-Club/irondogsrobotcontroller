@@ -233,8 +233,8 @@ story += steps([
      "flip " + c("MOTOR_REVERSED") + " in Launcher.java"],
     ["2", "Wheel stopped. Put a ball in the path, let go of the left bumper", "gate at REST BLOCKS the ball, servo quiet", "",
      "find " + c("TRIGGER_REST_POSITION") + " with Trigger Servo Test"],
-    ["3", "Hold the left bumper", "gate at FIRE (REST + " + now("TRIGGER_TRAVEL_DEGREES") + " deg) lets the ball pass freely", "", "change " +
-     c("TRIGGER_TRAVEL_DEGREES") + " (Trigger Servo Test)"],
+    ["3", "Hold the left bumper", "gate at FIRE (position " + now("TRIGGER_FIRE_POSITION") + ") lets the ball pass freely", "", "change " +
+     c("TRIGGER_FIRE_POSITION") + " (Trigger Servo Test)"],
     ["4", "Y, then A. Wait 3 s. Read \"Launcher Speed\"", "a steady number: ______ RPM", "",
      c("READY_RPM") + " = about 90% of it: ______"],
     ["5", "B, then A again. Count seconds until \"READY\"", "under 2 s", "", "note it; the operator must wait this long"],
@@ -273,7 +273,7 @@ story += section("Hit-rate test (the \"done when\" of issue #5)",
 story += constants([
     [c("MOTOR_REVERSED"), now("MOTOR_REVERSED"), "", ""],
     [c("TRIGGER_REST_POSITION"), now("TRIGGER_REST_POSITION"), "", ""],
-    [c("TRIGGER_TRAVEL_DEGREES"), now("TRIGGER_TRAVEL_DEGREES"), "", ""],
+    [c("TRIGGER_FIRE_POSITION"), now("TRIGGER_FIRE_POSITION"), "", ""],
     [c("ENCODER_TICKS_PER_REV"), now("ENCODER_TICKS_PER_REV"), "", ""],
     [c("READY_RPM"), now("READY_RPM"), "", ""],
     [c("DEFAULT_SPIN_POWER"), now("DEFAULT_SPIN_POWER"), "", ""],

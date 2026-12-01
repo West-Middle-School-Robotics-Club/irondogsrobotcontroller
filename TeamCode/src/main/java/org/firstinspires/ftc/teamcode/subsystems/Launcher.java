@@ -24,7 +24,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
  *                  REST = in the way, so balls can't reach the flywheel. FIRE = moved clear, so the
  *                  water wheel (Intake) can feed balls through. The operator holds Y to launch.
  *                  Config type: "Servo". The servo itself must be in SERVO mode (not continuous): FIRE is
- *                  TRIGGER_TRAVEL_DEGREES (45) from REST. Missing = OFFLINE, no crash.
+ *                  TRIGGER_FIRE_POSITION (0.23). Missing = OFFLINE, no crash.
  *
  * Speed control, two ways (USE_VELOCITY_CONTROL picks):
  *   false = fixed POWER (decision 032): RUN_WITHOUT_ENCODER at DEFAULT_SPIN_POWER. Simple, but the flywheel
@@ -50,14 +50,12 @@ public class Launcher {
     public static final double TRIGGER_SERVO_RANGE_DEGREES = 270.0;
     // REST blocks the ball path. Found with "Trigger Servo Test" (dpad up / down).
     // Note 11/30: 0.21, found in servo mode (0.2 before was set while the servo was in continuous mode).
-    public static final double TRIGGER_REST_POSITION = 0.20;
-    // How far the gate turns from REST to FIRE (opens the ball path), in degrees. Found with "Trigger Servo Test"
-    // (right stick). Note 11/30: 50.5 (was a 45 starting guess).
-    public static final double TRIGGER_TRAVEL_DEGREES = 45.0;
-    // FIRE = REST + the travel, worked out from the numbers above (0.21 + 50.5 / 270 = 0.397), so it stays the same
-    // angle from REST when REST changes. + = confirmed 11/30 with Trigger Servo Test. Opening the wrong way? + to -.
-    public static final double TRIGGER_FIRE_POSITION =
-            TRIGGER_REST_POSITION + TRIGGER_TRAVEL_DEGREES / TRIGGER_SERVO_RANGE_DEGREES;
+    // Note 12/1: 0.16 (team, goBILDA torque servo 2000-0025-0002).
+    public static final double TRIGGER_REST_POSITION = 0.16;
+    // FIRE opens the ball path. Found with "Trigger Servo Test" (right stick or dpad left / right).
+    // Note 11/30: 0.397 (REST 0.21 + 50.5 degrees), was a 45 degree starting guess.
+    // Note 12/1: a plain position again, 0.23 (team). That is about 19 degrees from REST (0.07 x 270).
+    public static final double TRIGGER_FIRE_POSITION = 0.23;
 
     // Flywheel power (0 to 1), decision 032. TODO(#5): tune with "Launcher Test" and a hit-rate test.
     public static final double DEFAULT_SPIN_POWER = 0.68;
