@@ -35,7 +35,7 @@ SHARED = {
     "A": ("FLYWHEEL on / off", "spins at the power or target on screen"),
     "B": ("STOP the flywheel", ""),
     "X": ("INTAKE + WATER WHEEL on / off", "feeds balls to the launcher"),
-    "LB": ("SHOOT (hold)", "gate open + intake + water wheel ON. Times the shot"),
+    "LB": ("SHOOT (hold)", "opens the gate ONLY (X feeds the balls). Times the shot"),
 }
 
 POWER = dict(SHARED, **{

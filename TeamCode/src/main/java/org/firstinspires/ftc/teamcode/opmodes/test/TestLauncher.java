@@ -37,8 +37,9 @@ import java.util.Arrays;
  *   B                   STOP
  *   RIGHT BUMPER        Switch POWER / VELOCITY mode
  *   X                   Intake + water wheel ON / OFF, the shooting way (intake IN, water wheel UP), to feed balls
- *   HOLD Left Bumper    SHOOT: trigger servo to FIRE AND intake + water wheel ON, so the balls are fed in.
- *                       Let go = trigger back to REST, intake back to what X set. Also measures the shot ("Last shot")
+ *   HOLD Left Bumper    SHOOT: trigger servo (gate) to FIRE. ONLY the gate: the intake + water wheel stay as X set them
+ *                       (11/30), so press X first to feed balls up to the gate. Let go = gate back to REST.
+ *                       Also measures the shot ("Last shot")
  *   HOLD R2 (right trigger), VELOCITY mode only: SLOW STEP, the flywheel holds Launcher.SLOW_STEP_RPM (500) instead
  *                       of the target. Let go = back to the target. Watch the "Speed error graph" (hard braking, see Launcher)
  *   POWER mode (starts at Launcher.DEFAULT_SPIN_POWER, the power Main TeleOp uses):
@@ -143,7 +144,7 @@ public class TestLauncher extends LinearOpMode {
         double lowestAtSeconds = 0.0;
         boolean shotInVelocityMode = false;  // which mode the shot being measured was fired in
         String shotSetting = "";             // the power, or the target + gains, at the moment of the shot
-        String lastPowerShot = "none yet (hold left bumper with a ball)";
+        String lastPowerShot = "none yet (X to feed, then hold left bumper)";
         String lastVelocityShot = "none yet";
         String copiedMessage = "";
 
@@ -244,11 +245,12 @@ public class TestLauncher extends LinearOpMode {
             }
 
             // X = intake + water wheel on / off, the same way Main TeleOp shoots: intake IN, water wheel UP.
-            // Holding LB (SHOOT) also runs them, so one button does the whole shot: gate open + balls fed in.
+            // LB (SHOOT) does NOT run them (11/30): it only opens the gate, like Y in Main TeleOp. X first, so the balls
+            // are already waiting at the gate when LB opens it.
             if (gamepad1.xWasPressed()) {
                 intakeOn = !intakeOn;
             }
-            if (intakeOn || gamepad1.left_bumper) {
+            if (intakeOn) {
                 intake.in();
                 intake.waterWheelUp();
             } else {
@@ -337,7 +339,7 @@ public class TestLauncher extends LinearOpMode {
 
             // ---------- Telemetry ----------
             telemetry.addLine("=== LAUNCHER TEST: " + (velocityMode ? "VELOCITY (PIDF)" : "POWER") + " mode ===");
-            telemetry.addLine("GP1: A spin | B stop | RB switch mode | X intake | hold LB SHOOT (gate + intake)");
+            telemetry.addLine("GP1: A spin | B stop | RB switch mode | X intake | hold LB SHOOT (gate only: X feeds)");
             if (velocityMode) {
                 telemetry.addLine("GP1: L2 target -" + (int) TARGET_STEP_RPM + " | dpad L/R pick gain | dpad U/D change | Y step size");
                 telemetry.addLine("GP1: hold R2 = SLOW STEP to " + (int) Launcher.SLOW_STEP_RPM + " RPM");
@@ -347,8 +349,7 @@ public class TestLauncher extends LinearOpMode {
             }
             telemetry.addLine();
             telemetry.addData("Spinning", isSpinning ? "ON" : "OFF");
-            telemetry.addData("Intake + water wheel", intakeOn ? "ON (feeding)"
-                    : gamepad1.left_bumper ? "ON while shooting (LB)" : "off   (X to start, or hold LB to shoot)");
+            telemetry.addData("Intake + water wheel", intakeOn ? "ON (feeding)" : "off   (X to start: LB only opens the gate)");
             telemetry.addData("Speed", "%.0f RPM", speed);
             // The speed being held: only in VELOCITY mode while spinning (this test drives the motor itself, so it
             // tells the graph its target). 0 = no target (POWER mode or stopped): no error graph.

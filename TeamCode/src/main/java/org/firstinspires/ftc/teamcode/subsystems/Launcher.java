@@ -42,11 +42,11 @@ public class Launcher {
     // Trigger (gate) servo positions (0.0 to 1.0). REST blocks the ball path, FIRE opens it.
     // TODO(#5): find these with "Launcher Test" (hold left bumper = FIRE).
     // Note 11/6: changed firing position to move farther back
-    public static final double TRIGGER_REST_POSITION = 0.3;
-    public static final double TRIGGER_FIRE_POSITION = 0.8;
+    public static final double TRIGGER_REST_POSITION = 0.2;
+    public static final double TRIGGER_FIRE_POSITION = 0.9;
 
     // Flywheel power (0 to 1), decision 032. TODO(#5): tune with "Launcher Test" and a hit-rate test.
-    public static final double DEFAULT_SPIN_POWER = 0.67;
+    public static final double DEFAULT_SPIN_POWER = 0.68;
     // Note 11/8: 1.0 after testing. Was 0.45 on 11/7 (decision 041) and 0.8 on 11/6.
     // Note 11/6: tuned to 0.8, needs to be checked again once we are actually able to launch a ball
     // Note 11/14: tuned to 0.7 after noticing consistent overshooting in our competition matches
@@ -74,7 +74,7 @@ public class Launcher {
     // Landings looked consistent by eye; TODO(#5): hit-rate test on the field (Sunday 11/29).
     // Shots short with the speed steady? Raise this and READY_RPM with it.
     // Note 11/29: tried 2900 and 3400 the same day; now 2800 (team, with P 30 and F 15.5).
-    public static final double TARGET_RPM = 2800.0;
+    public static final double TARGET_RPM = 2900.0;
     // The hub's PIDF gains for speed. F = the power needed for the speed, P brings the speed back after a shot,
     // I fixes an error that stays, D damps wobble.
     public static final double VELOCITY_P = 30.0;
