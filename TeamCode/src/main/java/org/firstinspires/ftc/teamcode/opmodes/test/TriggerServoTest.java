@@ -39,7 +39,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Launcher;
  * Uses the servo directly (test-only, code-structure rule 8), so it can try positions the Launcher subsystem doesn't have.
  */
 // Shown on the Driver Station while the trigger is being set up. Hide it afterwards: add @Disabled above @TeleOp (052).
-
+@Disabled
 @TeleOp(name = "Trigger Servo Test", group = "Tests")
 public class TriggerServoTest extends LinearOpMode {
 
