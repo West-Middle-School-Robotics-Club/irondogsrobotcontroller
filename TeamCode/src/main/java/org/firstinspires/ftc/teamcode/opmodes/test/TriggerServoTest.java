@@ -43,6 +43,9 @@ import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 public class TriggerServoTest extends LinearOpMode {
 
     // ---- Test settings (not robot tunables) ----
+    // The servo this test moves: a spare servo on Control Hub servo port 4 (config type: Servo), NOT the real
+    // launcherTriggerServo. To test the real gate again, change this to Launcher.TRIGGER_SERVO_NAME.
+    static final String TEST_SERVO_NAME = "triggerTestServo";
     static final double REST_STEP_FINE = 0.01;      // position. 0.01 = about 2.7 degrees on a 270 degree range
     static final double REST_STEP_BIG = 0.05;
     static final double FIRE_STEP_FINE_DEGREES = 1.0;
@@ -54,7 +57,7 @@ public class TriggerServoTest extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        Servo trigger = hardwareMap.tryGet(Servo.class, Launcher.TRIGGER_SERVO_NAME);
+        Servo trigger = hardwareMap.tryGet(Servo.class, TEST_SERVO_NAME);
         double range = Launcher.TRIGGER_SERVO_RANGE_DEGREES;
 
         double rest = Launcher.TRIGGER_REST_POSITION;
@@ -68,8 +71,8 @@ public class TriggerServoTest extends LinearOpMode {
         // INIT: nothing moves (G304.H)
         while (opModeInInit()) {
             telemetry.addLine("=== TRIGGER SERVO TEST ===");
-            telemetry.addData("Servo", trigger != null ? "CONNECTED ('" + Launcher.TRIGGER_SERVO_NAME + "')"
-                    : "⚠️ NOT FOUND: '" + Launcher.TRIGGER_SERVO_NAME + "' missing in the DS config (type: Servo)");
+            telemetry.addData("Servo", trigger != null ? "CONNECTED ('" + TEST_SERVO_NAME + "')"
+                    : "⚠️ NOT FOUND: '" + TEST_SERVO_NAME + "' missing in the DS config (type: Servo)");
             telemetry.addLine("The servo must be in SERVO mode (not continuous). Flywheel off, hands clear of the gate.");
             telemetry.addLine("Press START. Nothing moves until you press A, B, LB or push the right stick.");
             telemetry.update();
