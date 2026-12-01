@@ -386,9 +386,14 @@ def read_basic_auton():
                 note = line.split("//", 1)[1].strip() if "//" in line else ""
                 path.append((tuple(ev(g) for g in m.groups()), note))
         routes[route] = (start, path)
-    # The plain-words setup from BasicAuton.setupText(): NEAR first, then FAR, each as (red, blue)
-    setups = re.findall(r'red \?\s*"([^"]+)"\s*:\s*"([^"]+)"', src)
-    consts["SETUP"] = {"NEAR": setups[0], "FAR": setups[1]}
+    # The plain-words setup for each route, as (red, blue). (It used to be read from BasicAuton.setupText(); the
+    # INIT "SET UP" line was removed 12/1, so it lives here now.)
+    consts["SETUP"] = {
+        "NEAR": ("tile A6, BACK touching the RED wall, FRONT facing into the field",
+                 "tile F1, BACK touching the BLUE wall, FRONT facing into the field"),
+        "FAR": ("tile B1, BACK touching the AUDIENCE wall, FRONT facing the FAR wall",
+                "tile E6, BACK touching the FAR wall, FRONT facing the AUDIENCE"),
+    }
     return consts, routes
 
 
@@ -476,7 +481,6 @@ def setup_panel(x0, y0, w, route, red_text, blue_text):
             y += 15
             out.append(Field.text(x0 + 12, y, escape(line), 11.5, INK))
         y += 22
-    out.append(Field.text(x0 + w / 2, y0 + 480, "Same as the SET UP line on the INIT screen", 9, GREY, "middle"))
     return "\n".join(out)
 
 
@@ -494,9 +498,9 @@ def route_sheet(route, consts, routes):
     out = [Field.text(50, 48, f"Auton {route}: LEAVE + PARK  ({TEAM_NAME})", 21, INK, bold=True),
            # The OpModes to pick, as a heading, so the drive team finds them fast
            # Driver Station names (decision 064): just "Auton Red Near" etc.; the Java code behind it is {auton}
-           # FAR has two spots (decision 066): Edge (the one we've used) and Corner (closer to the field corner)
+           # FAR has two spots (decision 066): Back (the one we've used) and Front (closer to the field corner)
            # Decision 069: the drawing shows the Competition backup ("Auton Red Far" ...); Main Auton / Timed Auton
-           # Edge / Corner are in their own Driver Station groups
+           # Back / Front are in their own Driver Station groups
            Field.text(50, 78, f"OpMode:  Auton Red {route.title()}  or  Auton Blue {route.title()}  (Competition group)",
                       16, INK, bold=True),
            Field.text(50, 100, f"Robot's BACK against {where}.", 12, GREY)]
@@ -556,6 +560,260 @@ def route_sheet(route, consts, routes):
     return svg_page("\n".join(out))
 
 
+# ---------------------------------------------------------------------------
+# Shoot Auton route sheets (decisions 077, 078): read straight from ShootAuton.java
+# ---------------------------------------------------------------------------
+SHOOT_AUTON_JAVA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src", "main", "java",
+                                "org", "firstinspires", "ftc", "teamcode", "opmodes", "auto", "shoot", "ShootAuton.java")
+SHOOT_SETUP = ("tile C1, BACK touching the AUDIENCE wall, FRONT facing the FAR wall",
+               "tile D6, BACK touching the FAR wall, FRONT facing the AUDIENCE")
+# the sheets: file name, Java path name, title, where it parks, the OpModes
+SHOOT_SHEETS = [
+    ("shoot-park-front", "SHOOT_PARK_FRONT", "Shoot Auton PARK FRONT", "Front",
+     "Shoot Auton Red / Blue Front   |   Timed Shoot Red / Blue Front"),
+    ("shoot-park-back", "SHOOT_PARK_BACK", "Shoot Auton PARK BACK", "Back",
+     "Shoot Auton Red / Blue Back   |   Timed Shoot Red / Blue Back"),
+    ("shoot-hive-front", "SHOOT_HIVE_FRONT", "Shoot Auton UNDER HIVE FRONT", "Front",
+     "Shoot Auton Under Hive Red / Blue Front   |   Timed Shoot Under Hive Red / Blue Front"),
+    ("shoot-hive-back", "SHOOT_HIVE_BACK", "Shoot Auton UNDER HIVE BACK", "Back",
+     "Shoot Auton Under Hive Red / Blue Back   |   Timed Shoot Under Hive Red / Blue Back"),
+]
+
+
+def read_shoot_auton(name):
+    """The robot moves in <name>_PATH from ShootAuton.java: [((forward, left, heading), note), ...]."""
+    import re
+    src = open(SHOOT_AUTON_JAVA, encoding="utf-8").read()
+    block = re.search(name + r"_PATH\s*=\s*\{(.*?)\};", src, re.S).group(1)
+    pose_re = r"\bpose\(\s*([^,]+?)\s*,\s*([^,]+?)\s*,\s*([^)]+?)\s*\)"
+    moves = []
+    for line in block.splitlines():
+        m = re.search(pose_re, line)
+        if m:
+            note = line.split("//", 1)[1].strip() if "//" in line else ""
+            moves.append((tuple(float(g) for g in m.groups()), note))
+    return moves
+
+
+def shoot_sheet(file_name, java_name, title, spot, opmodes, consts):
+    """One printable page per Shoot Auton route: Red and Blue on the field, what happens, the steps, a test log."""
+    length, width = consts["ROBOT_LENGTH_IN"], consts["ROBOT_WIDTH_IN"]
+    moves = read_shoot_auton(java_name)
+    # RED start: back center of tile C1 (field x = -72 + length / 2, y = 12), facing +X (the far wall). The moves are
+    # robot moves (forward = +X, left = +Y at heading 0), the same for BLUE, which is RED turned 180 degrees.
+    start = (-72.0 + length / 2, 12.0, 0.0)
+    path = [((start[0] + fwd, start[1] + left, hd), note) for (fwd, left, hd), note in moves]
+    tiles = {"Front": "between tiles A6 and A5 (BLUE: F1 and F2)", "Back": "between tiles A5 and A4 (BLUE: F2 and F3)"}[spot]
+
+    out = [Field.text(50, 48, f"{title}  ({TEAM_NAME})", 21, INK, bold=True),
+           Field.text(50, 76, "OpModes:  " + opmodes, 13, INK, bold=True),
+           Field.text(50, 98, "Robot's BACK against the wall at the back center of C1 (BLUE D6), right in front of the HIVE.", 12, GREY),
+           Field.text(50, 116, f"SHOOTS first, where it starts, then drives to PARK {tiles}.", 12, INK, bold=True)]
+    top = 156
+    f = Field(left=95, top=top, scale=3.0)
+    out.append(setup_panel(620, top - 15, 200, "SHOOT", SHOOT_SETUP[0], SHOOT_SETUP[1]))
+    out.append(f.draw(show_axes=False))
+    out.append(draw_route(f, start, path, length, width, RED))
+    out.append(draw_route(f, to_blue(start), [(to_blue(p), n) for p, n in path], length, width, BLUE))
+
+    ky = top + f.size() + 50
+    out.append(Field.text(50, ky, "Filled box = START (arrow = FRONT, black bar = BACK).  Numbered circles = waypoints.  "
+                          "Dashed box = PARK.", 10.5, INK))
+    out.append(Field.text(50, ky + 16, f"Robot size used: {length:g} x {width:g} in. Blue = Red rotated 180° (decision 011). "
+                          "The moves are the same for both alliances.", 10.5, GREY))
+    out.append(Field.text(50, ky + 32, "Field positions are for the picture only: the robot drives the MOVES (forward / left from where it starts).",
+                          10.5, GREY))
+
+    # What happens, in order
+    y = ky + 62
+    out.append(Field.text(50, y, "What happens", 14, INK, bold=True))
+    steps = ["START: nothing moves in INIT. Set the start delay with dpad up / down if needed.",
+             "Flywheel, intake and water wheel start; gate CLOSED 2 s (FLYWHEEL_SPIN_UP_S), then held OPEN 6 s (SHOOT_TIME_S).",
+             "Then everything turns OFF and it drives the steps below to PARK."]
+    for i, t in enumerate(steps):
+        out.append(Field.text(50, y + 20 + i * 17, f"{i + 1}.  " + t, 11, INK))
+
+    ty = y + 20 + len(steps) * 17 + 22
+    out.append(Field.text(50, ty, "The steps (in inches, from where it starts)", 14, INK, bold=True))
+    cols = [50, 105, 215, 335, 470]
+    heads = ["Step", "Forward / Left", "RED x, y (picture)", "BLUE x, y (picture)", "What happens"]
+    for c, h in zip(cols, heads):
+        out.append(Field.text(c, ty + 22, h, 11, GREY, bold=True))
+    rows = [("Start", ((0.0, 0.0, 0.0), "SHOOT here"), start)] + \
+           [(str(i), (m[0], m[1]), p[0]) for i, (m, p) in enumerate(zip(moves, path), start=1)]
+    for r, (label, mv, fpose) in enumerate(rows):
+        yy = ty + 42 + r * 17
+        b = to_blue(fpose)
+        if label == "Start":
+            fl, note = "0, 0", "SHOOT here"
+        else:
+            fl, note = f"{mv[0][0]:g}, {mv[0][1]:g}", mv[1]
+        out.append(Field.text(cols[0], yy, label, 11, INK, bold=True))
+        out.append(Field.text(cols[1], yy, fl, 11, INK))
+        out.append(Field.text(cols[2], yy, f"{fpose[0]:g}, {fpose[1]:g}", 11, RED))
+        out.append(Field.text(cols[3], yy, f"{b[0]:g}, {b[1]:g}", 11, BLUE))
+        out.append(Field.text(cols[4], yy, escape(note)[:50], 11, INK))
+
+    ly = ty + 42 + len(rows) * 17 + 24
+    out.append(Field.text(50, ly, "Test log: 5 good runs in a row = ready for competition", 14, INK, bold=True))
+    heads = ["Run", "Red / Blue", "Delay (s)", "Balls in (of 4)", "Parked? (Y/N)", "Time (s)", "Notes (overshoot, short, bumped...)"]
+    xs = [50, 95, 170, 240, 350, 440, 510]
+    for x, h in zip(xs, heads):
+        out.append(Field.text(x, ly + 22, h, 10.5, GREY, bold=True))
+    for r in range(5):
+        yy = ly + 30 + r * 22
+        out.append(f'<line x1="50" y1="{yy + 18}" x2="{PAGE_W - 50}" y2="{yy + 18}" stroke="#c4c8d0" stroke-width="1"/>')
+        out.append(Field.text(58, yy + 14, str(r + 1), 11, INK))
+    out.append(footer())
+    return svg_page("\n".join(out))
+
+
+# ---------------------------------------------------------------------------
+# Main Auton (coordinates) and Timed Auton (times) route sheets, per spot (decisions 069, 076, 077)
+# ---------------------------------------------------------------------------
+AUTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src", "main", "java",
+                        "org", "firstinspires", "ftc", "teamcode", "opmodes", "auto")
+MAIN_AUTON_JAVA = os.path.join(AUTO_DIR, "main", "MainAuton.java")
+TIMED_AUTON_JAVA = os.path.join(AUTO_DIR, "timed", "TimedAuton.java")
+# RED start (center of the robot, back on the wall) and heading for each route. The moves are robot moves from there
+# (forward / left), the same for BLUE, which is RED turned 180 degrees. NEAR starts facing -90 (decision 053).
+AUTON_START = {"NEAR": (60.0, 63.0 - 0.0, -90.0), "FAR": (-72.0, 36.0, 0.0)}   # FAR x is fixed below from the robot length
+# How far the robot goes in a given time at DRIVE_POWER (the estimate used for the Timed Auton times, 12/1):
+# forward: 15.5 in/s + 7.5 in of coasting, sideways: 11 in/s + 3 in
+FWD_IN_PER_S, FWD_COAST_IN, SIDE_IN_PER_S, SIDE_COAST_IN = 15.5, 7.5, 11.0, 3.0
+SPOT_TILES = {"Front": "between tiles A6 and A5 (BLUE: F1 and F2)", "Back": "between tiles A5 and A4 (BLUE: F2 and F3)"}
+SPOT_START = {"NEAR": "the back center of A6 (BLUE F1)", "FAR": "the back center of B1 (BLUE E6)"}
+AUTON_SHEETS = [(kind, route, spot) for kind in ("main", "timed") for route in ("NEAR", "FAR") for spot in ("Front", "Back")]
+
+
+def read_moves(java_file, name):
+    """The robot moves in 'name = { pose(forward, left, 0), // note ... };' as [((forward, left), note), ...]."""
+    import re
+    src = open(java_file, encoding="utf-8").read()
+    block = re.search(name + r"\s*=\s*\{(.*?)\};", src, re.S).group(1)
+    pose_re = r"\bpose\(\s*([^,]+?)\s*,\s*([^,]+?)\s*,\s*([^)]+?)\s*\)"
+    moves = []
+    for line in block.splitlines():
+        m = re.search(pose_re, line)
+        if m:
+            note = line.split("//", 1)[1].strip() if "//" in line else ""
+            moves.append(((float(m.group(1)), float(m.group(2))), note))
+    return moves
+
+
+def timed_moves(route, spot):
+    """The Timed Auton moves from the times in TimedAuton.java, as the same cumulative [((forward, left), note), ...]."""
+    import re
+    src = open(TIMED_AUTON_JAVA, encoding="utf-8").read()
+    t = {k: float(v) for k, v in re.findall(r"static final double (\w+)\s*=\s*([0-9.]+);", src)}
+    sp = spot.upper()
+    fwd = lambda secs: FWD_IN_PER_S * secs + FWD_COAST_IN
+    side = lambda secs: SIDE_IN_PER_S * secs + SIDE_COAST_IN
+    if route == "NEAR":
+        f, r, b = t[f"NEAR_{sp}_FORWARD_S"], t[f"NEAR_{sp}_RIGHT_S"], t[f"NEAR_{sp}_BACK_S"]
+        df, dr, db = fwd(f), side(r), fwd(b)
+        return [((df, 0.0), f"{f:g} s forward (about {df:.0f} in)"),
+                ((df, -dr), f"{r:g} s right (about {dr:.0f} in)"),
+                ((df - db, -dr), f"{b:g} s back (about {db:.0f} in): PARK")]
+    f, l = t[f"FAR_{sp}_FORWARD_S"], t[f"FAR_{sp}_LEFT_S"]
+    df, dl = fwd(f), side(l)
+    return [((df, 0.0), f"{f:g} s forward (about {df:.0f} in)"),
+            ((df, dl), f"{l:g} s left (about {dl:.0f} in): PARK")]
+
+
+def auton_sheet(kind, route, spot, consts):
+    """One printable page: Main Auton (coordinates) or Timed Auton (times), one route + spot, Red and Blue drawn."""
+    import math
+    length, width = consts["ROBOT_LENGTH_IN"], consts["ROBOT_WIDTH_IN"]
+    main = kind == "main"
+    if main:
+        moves = read_moves(MAIN_AUTON_JAVA, f"MAIN_{route}_{spot.upper()}_PATH")
+    else:
+        moves = timed_moves(route, spot)
+    sx, sy, sh = AUTON_START[route]
+    if route == "FAR":
+        sx = -72.0 + length / 2
+    start = (sx, sy, sh)
+    hr = math.radians(sh)
+    fx, fy = math.cos(hr), math.sin(hr)        # forward, field coordinates
+    lx, ly = -math.sin(hr), math.cos(hr)       # left
+    path = [((sx + fw * fx + lf * lx, sy + fw * fy + lf * ly, sh), note) for (fw, lf), note in moves]
+
+    name = "Main Auton" if main else "Timed Auton"
+    spot_up = spot.upper()
+    out = [Field.text(50, 48, f"{name} {route} {spot_up}: LEAVE + PARK  ({TEAM_NAME})", 21, INK, bold=True),
+           Field.text(50, 76, f"OpModes:  {name} Red / Blue {route.title()} {spot}", 16, INK, bold=True),
+           Field.text(50, 98, f"Robot's BACK against the wall at {SPOT_START[route]}.", 12, GREY),
+           Field.text(50, 116, f"PARKS {SPOT_TILES[spot]}. " + ("Drives by COORDINATES (Pinpoint)." if main else
+                      "Drives by TIME (no sensors)."), 12, INK, bold=True)]
+    top = 156
+    f = Field(left=95, top=top, scale=3.0)
+    red_setup, blue_setup = consts["SETUP"][route]
+    out.append(setup_panel(620, top - 15, 200, route, red_setup, blue_setup))
+    out.append(f.draw(show_axes=False))
+    out.append(draw_route(f, start, path, length, width, RED))
+    out.append(draw_route(f, to_blue(start), [(to_blue(p), n) for p, n in path], length, width, BLUE))
+
+    ky = top + f.size() + 50
+    out.append(Field.text(50, ky, "Filled box = START (arrow = FRONT, black bar = BACK).  Numbered circles = waypoints.  "
+                          "Dashed box = PARK.", 10.5, INK))
+    out.append(Field.text(50, ky + 16, f"Robot size used: {length:g} x {width:g} in. Blue = Red rotated 180° (decision 011). "
+                          "The moves are the same for both alliances.", 10.5, GREY))
+    if main:
+        out.append(Field.text(50, ky + 32, "Positions are in the picture only: the robot drives the MOVES (forward / left from where it "
+                              "starts). Numbers: MainAuton.java.", 10.5, GREY))
+    else:
+        out.append(Field.text(50, ky + 32, "Distances are ESTIMATES from the times (15.5 in/s forward + 7.5 in coasting, 11 in/s sideways "
+                              "+ 3 in). Times: TimedAuton.java.", 10.5, GREY))
+
+    y = ky + 62
+    out.append(Field.text(50, y, "What happens", 14, INK, bold=True))
+    if main:
+        steps = ["START: nothing moves in INIT. Keep the robot STILL until the Pinpoint says READY. Dpad up / down = start delay.",
+                 "Drives each step in the table using the Pinpoint (not timers). It waits until it is close enough AND stopped.",
+                 "Lights: GREEN = reached every step, YELLOW = stopped early (timeout, out of time, or Pinpoint not ready)."]
+    else:
+        steps = ["START: nothing moves in INIT. No Pinpoint, no encoders, no lights: nothing to wait for.",
+                 "Drives each move for a set time at DRIVE_POWER (0.3), and sits still PAUSE_S (0.5 s) between moves.",
+                 "Battery level and bumps change how far it goes: test with a charged battery, then tune the times."]
+    for i, t in enumerate(steps):
+        out.append(Field.text(50, y + 20 + i * 17, f"{i + 1}.  " + t, 11, INK))
+
+    ty = y + 20 + len(steps) * 17 + 22
+    out.append(Field.text(50, ty, "The steps (in inches, from where it starts)", 14, INK, bold=True))
+    cols = [50, 105, 215, 335, 470]
+    heads = ["Step", "Forward / Left", "RED x, y (picture)", "BLUE x, y (picture)", "What happens"]
+    for c, h in zip(cols, heads):
+        out.append(Field.text(c, ty + 22, h, 11, GREY, bold=True))
+    rows = [("Start", (0.0, 0.0), start, "Robot set up here")] + \
+           [(str(i), m[0], p[0], m[1]) for i, (m, p) in enumerate(zip(moves, path), start=1)]
+    for r, (label, mv, fpose, note) in enumerate(rows):
+        yy = ty + 42 + r * 17
+        b = to_blue(fpose)
+        out.append(Field.text(cols[0], yy, label, 11, INK, bold=True))
+        out.append(Field.text(cols[1], yy, f"{mv[0]:.0f}, {mv[1]:.0f}", 11, INK))
+        out.append(Field.text(cols[2], yy, f"{fpose[0]:.0f}, {fpose[1]:.0f}", 11, RED))
+        out.append(Field.text(cols[3], yy, f"{b[0]:.0f}, {b[1]:.0f}", 11, BLUE))
+        out.append(Field.text(cols[4], yy, escape(note)[:62], 11, INK))
+
+    ly = ty + 42 + len(rows) * 17 + 24
+    out.append(Field.text(50, ly, "Test log: 5 good runs in a row = ready for competition", 14, INK, bold=True))
+    if main:
+        heads = ["Run", "Red / Blue", "Delay (s)", "Parked? (Y/N)", "Lights", "Time (s)", "Notes (overshoot, short, bumped...)"]
+        xs = [50, 95, 170, 240, 340, 405, 470]
+    else:
+        heads = ["Run", "Red / Blue", "Parked? (Y/N)", "Off the wall? (Y/N)", "Measured forward / side (in)", "Notes (too short, too far...)"]
+        xs = [50, 95, 175, 265, 380, 535]
+    for x, h in zip(xs, heads):
+        out.append(Field.text(x, ly + 22, h, 10.5, GREY, bold=True))
+    for r in range(5):
+        yy = ly + 30 + r * 22
+        out.append(f'<line x1="50" y1="{yy + 18}" x2="{PAGE_W - 50}" y2="{yy + 18}" stroke="#c4c8d0" stroke-width="1"/>')
+        out.append(Field.text(58, yy + 14, str(r + 1), 11, INK))
+    out.append(footer())
+    return svg_page("\n".join(out))
+
+
 def save(name, svg):
     here = os.path.dirname(os.path.abspath(__file__))
     path = os.path.join(here, name + ".svg")
@@ -580,3 +838,7 @@ if __name__ == "__main__":
     consts, routes = read_basic_auton()
     for route in ("NEAR", "FAR"):
         save("auton-" + route.lower(), route_sheet(route, consts, routes))
+    for file_name, java_name, title, spot, opmodes in SHOOT_SHEETS:
+        save(file_name, shoot_sheet(file_name, java_name, title, spot, opmodes, consts))
+    for kind, route, spot in AUTON_SHEETS:
+        save(f"{kind}-{route.lower()}-{spot.lower()}", auton_sheet(kind, route, spot, consts))

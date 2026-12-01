@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 850 1100">
+<rect width="850" height="1100" fill="white"/>
+<text x="50.0" y="48.0" font-family="Helvetica, Arial, sans-serif" font-size="21.0" fill="#111827" text-anchor="start" font-weight="bold">Shoot Auton PARK FRONT  (WMS Irondogs)</text>
+<text x="50.0" y="76.0" font-family="Helvetica, Arial, sans-serif" font-size="13.0" fill="#111827" text-anchor="start" font-weight="bold">OpModes:  Shoot Auton Red / Blue Front   |   Timed Shoot Red / Blue Front</text>
+<text x="50.0" y="98.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#6b7280" text-anchor="start">Robot's BACK against the wall at the back center of C1 (BLUE D6), right in front of the HIVE.</text>
+<text x="50.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#111827" text-anchor="start" font-weight="bold">SHOOTS first, where it starts, then drives to PARK between tiles A6 and A5 (BLUE: F1 and F2).</text>
+<rect x="620" y="141" width="200" height="490" fill="#fef9c3" stroke="#a16207" stroke-width="2" rx="8"/>
+<text x="720.0" y="171.0" font-family="Helvetica, Arial, sans-serif" font-size="24.0" fill="#111827" text-anchor="middle" font-weight="bold">SET UP</text>
+<text x="720.0" y="193.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="bold">BACK against the wall</text>
+<rect x="650.0" y="211" width="12" height="80" fill="#9ca3af"/>
+<text x="656.0" y="305.0" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">WALL</text>
+<rect x="662.0" y="227" width="64" height="48" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<line x1="662.0" y1="227" x2="662.0" y2="275" stroke="#111827" stroke-width="6"/>
+<text x="668.0" y="255.0" font-family="Helvetica, Arial, sans-serif" font-size="10.0" fill="#111827" text-anchor="start" font-weight="bold">BACK</text>
+<line x1="718.0" y1="251.0" x2="766.0" y2="251.0" stroke="#111827" stroke-width="3"/><polygon points="766.0,251.0 760.6,253.6 760.6,248.4" fill="#111827"/>
+<text x="748.0" y="243.0" font-family="Helvetica, Arial, sans-serif" font-size="10.0" fill="#111827" text-anchor="middle" font-weight="bold">FRONT</text>
+<text x="720.0" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#15803d" text-anchor="middle" font-weight="bold">YES: back on the wall</text>
+<rect x="675.0" y="346" width="12" height="80" fill="#9ca3af"/>
+<text x="681.0" y="440.0" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">WALL</text>
+<rect x="687.0" y="354" width="48" height="64" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<line x1="711.0" y1="412.0" x2="711.0" y2="358.0" stroke="#6b7280" stroke-width="3"/><polygon points="711.0,358.0 713.6,363.4 708.4,363.4" fill="#6b7280"/>
+<line x1="670.0" y1="346" x2="765.0" y2="426" stroke="#d62828" stroke-width="6"/>
+<line x1="765.0" y1="346" x2="670.0" y2="426" stroke="#d62828" stroke-width="6"/>
+<text x="720.0" y="459.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#d62828" text-anchor="middle" font-weight="bold">NO: side on the wall</text>
+<text x="632.0" y="489.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#d62828" text-anchor="start" font-weight="bold">RED:</text>
+<text x="632.0" y="504.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="start">tile C1, BACK touching the</text>
+<text x="632.0" y="519.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="start">AUDIENCE wall, FRONT facing</text>
+<text x="632.0" y="534.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="start">the FAR wall</text>
+<text x="632.0" y="556.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#1d4ed8" text-anchor="start" font-weight="bold">BLUE:</text>
+<text x="632.0" y="571.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="start">tile D6, BACK touching the</text>
+<text x="632.0" y="586.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="start">FAR wall, FRONT facing the</text>
+<text x="632.0" y="601.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="start">AUDIENCE</text>
+<rect x="95.0" y="156.0" width="216.0" height="432.0" fill="#fde8e8" stroke="none" stroke-width="1" />
+<rect x="311.0" y="156.0" width="216.0" height="432.0" fill="#e3ebfd" stroke="none" stroke-width="1" />
+<line x1="167.0" y1="156" x2="167.0" y2="588.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="95" y1="228.0" x2="527.0" y2="228.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="239.0" y1="156" x2="239.0" y2="588.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="95" y1="300.0" x2="527.0" y2="300.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="311.0" y1="156" x2="311.0" y2="588.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="95" y1="372.0" x2="527.0" y2="372.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="383.0" y1="156" x2="383.0" y2="588.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="95" y1="444.0" x2="527.0" y2="444.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="455.0" y1="156" x2="455.0" y2="588.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="95" y1="516.0" x2="527.0" y2="516.0" stroke="#c4c8d0" stroke-width="1"/>
+<line x1="311.0" y1="156" x2="311.0" y2="588.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="131.0" y="153.8" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">A</text>
+<text x="131.0" y="597.9" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">A</text>
+<text x="203.0" y="153.8" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">B</text>
+<text x="203.0" y="597.9" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">B</text>
+<text x="275.0" y="153.8" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">C</text>
+<text x="275.0" y="597.9" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">C</text>
+<text x="347.0" y="153.8" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">D</text>
+<text x="347.0" y="597.9" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">D</text>
+<text x="419.0" y="153.8" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">E</text>
+<text x="419.0" y="597.9" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">E</text>
+<text x="491.0" y="153.8" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">F</text>
+<text x="491.0" y="597.9" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">F</text>
+<text x="89.6" y="555.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">1</text>
+<text x="532.4" y="555.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">1</text>
+<text x="89.6" y="483.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">2</text>
+<text x="532.4" y="483.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">2</text>
+<text x="89.6" y="411.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">3</text>
+<text x="532.4" y="411.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">3</text>
+<text x="89.6" y="339.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">4</text>
+<text x="532.4" y="339.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">4</text>
+<text x="89.6" y="267.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">5</text>
+<text x="532.4" y="267.1" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">5</text>
+<text x="89.6" y="195.2" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">6</text>
+<text x="532.4" y="195.2" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">6</text>
+<rect x="95.0" y="231.0" width="33.0" height="69.0" fill="#f6b3b3" stroke="#d62828" stroke-width="2" />
+<rect x="494.0" y="444.0" width="33.0" height="69.0" fill="#b3c6f6" stroke="#1d4ed8" stroke-width="2" />
+<rect x="95.0" y="582.0" width="69.0" height="6.0" fill="#d62828" stroke="none" stroke-width="1" />
+<rect x="458.0" y="156.0" width="69.0" height="6.0" fill="#1d4ed8" stroke="none" stroke-width="1" />
+<text x="130.7" y="264.5" font-family="Helvetica, Arial, sans-serif" font-size="6.8" fill="#d62828" text-anchor="start" font-weight="bold">LOADING</text>
+<text x="130.7" y="271.2" font-family="Helvetica, Arial, sans-serif" font-size="6.8" fill="#d62828" text-anchor="start" font-weight="bold">ZONE</text>
+<text x="491.3" y="477.5" font-family="Helvetica, Arial, sans-serif" font-size="6.8" fill="#1d4ed8" text-anchor="end" font-weight="bold">LOADING</text>
+<text x="491.3" y="484.2" font-family="Helvetica, Arial, sans-serif" font-size="6.8" fill="#1d4ed8" text-anchor="end" font-weight="bold">ZONE</text>
+<text x="129.5" y="579.3" font-family="Helvetica, Arial, sans-serif" font-size="6.8" fill="#d62828" text-anchor="middle" font-weight="bold">GARDEN</text>
+<text x="492.5" y="170.1" font-family="Helvetica, Arial, sans-serif" font-size="6.8" fill="#1d4ed8" text-anchor="middle" font-weight="bold">GARDEN</text>
+<rect x="252.5" y="297.9" width="117.0" height="148.2" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5" />
+<rect x="248.0" y="316.5" width="60.0" height="39.0" fill="white" stroke="#d62828" stroke-width="2.5" />
+<text x="278.0" y="336.3" font-family="Helvetica, Arial, sans-serif" font-size="5.7" fill="#6b7280" text-anchor="middle">down</text>
+<text x="278.0" y="343.1" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#6b7280" text-anchor="middle">tags 30-33</text>
+<rect x="248.0" y="388.5" width="60.0" height="39.0" fill="#d62828" stroke="#d62828" stroke-width="2.5" fill-opacity="0.35"/>
+<text x="278.0" y="408.3" font-family="Helvetica, Arial, sans-serif" font-size="7.8" fill="#d62828" text-anchor="middle" font-weight="bold">UP</text>
+<text x="278.0" y="415.1" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#6b7280" text-anchor="middle">tags 34-37</text>
+<rect x="314.0" y="316.5" width="60.0" height="39.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2.5" fill-opacity="0.35"/>
+<text x="344.0" y="336.3" font-family="Helvetica, Arial, sans-serif" font-size="7.8" fill="#1d4ed8" text-anchor="middle" font-weight="bold">UP</text>
+<text x="344.0" y="343.1" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#6b7280" text-anchor="middle">tags 42-45</text>
+<rect x="314.0" y="388.5" width="60.0" height="39.0" fill="white" stroke="#1d4ed8" stroke-width="2.5" />
+<text x="344.0" y="408.3" font-family="Helvetica, Arial, sans-serif" font-size="5.7" fill="#6b7280" text-anchor="middle">down</text>
+<text x="344.0" y="415.1" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#6b7280" text-anchor="middle">tags 38-41</text>
+<text x="311.0" y="305.0" font-family="Helvetica, Arial, sans-serif" font-size="6.8" fill="#111827" text-anchor="middle" font-weight="bold">HIVE</text>
+<circle cx="104.0" cy="444.0" r="9.0" fill="#fde68a" stroke="#a16207" stroke-width="1.5"/>
+<circle cx="239.0" cy="165.0" r="9.0" fill="#fde68a" stroke="#a16207" stroke-width="1.5"/>
+<circle cx="518.0" cy="300.0" r="9.0" fill="#fde68a" stroke="#a16207" stroke-width="1.5"/>
+<circle cx="383.0" cy="579.0" r="9.0" fill="#fde68a" stroke="#a16207" stroke-width="1.5"/>
+<rect x="95" y="156" width="432.0" height="432.0" fill="none" stroke="#111827" stroke-width="3"/>
+<text x="311.0" y="141.6" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle">FAR WALL</text>
+<text x="311.0" y="610.5" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle" font-weight="bold">AUDIENCE</text>
+<text x="77.9" y="372.0" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#d62828" font-weight="bold" text-anchor="middle" transform="rotate(-90 77.9 372.0)">RED ALLIANCE AREA</text>
+<text x="544.1" y="372.0" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#1d4ed8" font-weight="bold" text-anchor="middle" transform="rotate(90 544.1 372.0)">BLUE ALLIANCE AREA</text>
+<text x="203.0" y="480.0" font-family="Helvetica, Arial, sans-serif" font-size="7.2" fill="#d62828" text-anchor="middle" font-weight="bold">RED SIDE (A-C)</text>
+<text x="419.0" y="264.0" font-family="Helvetica, Arial, sans-serif" font-size="7.2" fill="#1d4ed8" text-anchor="middle" font-weight="bold">BLUE SIDE (D-F)</text>
+<polygon points="251.0,534.1 299.0,534.1 299.0,588.0 251.0,588.0" fill="#d62828" fill-opacity="0.35" stroke="#d62828" stroke-width="2.5"/>
+<line x1="275.0" y1="561.0" x2="275.0" y2="536.8" stroke="#d62828" stroke-width="2"/><polygon points="275.0,536.8 277.6,542.2 272.4,542.2" fill="#d62828"/>
+<line x1="299.0" y1="588.0" x2="251.0" y2="588.0" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+<text x="275.0" y="565.5" font-family="Helvetica, Arial, sans-serif" font-size="7.8" fill="#d62828" text-anchor="middle" font-weight="bold">START</text>
+<line x1="275.0" y1="561.0" x2="203.0" y2="555.0" stroke="#d62828" stroke-width="3"/><polygon points="203.0,555.0 208.6,552.9 208.2,558.1" fill="#d62828"/>
+<circle cx="203.0" cy="555.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
+<text x="203.0" y="557.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">1</text>
+<line x1="203.0" y1="555.0" x2="194.0" y2="225.0" stroke="#d62828" stroke-width="3"/><polygon points="194.0,225.0 196.8,230.4 191.5,230.5" fill="#d62828"/>
+<circle cx="194.0" cy="225.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
+<text x="194.0" y="227.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">2</text>
+<line x1="194.0" y1="225.0" x2="128.0" y2="225.0" stroke="#d62828" stroke-width="3"/><polygon points="128.0,225.0 133.4,222.4 133.4,227.6" fill="#d62828"/>
+<circle cx="128.0" cy="225.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
+<text x="128.0" y="227.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">3</text>
+<polygon points="104.0,198.1 152.0,198.1 152.0,252.0 104.0,252.0" fill="none" fill-opacity="0.35" stroke="#d62828" stroke-width="2.5" stroke-dasharray="6,4"/>
+<line x1="128.0" y1="225.0" x2="128.0" y2="200.8" stroke="#d62828" stroke-width="2"/><polygon points="128.0,200.8 130.6,206.2 125.4,206.2" fill="#d62828"/>
+<polygon points="371.0,209.9 323.0,209.9 323.0,156.0 371.0,156.0" fill="#1d4ed8" fill-opacity="0.35" stroke="#1d4ed8" stroke-width="2.5"/>
+<line x1="347.0" y1="183.0" x2="347.0" y2="207.2" stroke="#1d4ed8" stroke-width="2"/><polygon points="347.0,207.2 344.4,201.8 349.6,201.8" fill="#1d4ed8"/>
+<line x1="323.0" y1="156.0" x2="371.0" y2="156.0" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+<text x="347.0" y="187.5" font-family="Helvetica, Arial, sans-serif" font-size="7.8" fill="#1d4ed8" text-anchor="middle" font-weight="bold">START</text>
+<line x1="347.0" y1="183.0" x2="419.0" y2="189.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="419.0,189.0 413.4,191.1 413.8,185.9" fill="#1d4ed8"/>
+<circle cx="419.0" cy="189.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
+<text x="419.0" y="191.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">1</text>
+<line x1="419.0" y1="189.0" x2="428.0" y2="519.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="428.0,519.0 425.2,513.6 430.5,513.5" fill="#1d4ed8"/>
+<circle cx="428.0" cy="519.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
+<text x="428.0" y="521.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">2</text>
+<line x1="428.0" y1="519.0" x2="494.0" y2="519.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="494.0,519.0 488.6,521.6 488.6,516.4" fill="#1d4ed8"/>
+<circle cx="494.0" cy="519.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
+<text x="494.0" y="521.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">3</text>
+<polygon points="518.0,545.9 470.0,545.9 470.0,492.0 518.0,492.0" fill="none" fill-opacity="0.35" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6,4"/>
+<line x1="494.0" y1="519.0" x2="494.0" y2="543.2" stroke="#1d4ed8" stroke-width="2"/><polygon points="494.0,543.2 491.4,537.8 496.6,537.8" fill="#1d4ed8"/>
+<text x="50.0" y="638.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#111827" text-anchor="start">Filled box = START (arrow = FRONT, black bar = BACK).  Numbered circles = waypoints.  Dashed box = PARK.</text>
+<text x="50.0" y="654.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start">Robot size used: 17.98 x 15.99 in. Blue = Red rotated 180° (decision 011). The moves are the same for both alliances.</text>
+<text x="50.0" y="670.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start">Field positions are for the picture only: the robot drives the MOVES (forward / left from where it starts).</text>
+<text x="50.0" y="700.0" font-family="Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="bold">What happens</text>
+<text x="50.0" y="720.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">1.  START: nothing moves in INIT. Set the start delay with dpad up / down if needed.</text>
+<text x="50.0" y="737.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">2.  Flywheel, intake and water wheel start; gate CLOSED 2 s (FLYWHEEL_SPIN_UP_S), then held OPEN 6 s (SHOOT_TIME_S).</text>
+<text x="50.0" y="754.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">3.  Then everything turns OFF and it drives the steps below to PARK.</text>
+<text x="50.0" y="793.0" font-family="Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="bold">The steps (in inches, from where it starts)</text>
+<text x="50.0" y="815.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#6b7280" text-anchor="start" font-weight="bold">Step</text>
+<text x="105.0" y="815.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#6b7280" text-anchor="start" font-weight="bold">Forward / Left</text>
+<text x="215.0" y="815.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#6b7280" text-anchor="start" font-weight="bold">RED x, y (picture)</text>
+<text x="335.0" y="815.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#6b7280" text-anchor="start" font-weight="bold">BLUE x, y (picture)</text>
+<text x="470.0" y="815.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#6b7280" text-anchor="start" font-weight="bold">What happens</text>
+<text x="50.0" y="835.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start" font-weight="bold">Start</text>
+<text x="105.0" y="835.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">0, 0</text>
+<text x="215.0" y="835.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">-63.01, 12</text>
+<text x="335.0" y="835.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">63.01, -12</text>
+<text x="470.0" y="835.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">SHOOT here</text>
+<text x="50.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start" font-weight="bold">1</text>
+<text x="105.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">2, 24</text>
+<text x="215.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">-61.01, 36</text>
+<text x="335.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">61.01, -36</text>
+<text x="470.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">24 in left (into the B column), 2 in forward</text>
+<text x="50.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start" font-weight="bold">2</text>
+<text x="105.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">112, 27</text>
+<text x="215.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">48.99, 39</text>
+<text x="335.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-48.99, -39</text>
+<text x="470.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">the long drive</text>
+<text x="50.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start" font-weight="bold">3</text>
+<text x="105.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">112, 49</text>
+<text x="215.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">48.99, 61</text>
+<text x="335.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-48.99, -61</text>
+<text x="470.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">PARK: 22 in more to the left</text>
+<text x="50.0" y="927.0" font-family="Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="bold">Test log: 5 good runs in a row = ready for competition</text>
+<text x="50.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Run</text>
+<text x="95.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Red / Blue</text>
+<text x="170.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Delay (s)</text>
+<text x="240.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Balls in (of 4)</text>
+<text x="350.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Parked? (Y/N)</text>
+<text x="440.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Time (s)</text>
+<text x="510.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Notes (overshoot, short, bumped...)</text>
+<line x1="50" y1="975.0" x2="800" y2="975.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="971.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">1</text>
+<line x1="50" y1="997.0" x2="800" y2="997.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="993.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">2</text>
+<line x1="50" y1="1019.0" x2="800" y2="1019.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="1015.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">3</text>
+<line x1="50" y1="1041.0" x2="800" y2="1041.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="1037.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">4</text>
+<line x1="50" y1="1063.0" x2="800" y2="1063.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="1059.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">5</text>
+<text x="425.0" y="1088.0" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle">Field positions approximate. Source: BIOBUZZ Competition Manual Section 9. Generated by TeamCode/docs/game/diagrams/make_diagrams.py</text>
+</svg>

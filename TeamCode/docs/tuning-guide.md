@@ -105,7 +105,7 @@ The Pinpoint Test OpMode drives in BRAKE with straight-line assist ON and a dpad
 
 ## Basic Auton: `opmodes/auto/BasicAuton.java`
 Guide: `basic-auton-guide.pdf`, routes: `docs/game/diagrams/auton-near.pdf` / `auton-far.pdf`. Issue #22, decisions 026, 053.
-Positions are **field coordinates** (011). To tune a route on any clear floor, use **Main Auton** (`opmodes/auto/main/MainAuton.java`, was Test Auton): it starts at (0, 0, 0) and holds the moves as forward / left distances (`MAIN_NEAR_EDGE_PATH` = forward 24 / right 15 / back to 2, `MAIN_NEAR_CORNER_PATH` = forward 24 / right 5 / back to 2, decision 068; `MAIN_FAR_EDGE_PATH` = forward 83 / left 22, `MAIN_FAR_CORNER_PATH` = forward 87 / left 22, decision 066). Since decision 060 Main Auton is what we run for FAR, and its moves were tuned on the floor, so they no longer match Basic Auton exactly.
+Positions are **field coordinates** (011). To tune a route on any clear floor, use **Main Auton** (`opmodes/auto/main/MainAuton.java`, was Test Auton): it starts at (0, 0, 0) and holds the moves as forward / left distances (`MAIN_NEAR_BACK_PATH` = forward 24 / right 15 / back to 2, `MAIN_NEAR_FRONT_PATH` = forward 24 / right 5 / back to 2, decision 068; `MAIN_FAR_BACK_PATH` = forward 83 / left 22, `MAIN_FAR_FRONT_PATH` = forward 87 / left 22, decision 066). Since decision 060 Main Auton is what we run for FAR, and its moves were tuned on the floor, so they no longer match Basic Auton exactly.
 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
@@ -138,43 +138,60 @@ Positions are **field coordinates** (011). To tune a route on any clear floor, u
 | `STOPPED_EARLY_COLOR` | `Light.Color.YELLOW` | Lights at the end when it stopped early | Team's choice | ✅ |
 
 ## Main Auton: `opmodes/auto/main/MainAuton.java`
-Main Auton uses all the Basic Auton driving values above. Its paths (`MAIN_NEAR_EDGE_PATH`, `MAIN_NEAR_CORNER_PATH`, `MAIN_FAR_EDGE_PATH`, `MAIN_FAR_CORNER_PATH`) are robot moves from a (0, 0, 0) start, tuned on the robot: change the numbers in the file. `MAIN_FAR_COMPETITION_PATH` ((85, 0) → (85, 22)) is the **frozen competition backup** (decision 069): don't change it.
+Main Auton uses all the Basic Auton driving values above. Its paths (`MAIN_NEAR_BACK_PATH`, `MAIN_NEAR_FRONT_PATH`, `MAIN_FAR_BACK_PATH`, `MAIN_FAR_FRONT_PATH`) are robot moves from a (0, 0, 0) start, measured by the team 12/1 (NEAR FRONT (15, -1) → (15, -7) → (2, -10); NEAR BACK (21, 0) → (21, -36) → (1, -36); FAR FRONT (113, 7) → (113, 25); FAR BACK (82, 4) → (82, 24)): change the numbers in the file. `MAIN_FAR_COMPETITION_PATH` ((85, 0) → (85, 22)) is the **frozen competition backup** (decision 069): don't change it.
 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
 | `COMPETITION_WAYPOINT_PAUSE_S` | `2.0` | The pause after each waypoint for the **Competition backup** FAR ("Auton Red / Blue Far"), as it was at the competition | **Don't change** (decision 069) | ✅ frozen |
 
 ## Shoot Auton: `opmodes/auto/shoot/ShootAuton.java`
-Main Auton FAR EDGE, but it shoots first: 22.5 in right (RED B1 → C1, BLUE E6 → D6), shoot, back to the start, then `MAIN_FAR_EDGE_PATH`. On the Driver Station as **Shoot Auton Red / Blue Far** ("Shoot Auton" group, decision 069). Uses all the Basic Auton driving values above. The whole run must finish by `STOP_BY_S`.
+Shoots first, where it starts (the back center of tile C1, right in front of the HIVE; BLUE D6), then parks near the LOADING ZONE. The four PARK paths are in `ShootAuton.java` (robot moves from the (0, 0, 0) start, measured by the team 12/1, change the numbers in the file): `SHOOT_PARK_FRONT_PATH` (2, 24) → (112, 27) → (112, 49); `SHOOT_PARK_BACK_PATH` (2, 24) → (81, 28) → (83, 49); the alternate routes under the HIVE `SHOOT_HIVE_FRONT_PATH` (109, 3) → (111, 48) and `SHOOT_HIVE_BACK_PATH` (102, 2) → (83, 48). On the Driver Station as **Shoot Auton Red / Blue Front / Back** and **Shoot Auton Under Hive Red / Blue Front / Back** ("Shoot Auton" group, decisions 069, 077). Uses all the Basic Auton driving values above. The whole run must finish by `STOP_BY_S`.
 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
-| `SHOOT_SPOT` | `pose(0, -22.5, 0)` | Where it shoots, from the (0, 0, 0) start: 22.5 in to the RIGHT (-Y), one tile over | Robot lands short of / past the middle of C1 (D6)? change the -22.5 | 🔧 |
 | `FLYWHEEL_SPIN_UP_S` | `2.0` | Flywheel (and intake + water wheel) ON this long before the gate opens | First ball falls short? raise it. Running out of time? lower it | 🔧 |
 | `SHOOT_TIME_S` | `6.0` | Gate HELD open this long, so the water wheel feeds all 4 balls through | Ball left in the robot? raise it. All 4 gone well before it ends? lower it | 🔧 |
 | `SHOOT_WAYPOINT_PAUSE_S` | `1.0` | Shoot Auton only: sit still this long after each waypoint (Main Auton uses `WAYPOINT_PAUSE_S`) | Robot still rocking when it starts the next move? raise it. Running out of time? lower it | 🔧 |
 
 ## Timed Auton: `opmodes/auto/timed/TimedAuton.java`
-LEAVE + PARK with no sensors (decisions 054, 057, 069): plain power for a set time, no Pinpoint, no encoders. One file holds every time; 8 small OpModes pick the route and spot: **Timed Auton Red / Blue  Near / Far  Edge / Corner** ("Timed Auton" group). Tune with a **charged battery**; a weak battery drives shorter. For each move: run it, measure, **new time = old time × goal / measured**. The goals are the matching Main Auton paths (`MAIN_NEAR_EDGE_PATH`, … in `main/MainAuton.java`). NEAR must end with the robot **off the wall**, or there's no LEAVE.
+LEAVE + PARK with no sensors (decisions 054, 057, 069): plain power for a set time, no Pinpoint, no encoders. One file holds every time; 8 small OpModes pick the route and spot: **Timed Auton Red / Blue  Near / Far  Back / Front** ("Timed Auton" group). Tune with a **charged battery**; a weak battery drives shorter. For each move: run it, measure, **new time = old time × goal / measured**. The goals are the matching Main Auton paths (`MAIN_NEAR_BACK_PATH`, … in `main/MainAuton.java`). NEAR must end with the robot **off the wall**, or there's no LEAVE.
 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
 | `DRIVE_POWER` | `0.3` | Wheel power for every move (plain power = % of the battery) | Pick a power that doesn't slide or spin the wheels, then tune the times. Change the power = re-tune all the times | 🔧 |
-| `COMP_NEAR_FORWARD_S` | `1.0` | **Competition backup** NEAR ("Auton Red / Blue Near"): forward. Frozen as run at the competition | **Don't change** (decision 069): tune NEAR EDGE / CORNER instead | ✅ frozen |
+| `COMP_NEAR_FORWARD_S` | `1.0` | **Competition backup** NEAR ("Auton Red / Blue Near"): forward. Frozen as run at the competition | **Don't change** (decision 069): tune NEAR BACK / FRONT instead | ✅ frozen |
 | `COMP_NEAR_RIGHT_S` | `0.8` | Competition backup NEAR: strafe right. Frozen | **Don't change** | ✅ frozen |
 | `COMP_NEAR_BACK_S` | `0.8` | Competition backup NEAR: back into the LOADING ZONE. Frozen | **Don't change** | ✅ frozen |
-| `NEAR_EDGE_FORWARD_S` | `1.0` | NEAR EDGE 1: seconds forward off the wall (LEAVE). Was `FORWARD_S` (1.0 worked on the robot 11/11) | New time = old × goal / measured | 🔧 re-tuning (tests 11/23) |
-| `NEAR_EDGE_RIGHT_S` | `1.0` | NEAR EDGE 2: seconds strafing right, toward the audience. Was `RIGHT_S` (0.8 worked 11/11; 1.0 set by the team 11/23) | Strafing is slower than driving, so it needs more time per inch | 🔧 re-tuning |
-| `NEAR_EDGE_BACK_S` | `0.9` | NEAR EDGE 3: seconds back into the LOADING ZONE (PARK). Was `BACK_S` (0.8 worked 11/11; 0.9 set by the team 11/23) | Must stop before the wall, and leave the robot off it | 🔧 re-tuning |
-| `NEAR_CORNER_FORWARD_S` | `0.35` | NEAR CORNER 1: seconds forward, just off the wall (about 4 in so far). A short move is mostly speeding up, so more than 4 / 23 = 0.17 s | Still touching the wall? raise it | 🔧 not tested yet |
-| `NEAR_CORNER_RIGHT_S` | `0.65` | NEAR CORNER 2: seconds strafing right (about 10 in) | New time = old × goal / measured | 🔧 not tested yet |
-| `NEAR_CORNER_BACK_S` | `0.15` | NEAR CORNER 3: seconds back (about 2 in). Must stay shorter than the forward move | Back touches the wall (no LEAVE)? lower it | 🔧 not tested yet |
-| `FAR_EDGE_FORWARD_S` | `5.0` | FAR EDGE 1: seconds forward up column B, the long drive (LEAVE). Was `FAR_FORWARD_S` (5.0 set by the team 11/23) | Too short = no LEAVE; too long = into the far end of the field | 🔧 re-tuning |
-| `FAR_EDGE_LEFT_S` | `1.8` | FAR EDGE 2: seconds strafing left into the LOADING ZONE (PARK). Was `FAR_LEFT_S` (1.8 set 11/23) | Must stop before hitting the wall | 🔧 re-tuning |
-| `FAR_CORNER_FORWARD_S` | `5.0` | FAR CORNER 1: seconds forward up the field (LEAVE) | Same | 🔧 not tested yet |
-| `FAR_CORNER_LEFT_S` | `1.7` | FAR CORNER 2: seconds strafing left into the LOADING ZONE (PARK) | Must stop before the wall | 🔧 not tested yet |
+| `NEAR_BACK_FORWARD_S` | `0.85` | NEAR BACK 1: seconds forward off the wall (LEAVE), goal 21 in. Estimated 12/1 from the Main Auton path (was 1.0) | New time = old × goal / measured | 🔧 estimate, not tested |
+| `NEAR_BACK_RIGHT_S` | `3.0` | NEAR BACK 2: seconds strafing right, goal 36 in. Estimated 12/1 (was 1.0) | Strafing is slower than driving, so it needs more time per inch | 🔧 estimate, not tested |
+| `NEAR_BACK_BACK_S` | `0.8` | NEAR BACK 3: seconds back, goal 20 in (1 in short of the wall). Estimated 12/1 (was 0.9) | Must stop before the wall, and leave the robot off it | 🔧 estimate, not tested |
+| `NEAR_FRONT_FORWARD_S` | `0.5` | NEAR FRONT 1: seconds forward, goal 15 in. Estimated 12/1 (was 0.35) | Still touching the wall? raise it | 🔧 estimate, not tested |
+| `NEAR_FRONT_RIGHT_S` | `0.6` | NEAR FRONT 2: seconds strafing right, goal 10 in. Estimated 12/1 (was 0.65) | New time = old × goal / measured | 🔧 estimate, not tested |
+| `NEAR_FRONT_BACK_S` | `0.35` | NEAR FRONT 3: seconds back, goal 13 in. Must stay shorter than the forward move. Estimated 12/1 (was 0.15) | Back touches the wall (no LEAVE)? lower it | 🔧 estimate, not tested |
+| `FAR_BACK_FORWARD_S` | `4.8` | FAR BACK 1: seconds forward, the long drive (LEAVE), goal 82 in. Estimated 12/1 (was 5.0) | Too short = no LEAVE; too long = into the far end of the field | 🔧 estimate, not tested |
+| `FAR_BACK_LEFT_S` | `1.9` | FAR BACK 2: seconds strafing left into the LOADING ZONE (PARK), goal 24 in. Estimated 12/1 (was 1.8) | Must stop before hitting the wall | 🔧 estimate, not tested |
+| `FAR_FRONT_FORWARD_S` | `6.8` | FAR FRONT 1: seconds forward, the long drive (LEAVE), goal 113 in. Estimated 12/1 (was 5.0) | Same | 🔧 estimate, not tested |
+| `FAR_FRONT_LEFT_S` | `2.0` | FAR FRONT 2: seconds strafing left into the LOADING ZONE (PARK), goal 25 in. Estimated 12/1 (was 1.7) | Must stop before the wall | 🔧 estimate, not tested |
 | `PAUSE_S` | `0.5` | Sit still between moves so one slide doesn't carry into the next | Moves blend together? longer | 🔧 |
 | `START_DELAY_S` | `0.0` | Wait after START before moving (no dpad: change it in the code before the match) | Agree with the partner | 🔧 |
+
+
+## Timed Shoot Auton: `opmodes/auto/timed/TimedShootAuton.java`
+Shoot Auton with no sensors (decision 078): shoots where it starts (C1, BLUE D6) using the **same** `FLYWHEEL_SPIN_UP_S` and `SHOOT_TIME_S` as Shoot Auton (`opmodes/auto/shoot/ShootAuton.java`), then parks by time (straight moves, `DRIVE_POWER` and `PAUSE_S` from Timed Auton). On the Driver Station as **Timed Shoot Red / Blue Front / Back** and **Timed Shoot Under Hive Red / Blue Front / Back** ("Timed Shoot Auton" group). The times are **estimates** from the Shoot Auton distances (15.5 in/s forward + 7.5 in coasting, 11 in/s sideways + 3 in): run each move, measure, new time = old × goal / measured. Tune with a **charged battery**.
+
+| Setting | Now | What it does | How to find it | Status |
+|---|---|---|---|---|
+| `SHOOT_PARK_FRONT_LEFT_1_S` | `1.9` | PARK FRONT 1: seconds strafing left (goal 24 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_PARK_FRONT_FORWARD_S` | `6.75` | PARK FRONT 2: seconds forward, the long drive (goal 112 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_PARK_FRONT_LEFT_2_S` | `2.0` | PARK FRONT 3: seconds strafing left into the LOADING ZONE (goal 25 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_PARK_BACK_LEFT_1_S` | `1.9` | PARK BACK 1: seconds strafing left (goal 24 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_PARK_BACK_FORWARD_S` | `4.85` | PARK BACK 2: seconds forward, the long drive (goal 83 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_PARK_BACK_LEFT_2_S` | `2.0` | PARK BACK 3: seconds strafing left into the LOADING ZONE (goal 25 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_HIVE_FRONT_FORWARD_S` | `6.7` | UNDER HIVE FRONT 1: seconds forward under the HIVE (goal 111 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_HIVE_FRONT_LEFT_S` | `4.1` | UNDER HIVE FRONT 2: seconds strafing left (goal 48 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_HIVE_BACK_FORWARD_S` | `6.1` | UNDER HIVE BACK 1: seconds forward under the HIVE (goal 102 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_HIVE_BACK_LEFT_S` | `3.9` | UNDER HIVE BACK 2: seconds strafing left (goal 46 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
+| `SHOOT_HIVE_BACK_BACK_S` | `0.75` | UNDER HIVE BACK 3: seconds back (goal 19 in). Estimated 12/1 | New time = old × goal / measured | 🔧 estimate, not tested |
 
 ## Intake and water wheel: `subsystems/Intake.java`
 Worksheet: `intake-test.pdf`. Test with **Intake Test**. Issue #4.

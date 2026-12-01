@@ -722,3 +722,24 @@ Issue: #5
 Context: Decision 074 put the flywheel SLOW STEP on the operator's right bumper (Main TeleOp) and the right stick button (Launcher Test). The team prefers the right trigger in both.
 Decision: Main TeleOp: hold gamepad 2's RIGHT TRIGGER (past halfway, like EJECT on the left trigger). Launcher Test: hold gamepad 1's R2 in VELOCITY mode. In Launcher Test VELOCITY mode, R2 no longer raises the target: L2 still lowers it, and dpad RIGHT in POWER mode copies a speed to the target. In POWER mode R2 still raises the test power. Everything else from 074 stays.
 Who: Mentor (11/29)
+
+## 076 – Auton spots renamed: Edge → Back, Corner → Front  (2026-12-01)
+Status: Accepted. Renames the spot names in 066, 068 and 069 (the older entries keep the old words)
+Issue: #22
+Context: The team wants the starting spots named by where the robot starts, not Edge / Corner.
+Decision: **Edge → Back, Corner → Front**, everywhere: Driver Station names (**Main Auton / Timed Auton Red / Blue Near / Far Front / Back**), OpMode files and classes (`MainAutonRedNearBack`, ...), the `NearSpot` / `FarSpot` / `Spot` values (`BACK`, `FRONT`), the paths (`MAIN_NEAR_BACK_PATH`, `MAIN_NEAR_FRONT_PATH`, `MAIN_FAR_BACK_PATH`, `MAIN_FAR_FRONT_PATH`) and the times (`NEAR_BACK_FORWARD_S`, `FAR_FRONT_LEFT_S`, ...). Same moves and numbers as before: Back = the old Edge, Front = the old Corner.
+Who: Team (12/1)
+
+## 077 – Main Auton paths from the team's measured coordinates; new Shoot Auton  (2026-12-01)
+Status: Accepted. Changes the paths in 066 and 068 and replaces the Shoot Auton route in 069
+Issue: #22
+Context: The team measured the routes on the field: NEAR starts at the back center of tile 6A (BLUE 1F), FAR at the back center of 1B (BLUE 6E), Shoot at the back center of C1 (BLUE D6). Wherever the robot is placed is (0, 0, 0).
+Decision: **Main Auton** paths: NEAR FRONT (15, -1) → (15, -7) → (2, -10); NEAR BACK (21, 0) → (21, -36) → (1, -36); FAR FRONT (113, 7) → (113, 25); FAR BACK (82, 4) → (82, 24). **Shoot Auton** (8 OpModes: Red / Blue, Front / Back, normal or **Under Hive**) now starts at C1 (D6), shoots where it starts, then drives a measured PARK path (`SHOOT_PARK_*_PATH`, `SHOOT_HIVE_*_PATH`). The old Shoot Auton Red / Blue Far (22.5 in right to shoot) is gone. **Timed Auton** times are ESTIMATED from these distances (15.5 in/s forward + 7.5 in of coasting, 11 in/s sideways + 3 in), to be tuned on the floor. The Competition backups are untouched.
+Who: Team (12/1)
+
+## 078 – Timed Shoot Auton  (2026-12-01)
+Status: Accepted (the times are estimates until tested)
+Issue: #22
+Context: Shoot Auton (077) drives with the Pinpoint, which is slower than driving by time. The team wants a faster version that also shoots.
+Decision: **Timed Shoot Auton**, 8 OpModes (Red / Blue, Front / Back, normal or Under Hive), in `timed/TimedShootAuton.java`: no Pinpoint, no encoders. It shoots where it starts (the same `FLYWHEEL_SPIN_UP_S` and `SHOOT_TIME_S` as Shoot Auton), then drives the park routes by time. The times are estimated from the Shoot Auton distances with the Timed Auton speeds (15.5 in/s forward + 7.5 in coasting, 11 in/s sideways + 3 in) and must be tuned on the floor. Straight moves only: the small diagonal pieces are added into the move before or after. The Under Hive BACK route (forward 102, then to (83, 48)) is driven as forward, left, back.
+Who: Team (12/1)
