@@ -55,7 +55,7 @@ public class Launcher {
     // FIRE opens the ball path. Found with "Trigger Servo Test" (right stick or dpad left / right).
     // Note 11/30: 0.397 (REST 0.21 + 50.5 degrees), was a 45 degree starting guess.
     // Note 12/1: a plain position again, 0.23 (team). That is about 19 degrees from REST (0.07 x 270).
-    public static final double TRIGGER_FIRE_POSITION = 0.23;
+    public static final double TRIGGER_FIRE_POSITION = 0.24;
 
     // Flywheel power (0 to 1), decision 032. TODO(#5): tune with "Launcher Test" and a hit-rate test.
     public static final double DEFAULT_SPIN_POWER = 0.68;
