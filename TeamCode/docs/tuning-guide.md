@@ -149,7 +149,8 @@ Shoots first, where it starts (the back center of tile C1, right in front of the
 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
-| `FLYWHEEL_SPIN_UP_S` | `2.0` | Flywheel (and intake + water wheel) ON this long before the gate opens | First ball falls short? raise it. Running out of time? lower it | 🔧 |
+| `FLYWHEEL_SPIN_UP_S` | `3.0` | Flywheel ON this long before the gate opens (intake + water wheel start once it is open) | First ball falls short? raise it. Running out of time? lower it | 🔧 |
+| `GATE_OPEN_WAIT_S` | `1.0` | After the gate opens, wait this long before the intake + water wheel start, so the trigger is fully out of the way | Balls hit the trigger? raise it. Running out of time? lower it | 🔧 |
 | `SHOOT_TIME_S` | `6.0` | Gate HELD open this long, so the water wheel feeds all 4 balls through | Ball left in the robot? raise it. All 4 gone well before it ends? lower it | 🔧 |
 | `SHOOT_WAYPOINT_PAUSE_S` | `1.0` | Shoot Auton only: sit still this long after each waypoint (Main Auton uses `WAYPOINT_PAUSE_S`) | Robot still rocking when it starts the next move? raise it. Running out of time? lower it | 🔧 |
 

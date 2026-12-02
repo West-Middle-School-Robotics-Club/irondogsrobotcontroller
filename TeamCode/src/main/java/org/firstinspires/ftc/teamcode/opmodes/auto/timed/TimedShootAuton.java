@@ -14,8 +14,9 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.shoot.ShootAuton;
  * Setup: the same as Shoot Auton: the robot's BACK touches the wall at the back center of tile C1 (RED, right in front
  * of the HIVE) or D6 (BLUE). RED and BLUE drive the SAME moves (Blue = Red turned 180 degrees).
  *
- *   1. Shoot where it starts: flywheel + intake + water wheel ON, wait FLYWHEEL_SPIN_UP_S, then HOLD the gate open for
- *      SHOOT_TIME_S (the same two numbers as Shoot Auton: ShootAuton.FLYWHEEL_SPIN_UP_S and SHOOT_TIME_S). Then OFF.
+ *   1. Shoot where it starts: flywheel ON, wait FLYWHEEL_SPIN_UP_S (gate closed), open the gate, wait GATE_OPEN_WAIT_S,
+ *      THEN intake + water wheel ON, and HOLD the gate open for SHOOT_TIME_S (the same numbers as Shoot Auton:
+ *      ShootAuton.FLYWHEEL_SPIN_UP_S, GATE_OPEN_WAIT_S and SHOOT_TIME_S). Then OFF.
  *   2. Drive the PARK moves for the chosen spot, one after the other, with PAUSE_S between them:
  *        PARK  FRONT  left, forward, left            (Shoot Auton's SHOOT_PARK_FRONT_PATH)
  *        PARK  BACK   left, forward, left            (SHOOT_PARK_BACK_PATH)
@@ -98,14 +99,19 @@ public abstract class TimedShootAuton extends LinearOpMode {
     private void shoot() {
         show("SHOOTING");
         robot.launcher.spinUp();        // same as TeleOp: holds Launcher.TARGET_RPM (decision 071)
-        robot.intake.in();
-        robot.intake.waterWheelUp();    // balls wait at the closed gate until it opens
 
         ElapsedTime timer = new ElapsedTime();
         while (opModeIsActive() && timer.seconds() < ShootAuton.FLYWHEEL_SPIN_UP_S) {
             robot.launcher.resetTrigger();   // gate CLOSED while the flywheel gets up to speed
             idle();
         }
+        timer.reset();
+        while (opModeIsActive() && timer.seconds() < ShootAuton.GATE_OPEN_WAIT_S) {
+            robot.launcher.fire();           // open the gate FIRST and give the trigger time to get out of the way
+            idle();
+        }
+        robot.intake.in();                   // THEN start the intake + water wheel, so the balls only move
+        robot.intake.waterWheelUp();         // once the path to the flywheel is clear
         timer.reset();
         while (opModeIsActive() && timer.seconds() < ShootAuton.SHOOT_TIME_S) {
             robot.launcher.fire();           // every loop, so the gate stays at FIRE the whole time

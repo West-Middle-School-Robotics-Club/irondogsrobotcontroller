@@ -627,9 +627,13 @@ def shoot_sheet(file_name, java_name, title, spot, opmodes, consts):
     # What happens, in order
     y = ky + 62
     out.append(Field.text(50, y, "What happens", 14, INK, bold=True))
+    import re
+    src = open(SHOOT_AUTON_JAVA, encoding="utf-8").read()
+    spin_up, gate_wait, shoot_time = (float(re.search(rf"\b{n}\s*=\s*([\d.]+)", src).group(1))
+                                      for n in ("FLYWHEEL_SPIN_UP_S", "GATE_OPEN_WAIT_S", "SHOOT_TIME_S"))
     steps = ["START: nothing moves in INIT. Set the start delay with dpad up / down if needed.",
-             "Flywheel, intake and water wheel start; gate CLOSED 2 s (FLYWHEEL_SPIN_UP_S), then held OPEN 6 s (SHOOT_TIME_S).",
-             "Then everything turns OFF and it drives the steps below to PARK."]
+             f"Flywheel on, gate CLOSED {spin_up:g} s (FLYWHEEL_SPIN_UP_S). Then gate OPENS, wait {gate_wait:g} s (GATE_OPEN_WAIT_S).",
+             f"THEN intake + water wheel on; gate OPEN {shoot_time:g} s (SHOOT_TIME_S). Then all OFF and it drives the steps below to PARK."]
     for i, t in enumerate(steps):
         out.append(Field.text(50, y + 20 + i * 17, f"{i + 1}.  " + t, 11, INK))
 

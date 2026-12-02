@@ -16,9 +16,9 @@ import org.firstinspires.ftc.teamcode.subsystems.Odometry;
  * same turned 180 degrees (D6). Wherever you put it is (0, 0, 0): the moves are robot moves, +X = forward, +Y = LEFT
  * (-Y = right), the same for RED and BLUE (Blue = Red turned 180 degrees).
  *
- *   1. Shoot where it starts: flywheel + intake + water wheel ON, wait FLYWHEEL_SPIN_UP_S, then HOLD the gate open
- *      (trigger at FIRE) for SHOOT_TIME_S so the water wheel feeds the balls through (lights PURPLE, like Main TeleOp).
- *      Then everything OFF, the gate closed and the lights back to the alliance color.
+ *   1. Shoot where it starts: flywheel ON, wait FLYWHEEL_SPIN_UP_S (gate closed), open the gate (trigger to FIRE),
+ *      wait GATE_OPEN_WAIT_S, THEN intake + water wheel ON, and HOLD the gate open for SHOOT_TIME_S so the water wheel feeds the balls through
+ *      (lights PURPLE, like Main TeleOp). Then everything OFF, the gate closed and the lights back to the alliance color.
  *   2. Drive one of four PARK paths, measured by the team (every one ends near the LOADING ZONE):
  *        SHOOT_PARK_FRONT_PATH / SHOOT_PARK_BACK_PATH:  left to the B column, forward, then left again.
  *        SHOOT_HIVE_FRONT_PATH / SHOOT_HIVE_BACK_PATH:  the alternate route under the HIVE, almost straight forward.
@@ -59,7 +59,8 @@ public abstract class ShootAuton extends MainAuton {
     };
 
     // Tune on the robot (tuning-guide.md has a row for each).
-    public static final double FLYWHEEL_SPIN_UP_S = 3.0;       // flywheel ON this long before the gate opens (intake runs too)
+    public static final double FLYWHEEL_SPIN_UP_S = 3.0;       // flywheel ON this long before the gate opens (intake starts after)
+    public static final double GATE_OPEN_WAIT_S = 0.5;         // gate open, intake still OFF, this long before the intake starts
     public static final double SHOOT_TIME_S = 6.0;             // gate HELD open this long: enough for all 4 balls to go through
     static final double SHOOT_WAYPOINT_PAUSE_S = 1.0;   // sit still this long after each waypoint (Main Auton: WAYPOINT_PAUSE_S)
 
@@ -99,10 +100,8 @@ public abstract class ShootAuton extends MainAuton {
             return;
         }
         robot.launcher.spinUp();        // same as TeleOp: holds Launcher.TARGET_RPM (decision 071)
-        robot.intake.in();
-        robot.intake.waterWheelUp();    // balls wait at the closed gate until it opens
 
-        // Step 1: gate CLOSED while the flywheel gets up to speed
+        // Step 1: gate CLOSED while the flywheel gets up to speed (intake and water wheel still OFF)
         ElapsedTime timer = new ElapsedTime();
         while (opModeIsActive() && autoTimer.seconds() < STOP_BY_S && timer.seconds() < FLYWHEEL_SPIN_UP_S) {
             robot.launcher.resetTrigger();
@@ -110,9 +109,20 @@ public abstract class ShootAuton extends MainAuton {
             showStatus("Flywheel spinning up (gate closed)", autoTimer, odometry, null);
         }
 
-        // Step 2: gate HELD OPEN for SHOOT_TIME_S (fire() every loop, so it stays at FIRE the whole time).
-        // Lights PURPLE while shooting, the same color as Main TeleOp (decision 072).
+        // Step 2: open the gate FIRST and wait GATE_OPEN_WAIT_S, so the trigger is fully out of the way before any
+        // ball moves. Lights PURPLE while shooting, the same color as Main TeleOp (decision 072).
         setLights(MainTeleOp.SHOOTING_COLOR);
+        timer.reset();
+        while (opModeIsActive() && autoTimer.seconds() < STOP_BY_S && timer.seconds() < GATE_OPEN_WAIT_S) {
+            robot.launcher.fire();
+            odometry.update();
+            showStatus("Gate OPEN, intake starting soon", autoTimer, odometry, null);
+        }
+
+        // Step 3: THEN the intake + water wheel, with the gate HELD OPEN for SHOOT_TIME_S
+        // (fire() every loop, so it stays at FIRE the whole time).
+        robot.intake.in();
+        robot.intake.waterWheelUp();
         timer.reset();
         while (opModeIsActive() && autoTimer.seconds() < STOP_BY_S && timer.seconds() < SHOOT_TIME_S) {
             robot.launcher.fire();
