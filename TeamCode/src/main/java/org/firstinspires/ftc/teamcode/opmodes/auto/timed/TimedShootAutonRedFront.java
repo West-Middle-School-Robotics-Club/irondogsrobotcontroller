@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto.timed;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.opmodes.auto.shoot.ShootAuton;
 
@@ -9,6 +10,8 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.shoot.ShootAuton;
  * no sensors) between tiles A6 and A5. All the code and the times are in TimedShootAuton; this file only picks the spot.
  * After AUTO, "Main TeleOp RED" is queued up automatically.
  */
+// Hidden on the Driver Station (12/2, to keep the list short). To use it: delete the @Disabled line below, then build and deploy.
+@Disabled
 @Autonomous(name = "Timed Shoot Red Front", group = "Timed Shoot Auton", preselectTeleOp = "Main TeleOp RED")
 public class TimedShootAutonRedFront extends TimedShootAuton {
 

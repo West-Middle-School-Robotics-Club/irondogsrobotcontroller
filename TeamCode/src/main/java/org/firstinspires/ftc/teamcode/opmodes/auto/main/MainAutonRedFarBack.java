@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto.main;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.Alliance;
 
@@ -10,6 +11,8 @@ import org.firstinspires.ftc.teamcode.Alliance;
  * All the code is in MainAuton (and BasicAuton); this file only picks the alliance, the route and the spot.
  * After AUTO, "Main TeleOp RED" is queued up automatically.
  */
+// Hidden on the Driver Station (12/2, to keep the list short). To use it: delete the @Disabled line below, then build and deploy.
+@Disabled
 @Autonomous(name = "Main Auton Red Far Back", group = "Main Auton", preselectTeleOp = "Main TeleOp RED")
 public class MainAutonRedFarBack extends MainAuton {
 

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto.competition;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.opmodes.auto.BasicAuton;
 import org.firstinspires.ftc.teamcode.opmodes.auto.timed.TimedAuton;
@@ -12,6 +13,8 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.timed.TimedAuton;
  * Don't change its times: tune Timed Auton NEAR BACK / FRONT instead, so this one always stays a known-good backup.
  * After AUTO, "Main TeleOp RED" is queued up automatically.
  */
+// Hidden on the Driver Station (12/2, to keep the list short). To use it: delete the @Disabled line below, then build and deploy.
+@Disabled
 @Autonomous(name = "Auton Red Near", group = "Competition", preselectTeleOp = "Main TeleOp RED")
 public class CompetitionAutonRedNear extends TimedAuton {
 

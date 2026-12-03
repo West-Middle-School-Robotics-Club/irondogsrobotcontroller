@@ -1,6 +1,8 @@
 # Autonomous OpModes
 
 ## Game plan (decision 069): 4 groups on the Driver Station
+**Shown on the Driver Station now (12/2): only 8 autons.** Main Auton Red / Blue **Near** Front / Back and Shoot Auton Red / Blue Front / Back. Everything else in the table below (Competition, Main Auton Far, Timed Auton, Shoot Auton Under Hive, Timed Shoot) is **hidden** with `@Disabled`. The code is all still here: to bring one back, delete the `@Disabled` line in its small file, then build and deploy.
+
 | Group | Driver Station names | The code behind it |
 |---|---|---|
 | **Competition** (the backups) | **Auton Red / Blue Near**, **Auton Red / Blue Far** | `competition/`: NEAR = Timed Auton, FAR = Main Auton, both **frozen** as we ran them at the competition. Don't tune these |
