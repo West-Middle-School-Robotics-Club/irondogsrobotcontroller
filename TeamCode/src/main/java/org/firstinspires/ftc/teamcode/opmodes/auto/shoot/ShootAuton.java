@@ -40,29 +40,29 @@ public abstract class ShootAuton extends MainAuton {
     // PARK paths, relative to the start (C1 / D6, back center), measured by the team 12/1. Tune on the robot.
     static final Pose2D[] SHOOT_PARK_FRONT_PATH = {
             pose(2, 24, 0),     // 24 in left (into the B column), 2 in forward
-            pose(112, 27, 0),   // the long drive
-            pose(112, 49, 0),   // PARK: 22 in more to the left
+            pose(112, 24, 0),   // the long drive
+            pose(112, 45, 0),   // PARK: 21 in more to the left
     };
     static final Pose2D[] SHOOT_PARK_BACK_PATH = {
             pose(2, 24, 0),     // 24 in left (into the B column), 2 in forward
-            pose(81, 28, 0),    // the long drive
-            pose(83, 49, 0),    // PARK
+            pose(81, 24, 0),    // the long drive
+            pose(83, 45, 0),    // PARK
     };
     // The alternate route under the HIVE.
     static final Pose2D[] SHOOT_HIVE_FRONT_PATH = {
-            pose(109, 3, 0),    // the long drive, under the HIVE
+            pose(109, 0, 0),    // the long drive, under the HIVE
             pose(111, 48, 0),   // PARK
     };
     static final Pose2D[] SHOOT_HIVE_BACK_PATH = {
-            pose(102, 2, 0),    // the long drive, under the HIVE
+            pose(102, 0, 0),    // the long drive, under the HIVE
             pose(83, 48, 0),    // PARK
     };
 
     // Tune on the robot (tuning-guide.md has a row for each).
     public static final double FLYWHEEL_SPIN_UP_S = 3.0;       // flywheel ON this long before the gate opens (intake starts after)
     public static final double GATE_OPEN_WAIT_S = 0.5;         // gate open, intake still OFF, this long before the intake starts
-    public static final double SHOOT_TIME_S = 6.0;             // gate HELD open this long: enough for all 4 balls to go through
-    static final double SHOOT_WAYPOINT_PAUSE_S = 1.0;   // sit still this long after each waypoint (Main Auton: WAYPOINT_PAUSE_S)
+    public static final double SHOOT_TIME_S = 5.0;             // gate HELD open this long: enough for all 4 balls to go through
+    static final double SHOOT_WAYPOINT_PAUSE_S = 0.5;   // sit still this long after each waypoint (Main Auton: WAYPOINT_PAUSE_S)
 
     /** Each OpMode file picks FRONT or BACK. */
     protected abstract ShootSpot shootSpot();
