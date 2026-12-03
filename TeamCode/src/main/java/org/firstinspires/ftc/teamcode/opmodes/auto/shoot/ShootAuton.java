@@ -41,12 +41,12 @@ public abstract class ShootAuton extends MainAuton {
     static final Pose2D[] SHOOT_PARK_FRONT_PATH = {
             pose(2, 24, 0),     // 24 in left (into the B column), 2 in forward
             pose(112, 24, 0),   // the long drive
-            pose(112, 45, 0),   // PARK: 21 in more to the left
+            pose(112, 46, 0),   // PARK: 21 in more to the left
     };
     static final Pose2D[] SHOOT_PARK_BACK_PATH = {
             pose(2, 24, 0),     // 24 in left (into the B column), 2 in forward
             pose(81, 24, 0),    // the long drive
-            pose(83, 45, 0),    // PARK
+            pose(83, 46, 0),    // PARK
     };
     // The alternate route under the HIVE.
     static final Pose2D[] SHOOT_HIVE_FRONT_PATH = {
