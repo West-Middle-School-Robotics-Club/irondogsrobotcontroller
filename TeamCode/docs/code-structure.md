@@ -29,20 +29,15 @@ teamcode/
     ├── auto/                   ← every AUTO, one folder per Driver Station group (decision 069)
     │   ├── BasicAuton.java     ← shared Pinpoint driving code (#22, decision 026). Its own 4 OpModes are in archive/ (060)
     │   ├── README.md           ← which AUTO to pick, and what to tune
-    │   ├── competition/        ← "Competition" group: the BACKUPS, frozen as we ran them at the competition (069)
-    │   │   ├── CompetitionAutonRedNear.java / BlueNear ← "Auton Red / Blue Near" (Timed Auton, Spot.COMPETITION)
-    │   │   └── CompetitionAutonRedFar.java / BlueFar   ← "Auton Red / Blue Far" (Main Auton, FarSpot.COMPETITION)
     │   ├── main/               ← "Main Auton" group: Pinpoint, robot moves from a (0, 0, 0) start (060, 066, 068)
     │   │   ├── MainAuton.java  ← the shared code and ALL the paths (NEAR / FAR x BACK / FRONT / COMPETITION)
-    │   │   └── MainAuton{Red,Blue}{Near,Far}{Back,Front}.java ← 8 small files: "Main Auton Red Near Back", ...
-    │   ├── timed/              ← "Timed Auton" group: no sensors, set power for a set time (054, 057, 069)
+    │   │   └── MainAuton{Red,Blue}Near{Back,Front}.java ← 4 small files: "Main Auton Red Near Back", ... (the Far ones are in archive/, 079)
+    │   ├── timed/              ← shared code only: no sensors, set power for a set time (054, 057, 069). All its OpModes are in archive/ (079)
     │   │   ├── TimedAuton.java ← the shared code and ALL the times (NEAR / FAR x BACK / FRONT / COMPETITION)
-    │   │   └── TimedAuton{Red,Blue}{Near,Far}{Back,Front}.java ← 8 small files: "Timed Auton Red Near Back", ...
-    │   │   ├── TimedShootAuton.java ← Shoot Auton's shot + the park routes by time
-    │   │   └── TimedShootAuton{,UnderHive}{Red,Blue}{Front,Back}.java ← 8 small files: "Timed Shoot Red Front", ...
+    │   │   └── TimedShootAuton.java ← Shoot Auton's shot + the park routes by time
     │   └── shoot/              ← "Shoot Auton" group: Main Auton FAR BACK that shoots first
     │       ├── ShootAuton.java
-    │       └── ShootAuton{,UnderHive}{Red,Blue}{Front,Back}.java ← 8 small files: "Shoot Auton Red Front", "Shoot Auton Under Hive Red Front", ...
+    │       └── ShootAuton{Red,Blue}{Front,Back}.java ← 4 small files: "Shoot Auton Red Front", ... (the Under Hive ones are in archive/, 079)
     ├── test/               ← test and tuning OpModes ("Tests" group). ALL HIDDEN with @Disabled (decision 052), Intake Test too since 11/13
         ├── AllianceCameraTest.java ← shared code for the red/blue camera tests (#7)
         ├── BlueCameraTest.java ← camera as BLUE: only tags 38-45 are targets
@@ -60,6 +55,11 @@ teamcode/
         └── TurretTest.java ← turn the (continuous) turret with the dpad, learn the ELC encoder, calibrate (#31)
     └── archive/            ← old programs kept for reference, HIDDEN with @Disabled (decision 052)
         ├── BasicAutonRedNear.java / RedFar / BlueNear / BlueFar ← the old Basic Auton OpModes (field coordinates, 058, 060)
+        ├── CompetitionAuton{Red,Blue}{Near,Far}.java ← the Competition BACKUPS "Auton Red / Blue Near / Far", frozen as run at the competition (069, archived 079)
+        ├── MainAuton{Red,Blue}Far{Back,Front}.java ← Main Auton FAR (079)
+        ├── ShootAutonUnderHive{Red,Blue}{Front,Back}.java ← Shoot Auton Under Hive (079)
+        ├── TimedAuton{Red,Blue}{Near,Far}{Back,Front}.java ← Timed Auton (079)
+        ├── TimedShootAuton{,UnderHive}{Red,Blue}{Front,Back}.java ← Timed Shoot (079)
         ├── manualDriver.java ← the team's first driving program (9/23)
         ├── TestDriveMotors.java ← test-only helper; never used by real robot code
         └── TurretServoRawTest.java ← the turret servo ALONE: joystick speed, no homing/limits (#31)

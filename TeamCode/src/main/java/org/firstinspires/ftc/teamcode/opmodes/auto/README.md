@@ -1,11 +1,12 @@
 # Autonomous OpModes
 
 ## Game plan (decision 069): 4 groups on the Driver Station
-**Shown on the Driver Station now (12/2): only 8 autons.** Main Auton Red / Blue **Near** Front / Back and Shoot Auton Red / Blue Front / Back. Everything else in the table below (Competition, Main Auton Far, Timed Auton, Shoot Auton Under Hive, Timed Shoot) is **hidden** with `@Disabled`. The code is all still here: to bring one back, delete the `@Disabled` line in its small file, then build and deploy.
+**What we run now (decision 079): only 8 autons on the Driver Station.** Main Auton Red / Blue **Near** Front / Back (`main/`) and Shoot Auton Red / Blue Front / Back (`shoot/`). Route sheets: `docs/game/diagrams/competition/`.
+Everything else in the table below (Competition backups, Main Auton Far, Timed Auton, Shoot Auton Under Hive, Timed Shoot) is **archived**: the small OpMode files are in `opmodes/archive/` with `@Disabled`. The shared code stays here (`main/MainAuton.java`, `shoot/ShootAuton.java`, `timed/TimedAuton.java`, `timed/TimedShootAuton.java`), so the archived ones still work: delete the `@Disabled` line in its file, then build and deploy.
 
 | Group | Driver Station names | The code behind it |
 |---|---|---|
-| **Competition** (the backups) | **Auton Red / Blue Near**, **Auton Red / Blue Far** | `competition/`: NEAR = Timed Auton, FAR = Main Auton, both **frozen** as we ran them at the competition. Don't tune these |
+| **Competition** (the backups) | **Auton Red / Blue Near**, **Auton Red / Blue Far** | `opmodes/archive/Competition*` (archived 12/2): NEAR = Timed Auton, FAR = Main Auton, both **frozen** as we ran them at the competition. Don't tune these |
 | **Main Auton** (Pinpoint) | Main Auton Red / Blue  Near / Far  Back / Front (8) | `main/MainAuton.java` (all the paths) + 8 small files |
 | **Timed Auton** (no sensors) | Timed Auton Red / Blue  Near / Far  Back / Front (8) | `timed/TimedAuton.java` (all the times) + 8 small files |
 | **Shoot Auton** | Shoot Auton Red / Blue  Front / Back (4) and Shoot Auton Under Hive Red / Blue  Front / Back (4) | `shoot/ShootAuton.java`: starts at C1 (BLUE D6), shoots, then parks near the LOADING ZONE (decision 077) |

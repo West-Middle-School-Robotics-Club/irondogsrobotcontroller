@@ -743,3 +743,11 @@ Issue: #22
 Context: Shoot Auton (077) drives with the Pinpoint, which is slower than driving by time. The team wants a faster version that also shoots.
 Decision: **Timed Shoot Auton**, 8 OpModes (Red / Blue, Front / Back, normal or Under Hive), in `timed/TimedShootAuton.java`: no Pinpoint, no encoders. It shoots where it starts (the same `FLYWHEEL_SPIN_UP_S` and `SHOOT_TIME_S` as Shoot Auton), then drives the park routes by time. The times are estimated from the Shoot Auton distances with the Timed Auton speeds (15.5 in/s forward + 7.5 in coasting, 11 in/s sideways + 3 in) and must be tuned on the floor. Straight moves only: the small diagonal pieces are added into the move before or after. The Under Hive BACK route (forward 102, then to (83, 48)) is driven as forward, left, back.
 Who: Team (12/1)
+
+## 079 – Only 8 autons on the Driver Station; the rest archived  (2026-12-02)
+Status: Accepted
+Issue: #22
+Context: The Driver Station list had 36 autons (Competition, Main Auton, Timed Auton, Shoot Auton, Timed Shoot), which is easy to pick wrong at a match. The team now runs Main Auton NEAR and Shoot Auton.
+Decision: Only **Main Auton Red / Blue Near Front / Back** and **Shoot Auton Red / Blue Front / Back** are on the Driver Station. The other 28 OpModes (the 4 **Competition backups** from 069, Main Auton Far, Timed Auton, Shoot Auton Under Hive, Timed Shoot) move to `opmodes/archive/` with `@Disabled` (like 058, 060). Their shared code stays in `opmodes/auto/`, so any of them comes back by deleting its `@Disabled` line. Route sheets: the 8 we run in `docs/game/diagrams/competition/`, the rest in `docs/game/diagrams/archive/`.
+Note: there is no backup auton on the Driver Station any more. If one is needed at a match, delete its `@Disabled` line and redeploy (build it before the event to be sure).
+Who: Team (12/2)

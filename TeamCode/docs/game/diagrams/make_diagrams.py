@@ -570,9 +570,9 @@ SHOOT_SETUP = ("tile C1, BACK touching the AUDIENCE wall, FRONT facing the FAR w
 # the sheets: file name, Java path name, title, where it parks, the OpModes
 SHOOT_SHEETS = [
     ("shoot-park-front", "SHOOT_PARK_FRONT", "Shoot Auton PARK FRONT", "Front",
-     "Shoot Auton Red / Blue Front   |   Timed Shoot Red / Blue Front"),
+     "Shoot Auton Red / Blue Front"),
     ("shoot-park-back", "SHOOT_PARK_BACK", "Shoot Auton PARK BACK", "Back",
-     "Shoot Auton Red / Blue Back   |   Timed Shoot Red / Blue Back"),
+     "Shoot Auton Red / Blue Back"),
     ("shoot-hive-front", "SHOOT_HIVE_FRONT", "Shoot Auton UNDER HIVE FRONT", "Front",
      "Shoot Auton Under Hive Red / Blue Front   |   Timed Shoot Under Hive Red / Blue Front"),
     ("shoot-hive-back", "SHOOT_HIVE_BACK", "Shoot Auton UNDER HIVE BACK", "Back",
@@ -818,8 +818,20 @@ def auton_sheet(kind, route, spot, consts):
     return svg_page("\n".join(out))
 
 
+# Which folder each sheet goes in (12/2). competition/ = the autons we use now (the only ones on the Driver Station).
+# archive/ = routes for autons that are archived (opmodes/archive/), kept for reference. Anything else stays here.
+COMPETITION_SHEETS = {"shoot-park-front", "shoot-park-back", "main-near-front", "main-near-back"}
+ARCHIVE_SHEETS = {"auton-near", "auton-far", "shoot-hive-front", "shoot-hive-back", "main-far-front", "main-far-back",
+                  "timed-near-front", "timed-near-back", "timed-far-front", "timed-far-back"}
+
+
 def save(name, svg):
     here = os.path.dirname(os.path.abspath(__file__))
+    if name in COMPETITION_SHEETS:
+        here = os.path.join(here, "competition")
+    elif name in ARCHIVE_SHEETS:
+        here = os.path.join(here, "archive")
+    os.makedirs(here, exist_ok=True)
     path = os.path.join(here, name + ".svg")
     with open(path, "w", encoding="utf-8") as f:  # utf-8 so ° prints right on Windows too
         f.write(svg)

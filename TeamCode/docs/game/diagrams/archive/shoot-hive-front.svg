@@ -132,7 +132,7 @@
 <text x="50.0" y="700.0" font-family="Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="bold">What happens</text>
 <text x="50.0" y="720.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">1.  START: nothing moves in INIT. Set the start delay with dpad up / down if needed.</text>
 <text x="50.0" y="737.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">2.  Flywheel on, gate CLOSED 3 s (FLYWHEEL_SPIN_UP_S). Then gate OPENS, wait 0.5 s (GATE_OPEN_WAIT_S).</text>
-<text x="50.0" y="754.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">3.  THEN intake + water wheel on; gate OPEN 6 s (SHOOT_TIME_S). Then all OFF and it drives the steps below to PARK.</text>
+<text x="50.0" y="754.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">3.  THEN intake + water wheel on; gate OPEN 5 s (SHOOT_TIME_S). Then all OFF and it drives the steps below to PARK.</text>
 <text x="50.0" y="793.0" font-family="Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="bold">The steps (in inches, from where it starts)</text>
 <text x="50.0" y="815.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#6b7280" text-anchor="start" font-weight="bold">Step</text>
 <text x="105.0" y="815.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#6b7280" text-anchor="start" font-weight="bold">Forward / Left</text>

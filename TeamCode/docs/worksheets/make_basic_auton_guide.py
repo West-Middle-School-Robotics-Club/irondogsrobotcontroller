@@ -95,7 +95,7 @@ story = [
     p("Basic Auton: Drive Team Guide", TITLE),
     p("Basic Auton scores <b>LEAVE (3)</b> + <b>PARK (5)</b> in the 30-second AUTO period. "
       "If <b>both</b> robots on our alliance do it, that's 16 points and the <b>SWARM ranking point</b>. "
-      "Route pictures: <font face='Courier'>docs/game/diagrams/auton-near.pdf</font> and "
+      "Route pictures: <font face='Courier'>docs/game/diagrams/archive/auton-near.pdf</font> and "
       "<font face='Courier'>auton-far.pdf</font>."),
 
     p("1. Pick the right OpMode", H2),

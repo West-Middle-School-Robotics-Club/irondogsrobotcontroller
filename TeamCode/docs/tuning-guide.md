@@ -104,7 +104,7 @@ The Pinpoint Test OpMode drives in BRAKE with straight-line assist ON and a dpad
 | `SPEED_DIAL_MIN` | `opmodes/test/PinpointTest.java` | `0.1` | The dial never goes below this | ✅ |
 
 ## Basic Auton: `opmodes/auto/BasicAuton.java`
-Guide: `basic-auton-guide.pdf`, routes: `docs/game/diagrams/auton-near.pdf` / `auton-far.pdf`. Issue #22, decisions 026, 053.
+Guide: `basic-auton-guide.pdf`, routes: `docs/game/diagrams/archive/auton-near.pdf` / `auton-far.pdf`. Issue #22, decisions 026, 053.
 Positions are **field coordinates** (011). To tune a route on any clear floor, use **Main Auton** (`opmodes/auto/main/MainAuton.java`, was Test Auton): it starts at (0, 0, 0) and holds the moves as forward / left distances (`MAIN_NEAR_BACK_PATH` = forward 24 / right 15 / back to 2, `MAIN_NEAR_FRONT_PATH` = forward 24 / right 5 / back to 2, decision 068; `MAIN_FAR_BACK_PATH` = forward 83 / left 22, `MAIN_FAR_FRONT_PATH` = forward 87 / left 22, decision 066). Since decision 060 Main Auton is what we run for FAR, and its moves were tuned on the floor, so they no longer match Basic Auton exactly.
 
 | Setting | Now | What it does | How to find it | Status |
@@ -115,20 +115,20 @@ Positions are **field coordinates** (011). To tune a route on any clear floor, u
 | `RED_FAR_START`, `RED_FAR_PATH` | (positions) | Same for FAR (faces 0: forward = +X, left = +Y) | Same | 🔧 |
 | `USE_ENCODER_SPEED_CONTROL` | `false` | Basic Auton's own copy of the drive mode: `false` = plain power, % of battery voltage, same as the whole robot (decision 055). Main Auton inherits it | Keep `false`. If a test ever sets it `true`, `MIN_DRIVE_POWER` / `MIN_TURN_POWER` can drop to 0.05 | ✅ |
 | `DRIVE_GAIN` | `0.02` | Power per inch away from the waypoint. Bigger = faster approach, but may overshoot | Taped field: overshoots? lower it. Crawls? raise it | 🔧 |
-| `MAX_DRIVE_POWER` | `0.5` | Fastest Basic Auton drives (plain power since 11/11; the team set 0.5 on the floor) | Same | 🔧 |
-| `MAX_SIDEWAYS_POWER` | `0.25` | Fastest it drives sideways (strafing). Blended with `MAX_DRIVE_POWER` by how sideways the move is | Slides past sideways waypoints? lower it | 🔧 |
-| `MIN_DRIVE_POWER` | `0.2` | Slowest it drives (lower and the robot may not move). Plain power since 11/11; the team set 0.2 on the floor | Lower until the robot just still moves, then add a little | 🔧 |
-| `BRAKE_LOOKAHEAD_S` | `0.15` | Brake this many seconds early. The code aims the spot the robot will reach in this time (speed from the Pinpoint) at the waypoint, so it doesn't slide past | Still overshoots? raise it. Stops short and crawls the last bit? lower it | 🔧 |
-| `BRAKE_LOOKAHEAD_SIDEWAYS_S` | `0.3` | Brake lookahead for sideways moves. Braked mecanum wheels still roll sideways on their rollers, so strafes need to brake earlier | Still slides past sideways? raise it. Stops short? lower it | 🔧 |
+| `MAX_DRIVE_POWER` | `0.75` | Fastest Basic Auton drives (plain power since 11/11; the team set 0.5 on the floor) | Same | 🔧 |
+| `MAX_SIDEWAYS_POWER` | `0.35` | Fastest it drives sideways (strafing). Blended with `MAX_DRIVE_POWER` by how sideways the move is | Slides past sideways waypoints? lower it | 🔧 |
+| `MIN_DRIVE_POWER` | `0.25` | Slowest it drives (lower and the robot may not move). Plain power since 11/11; the team set 0.2 on the floor | Lower until the robot just still moves, then add a little | 🔧 |
+| `BRAKE_LOOKAHEAD_S` | `0.1` | Brake this many seconds early. The code aims the spot the robot will reach in this time (speed from the Pinpoint) at the waypoint, so it doesn't slide past | Still overshoots? raise it. Stops short and crawls the last bit? lower it | 🔧 |
+| `BRAKE_LOOKAHEAD_SIDEWAYS_S` | `0.1` | Brake lookahead for sideways moves. Braked mecanum wheels still roll sideways on their rollers, so strafes need to brake earlier | Still slides past sideways? raise it. Stops short? lower it | 🔧 |
 | `TURN_GAIN` | `0.02` | Turn power per degree away from the heading | Wobbles? lower it | 🔧 |
-| `MIN_TURN_POWER` | `0.12` | Slowest turn that still moves the robot. Without it a 3° error gives a power too small to budge, and the waypoint never counts | Sits a few degrees off and never finishes? raise it. Twitches? lower it | 🔧 |
-| `MAX_TURN_POWER` | `0.2` | Fastest it turns | | 🔧 |
+| `MIN_TURN_POWER` | `0.15` | Slowest turn that still moves the robot. Without it a 3° error gives a power too small to budge, and the waypoint never counts | Sits a few degrees off and never finishes? raise it. Twitches? lower it | 🔧 |
+| `MAX_TURN_POWER` | `0.3` | Fastest it turns | | 🔧 |
 | `POSITION_TOLERANCE_IN` | `1` | "Close enough" to a waypoint (inches) | Stops and jitters at a waypoint? raise it | 🔧 |
 | `HEADING_TOLERANCE_DEG` | `2.0` | "Close enough" heading (degrees) | | 🔧 |
 | `SETTLED_SPEED_IN_PER_S` | `2.0` | "Stopped" = slower than this. A waypoint only counts once the robot is close enough AND stopped, so a slide through the spot doesn't count | Takes long to "finish" each waypoint? raise it a little | 🔧 |
 | `WAYPOINT_TIMEOUT_S` | `4.0` | Give up on one waypoint after this many seconds, plus the per-inch time below | | ✅ |
 | `WAYPOINT_TIMEOUT_PER_INCH_S` | `0.15` | Extra timeout per inch of the move (100 in = 4 + 15 = 19 s). A fixed 8 s gave up on the long FAR drive | Times out on a drive that was going fine? raise it | 🔧 |
-| `WAYPOINT_PAUSE_S` | `1.0` | After each waypoint, stop and sit still this long before the next move (lets the robot settle; telemetry shows the Pinpoint position). Shoot Auton has its own: `SHOOT_WAYPOINT_PAUSE_S` | Longer = easier to watch and measure; shorter = faster run. Everything must still finish by `STOP_BY_S` | 🔧 |
+| `WAYPOINT_PAUSE_S` | `0.5` | After each waypoint, stop and sit still this long before the next move (lets the robot settle; telemetry shows the Pinpoint position). Shoot Auton has its own: `SHOOT_WAYPOINT_PAUSE_S` | Longer = easier to watch and measure; shorter = faster run. Everything must still finish by `STOP_BY_S` | 🔧 |
 | `STOP_BY_S` | `28.0` | Stop everything by this time (AUTO is 30 s) | Keep below 30 | 🔒 |
 | `MAX_DELAY_S` | `10` | Longest start delay the drive team can pick in INIT | | ✅ |
 | `RECALIBRATE_AT_START` | `true` | Re-calibrate the Pinpoint gyro at START, when the robot is surely still. If someone bumps the robot during INIT's calibration the heading drifts all run | Keep on. Costs about half a second of AUTO | ✅ |
@@ -151,8 +151,8 @@ Shoots first, where it starts (the back center of tile C1, right in front of the
 |---|---|---|---|---|
 | `FLYWHEEL_SPIN_UP_S` | `3.0` | Flywheel ON this long before the gate opens (intake + water wheel start once it is open) | First ball falls short? raise it. Running out of time? lower it | 🔧 |
 | `GATE_OPEN_WAIT_S` | `0.5` | After the gate opens, wait this long before the intake + water wheel start, so the trigger is fully out of the way | Balls hit the trigger? raise it. Running out of time? lower it | 🔧 |
-| `SHOOT_TIME_S` | `6.0` | Gate HELD open this long, so the water wheel feeds all 4 balls through | Ball left in the robot? raise it. All 4 gone well before it ends? lower it | 🔧 |
-| `SHOOT_WAYPOINT_PAUSE_S` | `1.0` | Shoot Auton only: sit still this long after each waypoint (Main Auton uses `WAYPOINT_PAUSE_S`) | Robot still rocking when it starts the next move? raise it. Running out of time? lower it | 🔧 |
+| `SHOOT_TIME_S` | `5.0` | Gate HELD open this long, so the water wheel feeds all 4 balls through | Ball left in the robot? raise it. All 4 gone well before it ends? lower it | 🔧 |
+| `SHOOT_WAYPOINT_PAUSE_S` | `0.5` | Shoot Auton only: sit still this long after each waypoint (Main Auton uses `WAYPOINT_PAUSE_S`) | Robot still rocking when it starts the next move? raise it. Running out of time? lower it | 🔧 |
 
 ## Timed Auton: `opmodes/auto/timed/TimedAuton.java`
 LEAVE + PARK with no sensors (decisions 054, 057, 069): plain power for a set time, no Pinpoint, no encoders. One file holds every time; 8 small OpModes pick the route and spot: **Timed Auton Red / Blue  Near / Far  Back / Front** ("Timed Auton" group). Tune with a **charged battery**; a weak battery drives shorter. For each move: run it, measure, **new time = old time × goal / measured**. The goals are the matching Main Auton paths (`MAIN_NEAR_BACK_PATH`, … in `main/MainAuton.java`). NEAR must end with the robot **off the wall**, or there's no LEAVE.
@@ -214,7 +214,7 @@ Worksheet: `launcher-test.pdf`. Test with **Launcher Test**. Issue #5, decision 
 | `DEFAULT_SPIN_POWER` | `0.68` | Flywheel power (0 to 1). Only used when `USE_VELOCITY_CONTROL = false`. 0.68 since 11/30 (team); 0.67 on 11/29 (PR #104); 0.70 on 11/23 (set on the robot, after 0.75 and 0.73 earlier that day); 0.83 on 11/15 ("the sweet spot arc" after more testing); 0.70 on 11/14 (shots overshot in the competition matches; was 0.75 on 11/12, 1.0 from 11/8 testing, 0.45 before, decision 041) | Hit-rate test at a few powers; pick the most accurate | 🔧 |
 | `MOTOR_REVERSED` | `true` | Flywheel direction | Launcher Test: balls must go OUT | 🔧 |
 | `ENCODER_TICKS_PER_REV` | `28.0` | Encoder ticks per turn of the flywheel motor's shaft, to show the speed in RPM. Depends on the motor: 6000 RPM = 28.0, 1620 RPM = 103.8, 1150 RPM = 145.1, 435 RPM = 384.5 | Read the RPM on the motor's label. Check: at 100% power "Launcher Speed" should be a bit under the label's RPM | ✅ 5203-2402-0001 = 6000 RPM, 1:1 (11/23) |
-| `READY_RPM` | `2973.0` | The flywheel counts as READY at this speed (RPM). About 95% of `TARGET_RPM`: change them together. 2973 since 12/1 (95% of 3130); 2755 from 11/29 (about 98% of the 2800 target; 3230 for 3400 earlier that day); 3040 on 11/26; a 2000 placeholder before (and `READY_VELOCITY_THRESHOLD`, 1000 ticks/s, until 11/23) | 95% of `TARGET_RPM` | ✅ 11/29 |
+| `READY_RPM` | `2990.0` | The flywheel counts as READY at this speed (RPM). About 95% of `TARGET_RPM`: change them together. 2973 since 12/1 (95% of 3130); 2755 from 11/29 (about 98% of the 2800 target; 3230 for 3400 earlier that day); 3040 on 11/26; a 2000 placeholder before (and `READY_VELOCITY_THRESHOLD`, 1000 ticks/s, until 11/23) | 95% of `TARGET_RPM` | ✅ 11/29 |
 | `TRIGGER_SERVO_RANGE_DEGREES` | `270.0` | How many degrees the trigger servo swings from position 0 to 1. goBILDA 2000 series in servo mode: 300° over 500–2500 µs; the SDK sends 600–2400 µs, so 270° | The servo's spec sheet. **Confirm the servo model** | 🔧 11/30 |
 | `TRIGGER_REST_POSITION` | `0.16` | Trigger gate position that **blocks** the balls (0 to 1). 0.16 since 12/1 (team; 0.21 on 11/30, found in servo mode with Trigger Servo Test). (Until 11/30 the servo was in **continuous** mode by mistake: a position = a speed, so it kept pushing into its stops, stalled and got hot) | **Trigger Servo Test**: A, dpad up / down until the gate blocks and the servo is quiet (no humming) | ✅ 11/30 |
 | `TRIGGER_FIRE_POSITION` | `0.24` | Trigger gate position that **lets balls through** (0 to 1). 0.23 since 12/1 (team): about 19° from REST (0.07 × 270). Before that it was worked out as REST + a travel angle (0.397 on 11/30) | **Trigger Servo Test**: push the right stick or use dpad left / right until the gate just clears the balls (+ a few degrees); the screen shows the position to copy | 🔧 12/1 |
@@ -226,9 +226,9 @@ Worksheet: `launcher-test.pdf`. Test with **Launcher Test**. Issue #5, decision 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
 | `USE_VELOCITY_CONTROL` | `true` | `false` = fixed power (`DEFAULT_SPIN_POWER`). `true` = hold `TARGET_RPM` with the gains below (Main TeleOp and Shoot Auton). Set `false` if the flywheel encoder stops working | | ✅ 11/26 |
-| `TARGET_RPM` | `3130.0` | The speed the hub holds (RPM). Change `READY_RPM` with it (95%) | Hit-rate test. 3130 since 12/1 (team; `READY_RPM` 2973 = 95%); 2900 on 11/30; 2800, 3400 and 2900 tried on 11/29; 3200 on 11/26 (about what 70% power gave) | 🔧 11/29 |
-| `VELOCITY_F` | `15.5` | Feedforward: the power for the target speed | 11/29: back to 15.5 (team; 2.0 and 16.2 tried that day). Also 15.5 on 11/26 ("F estimate" said 15.3; 15.5 held 3200 alone) | 🔧 11/29 |
-| `VELOCITY_P` | `25.0` | Pushes harder the further the speed is below the target: brings it back after a shot. Too much = the speed shakes around the target | 12/1: 25 set by the team. 11/29: 30 (15, 510 and 40 tried that day). Was 20 on 11/26 (lowest speed over 4 balls: P 0 → 3000, 10 → 3100, 20 → 3130) | 🔧 11/29 |
+| `TARGET_RPM` | `3150.0` | The speed the hub holds (RPM). Change `READY_RPM` with it (95%) | Hit-rate test. 3130 since 12/1 (team; `READY_RPM` 2973 = 95%); 2900 on 11/30; 2800, 3400 and 2900 tried on 11/29; 3200 on 11/26 (about what 70% power gave) | 🔧 11/29 |
+| `VELOCITY_F` | `14.1` | Feedforward: the power for the target speed | 11/29: back to 15.5 (team; 2.0 and 16.2 tried that day). Also 15.5 on 11/26 ("F estimate" said 15.3; 15.5 held 3200 alone) | 🔧 11/29 |
+| `VELOCITY_P` | `30.0` | Pushes harder the further the speed is below the target: brings it back after a shot. Too much = the speed shakes around the target | 12/1: 25 set by the team. 11/29: 30 (15, 510 and 40 tried that day). Was 20 on 11/26 (lowest speed over 4 balls: P 0 → 3000, 10 → 3100, 20 → 3130) | 🔧 11/29 |
 | `VELOCITY_I` | `0.0` | Fixes an error that stays. Too much = the speed overshoots and swings | 11/29: 0 (PR #104; 4 tried earlier that day) | 🔧 11/29 |
 | `VELOCITY_D` | `0.0` | Damps wobble | 11/29: 0 (PR #104; 2 tried earlier that day) | 🔧 11/29 |
 | `SLOW_STEP_RPM` | `500.0` | SLOW STEP: the speed held while the button is held (Main TeleOp: gamepad 2 right trigger; Launcher Test: gamepad 1 R2, VELOCITY mode), then back to normal. Slowing this fast = the hub pushes the motor backwards (hard braking); `stop()` only coasts (decisions 074, 075) | Pick the step you want to watch on the Speed error graph | 🔧 11/29 |
