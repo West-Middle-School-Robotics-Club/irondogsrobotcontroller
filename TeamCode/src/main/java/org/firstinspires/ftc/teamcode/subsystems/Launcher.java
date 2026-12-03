@@ -75,7 +75,7 @@ public class Launcher {
     // The flywheel counts as READY once it spins at least this fast (RPM). About 95% of TARGET_RPM.
     // Note 11/26: 3040 = 95% of 3200. Was a 2000 placeholder. Change it together with TARGET_RPM.
     // Note 11/29: 2755 (team). 95% of 2900 at first; the target is now 2800, so 2755 is about 98% of it.
-    public static final double READY_RPM = 2755.0;
+    public static final double READY_RPM = 2973.0;
 
     // Steady speed (decision 071). Tuned in "Launcher Test" VELOCITY mode (tuning guide, Launcher section).
     // false = back to fixed power (DEFAULT_SPIN_POWER), e.g. if the flywheel encoder stops working.
@@ -86,10 +86,10 @@ public class Launcher {
     // Landings looked consistent by eye; TODO(#5): hit-rate test on the field (Sunday 11/29).
     // Shots short with the speed steady? Raise this and READY_RPM with it.
     // Note 11/29: tried 2900 and 3400 the same day; now 2800 (team, with P 30 and F 15.5).
-    public static final double TARGET_RPM = 2900.0;
+    public static final double TARGET_RPM = 3130.0;
     // The hub's PIDF gains for speed. F = the power needed for the speed, P brings the speed back after a shot,
     // I fixes an error that stays, D damps wobble.
-    public static final double VELOCITY_P = 30.0;
+    public static final double VELOCITY_P = 25.0;
     public static final double VELOCITY_I = 0.0;
     public static final double VELOCITY_D = 0.0;
     public static final double VELOCITY_F = 15.5;
