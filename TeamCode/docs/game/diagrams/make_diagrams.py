@@ -827,7 +827,9 @@ def auton_sheet(kind, route, spot, consts):
 
 # Which folder each sheet goes in (12/2). competition/ = the autons we use now (the only ones on the Driver Station).
 # archive/ = routes for autons that are archived (opmodes/archive/), kept for reference. Anything else stays here.
-COMPETITION_SHEETS = {"shoot-park-front", "shoot-park-back", "main-near-front", "main-near-back"}
+# The competition sheets are saved under their Driver Station names (decision 080: A = FRONT, B = BACK).
+COMPETITION_SHEETS = {"shoot-park-front": "shoot-a", "shoot-park-back": "shoot-b",
+                      "main-near-front": "near-a", "main-near-back": "near-b"}
 ARCHIVE_SHEETS = {"auton-near", "auton-far", "shoot-hive-front", "shoot-hive-back", "main-far-front", "main-far-back",
                   "timed-near-front", "timed-near-back", "timed-far-front", "timed-far-back"}
 
@@ -836,6 +838,7 @@ def save(name, svg):
     here = os.path.dirname(os.path.abspath(__file__))
     if name in COMPETITION_SHEETS:
         here = os.path.join(here, "competition")
+        name = COMPETITION_SHEETS[name]
     elif name in ARCHIVE_SHEETS:
         here = os.path.join(here, "archive")
     os.makedirs(here, exist_ok=True)
