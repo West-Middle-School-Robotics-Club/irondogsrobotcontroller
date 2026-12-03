@@ -65,8 +65,9 @@ public abstract class MainAuton extends BasicAuton {
     /** NEAR from the BACK spot (the one we've been using), relative to the start. Was MAIN_NEAR_PATH. */
     static final Pose2D[] MAIN_NEAR_BACK_PATH = {
             pose(21, 0, 0),    // LEAVE: 21 in forward
-            pose(21, -36, 0),  // 36 in right
-            pose(1, -36, 0),   // PARK: back to 1 in from the start (still off the wall)
+            pose(21, -38, 0),  // 38 in right
+            pose(21, -38, 0),  // 38 in right
+            pose(1, -38, 0),   // PARK: back to 1 in from the start (still off the wall)
     };
 
     /** The NEAR spot this OpMode starts from. BACK unless an OpMode file says FRONT. Not used for FAR. */

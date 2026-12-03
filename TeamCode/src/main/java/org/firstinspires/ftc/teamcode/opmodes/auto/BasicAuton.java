@@ -130,20 +130,20 @@ public abstract class BasicAuton extends LinearOpMode {
     static final double DRIVE_GAIN = 0.02;           // power per inch away. Slowing starts MAX_DRIVE_POWER / DRIVE_GAIN = 10 in out
     // Powers below are PLAIN POWER starting points (11/11). With encoders the team had 0.1 / 0.1 / 0.03; those mean
     // "% of top speed" and are too low to move the robot on plain power. Re-tune on the floor.
-    static final double MAX_DRIVE_POWER = 0.65;       // fastest we drive forward/back
-    static final double MAX_SIDEWAYS_POWER = 0.25;   // fastest we drive sideways (strafing needs more power for the same speed, but slides more)
-    static final double MIN_DRIVE_POWER = 0.3;      // slowest we drive (a crawl). Plain power: below ~0.12 the robot doesn't move at all
-    static final double BRAKE_LOOKAHEAD_S = 0.15;    // brake this many seconds early (forward/back): a moving robot slides past the spot otherwise
-    static final double BRAKE_LOOKAHEAD_SIDEWAYS_S = 0.15; // same for sideways moves: braked mecanum wheels still roll sideways on their rollers, so brake earlier
+    static final double MAX_DRIVE_POWER = 0.75;       // fastest we drive forward/back
+    static final double MAX_SIDEWAYS_POWER = 0.35;   // fastest we drive sideways (strafing needs more power for the same speed, but slides more)
+    static final double MIN_DRIVE_POWER = 0.25;      // slowest we drive (a crawl). Plain power: below ~0.12 the robot doesn't move at all
+    static final double BRAKE_LOOKAHEAD_S = 0.1;    // brake this many seconds early (forward/back): a moving robot slides past the spot otherwise
+    static final double BRAKE_LOOKAHEAD_SIDEWAYS_S = 0.1; // same for sideways moves: braked mecanum wheels still roll sideways on their rollers, so brake earlier
     static final double TURN_GAIN = 0.02;            // turn power per degree away
-    static final double MIN_TURN_POWER = 0.12;       // slowest turn that still moves the robot (less and it sits 3 deg off forever). Was 0.05 with encoders
-    static final double MAX_TURN_POWER = 0.2;
+    static final double MIN_TURN_POWER = 0.15;       // slowest turn that still moves the robot (less and it sits 3 deg off forever). Was 0.05 with encoders
+    static final double MAX_TURN_POWER = 0.3;
     static final double POSITION_TOLERANCE_IN = 1;   // "close enough" to a waypoint
     static final double HEADING_TOLERANCE_DEG = 2.0;
     static final double SETTLED_SPEED_IN_PER_S = 2.0; // "stopped" = slower than this. A waypoint counts only once the robot has stopped on it
     static final double WAYPOINT_TIMEOUT_S = 4.0;    // give up on a waypoint after this long, PLUS...
     static final double WAYPOINT_TIMEOUT_PER_INCH_S = 0.15; // ...this much per inch of the move (100 in: 4 + 15 = 19 s). Long drives need longer
-    static final double WAYPOINT_PAUSE_S = 1.0;      // stop and sit still this long after each waypoint (settle, read the position). 5.0 while measuring 11/10
+    static final double WAYPOINT_PAUSE_S = 0.5;      // stop and sit still this long after each waypoint (settle, read the position). 5.0 while measuring 11/10
     protected static final double STOP_BY_S = 28.0;           // stop everything by this time (AUTO is 30 s)
     static final int MAX_DELAY_S = 10;               // start delay the drive team can choose in INIT
     static final boolean RECALIBRATE_AT_START = true; // re-calibrate the Pinpoint gyro at START, when the robot is surely still (see Odometry.recalibrateImu)
