@@ -569,10 +569,10 @@ SHOOT_SETUP = ("tile C1, BACK touching the AUDIENCE wall, FRONT facing the FAR w
                "tile D6, BACK touching the FAR wall, FRONT facing the AUDIENCE")
 # the sheets: file name, Java path name, title, where it parks, the OpModes
 SHOOT_SHEETS = [
-    ("shoot-park-front", "SHOOT_PARK_FRONT", "Shoot Auton PARK FRONT", "Front",
-     "Shoot Auton Red / Blue Front"),
-    ("shoot-park-back", "SHOOT_PARK_BACK", "Shoot Auton PARK BACK", "Back",
-     "Shoot Auton Red / Blue Back"),
+    ("shoot-park-front", "SHOOT_PARK_FRONT", "Shoot Auton A (PARK FRONT)", "Front",
+     "Red Shoot A  /  Blue Shoot A"),
+    ("shoot-park-back", "SHOOT_PARK_BACK", "Shoot Auton B (PARK BACK)", "Back",
+     "Red Shoot B  /  Blue Shoot B"),
     ("shoot-hive-front", "SHOOT_HIVE_FRONT", "Shoot Auton UNDER HIVE FRONT", "Front",
      "Shoot Auton Under Hive Red / Blue Front   |   Timed Shoot Under Hive Red / Blue Front"),
     ("shoot-hive-back", "SHOOT_HIVE_BACK", "Shoot Auton UNDER HIVE BACK", "Back",
@@ -745,8 +745,15 @@ def auton_sheet(kind, route, spot, consts):
 
     name = "Main Auton" if main else "Timed Auton"
     spot_up = spot.upper()
-    out = [Field.text(50, 48, f"{name} {route} {spot_up}: LEAVE + PARK  ({TEAM_NAME})", 21, INK, bold=True),
-           Field.text(50, 76, f"OpModes:  {name} Red / Blue {route.title()} {spot}", 16, INK, bold=True),
+    if main and route == "NEAR":   # the ones we run: Driver Station names use A (FRONT) / B (BACK), decision 080
+        ab = {"Front": "A", "Back": "B"}[spot]
+        title = f"{name} NEAR {ab} ({spot_up}): LEAVE + PARK  ({TEAM_NAME})"
+        opmodes = f"Red Near {ab}  /  Blue Near {ab}"
+    else:
+        title = f"{name} {route} {spot_up}: LEAVE + PARK  ({TEAM_NAME})"
+        opmodes = f"{name} Red / Blue {route.title()} {spot}"
+    out = [Field.text(50, 48, title, 21, INK, bold=True),
+           Field.text(50, 76, f"OpModes:  {opmodes}", 16, INK, bold=True),
            Field.text(50, 98, f"Robot's BACK against the wall at {SPOT_START[route]}.", 12, GREY),
            Field.text(50, 116, f"PARKS {SPOT_TILES[spot]}. " + ("Drives by COORDINATES (Pinpoint)." if main else
                       "Drives by TIME (no sensors)."), 12, INK, bold=True)]

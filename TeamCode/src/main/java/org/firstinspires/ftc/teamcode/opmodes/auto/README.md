@@ -1,7 +1,16 @@
 # Autonomous OpModes
 
 ## Game plan (decision 069): 4 groups on the Driver Station
-**What we run now (decision 079): only 8 autons on the Driver Station.** Main Auton Red / Blue **Near** Front / Back (`main/`) and Shoot Auton Red / Blue Front / Back (`shoot/`). Route sheets: `docs/game/diagrams/competition/`.
+**What we run now (decisions 079, 080): only 8 autons on the Driver Station.** On the Driver Station **A = the FRONT spot, B = the BACK spot** (the code still says FRONT / BACK):
+
+| Driver Station name | What it is | File |
+|---|---|---|
+| **Red Near A** / **Blue Near A** | Main Auton NEAR, FRONT spot | `main/MainAuton{Red,Blue}NearFront.java` |
+| **Red Near B** / **Blue Near B** | Main Auton NEAR, BACK spot | `main/MainAuton{Red,Blue}NearBack.java` |
+| **Red Shoot A** / **Blue Shoot A** | Shoot Auton, parks FRONT | `shoot/ShootAuton{Red,Blue}Front.java` |
+| **Red Shoot B** / **Blue Shoot B** | Shoot Auton, parks BACK | `shoot/ShootAuton{Red,Blue}Back.java` |
+
+ Route sheets: `docs/game/diagrams/competition/`.
 Everything else in the table below (Competition backups, Main Auton Far, Timed Auton, Shoot Auton Under Hive, Timed Shoot) is **archived**: the small OpMode files are in `opmodes/archive/` with `@Disabled`. The shared code stays here (`main/MainAuton.java`, `shoot/ShootAuton.java`, `timed/TimedAuton.java`, `timed/TimedShootAuton.java`), so the archived ones still work: delete the `@Disabled` line in its file, then build and deploy.
 
 | Group | Driver Station names | The code behind it |

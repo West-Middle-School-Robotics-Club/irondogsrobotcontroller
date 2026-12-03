@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 850 1100">
 <rect width="850" height="1100" fill="white"/>
-<text x="50.0" y="48.0" font-family="Helvetica, Arial, sans-serif" font-size="21.0" fill="#111827" text-anchor="start" font-weight="bold">Shoot Auton PARK FRONT  (WMS Irondogs)</text>
-<text x="50.0" y="76.0" font-family="Helvetica, Arial, sans-serif" font-size="13.0" fill="#111827" text-anchor="start" font-weight="bold">OpModes:  Shoot Auton Red / Blue Front</text>
+<text x="50.0" y="48.0" font-family="Helvetica, Arial, sans-serif" font-size="21.0" fill="#111827" text-anchor="start" font-weight="bold">Shoot Auton A (PARK FRONT)  (WMS Irondogs)</text>
+<text x="50.0" y="76.0" font-family="Helvetica, Arial, sans-serif" font-size="13.0" fill="#111827" text-anchor="start" font-weight="bold">OpModes:  Red Shoot A  /  Blue Shoot A</text>
 <text x="50.0" y="98.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#6b7280" text-anchor="start">Robot's BACK against the wall at the back center of C1 (BLUE D6), right in front of the HIVE.</text>
 <text x="50.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#111827" text-anchor="start" font-weight="bold">SHOOTS first, where it starts, then drives to PARK between tiles A6 and A5 (BLUE: F1 and F2).</text>
 <rect x="620" y="141" width="200" height="490" fill="#fef9c3" stroke="#a16207" stroke-width="2" rx="8"/>
@@ -164,7 +164,7 @@
 <text x="105.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">112, 46</text>
 <text x="215.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">48.99, 58</text>
 <text x="335.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-48.99, -58</text>
-<text x="470.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">PARK: 21 in more to the left</text>
+<text x="470.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">PARK: 22 in more to the left</text>
 <text x="50.0" y="927.0" font-family="Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="bold">Test log: 5 good runs in a row = ready for competition</text>
 <text x="50.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Run</text>
 <text x="95.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Red / Blue</text>

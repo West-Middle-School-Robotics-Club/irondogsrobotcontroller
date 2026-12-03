@@ -9,7 +9,8 @@ import org.firstinspires.ftc.teamcode.Alliance;
  * All the code is in ShootAuton; this file only picks the alliance and the spot.
  * After AUTO, "Main TeleOp RED" is queued up automatically.
  */
-@Autonomous(name = "Shoot Auton Red Front", group = "Shoot Auton", preselectTeleOp = "Main TeleOp RED")
+// Driver Station name (decision 080): A = the FRONT spot, B = the BACK spot.
+@Autonomous(name = "Red Shoot A", group = "Shoot Auton", preselectTeleOp = "Main TeleOp RED")
 public class ShootAutonRedFront extends ShootAuton {
 
     @Override

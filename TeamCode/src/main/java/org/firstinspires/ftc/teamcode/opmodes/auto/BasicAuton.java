@@ -130,7 +130,7 @@ public abstract class BasicAuton extends LinearOpMode {
     static final double DRIVE_GAIN = 0.02;           // power per inch away. Slowing starts MAX_DRIVE_POWER / DRIVE_GAIN = 10 in out
     // Powers below are PLAIN POWER starting points (11/11). With encoders the team had 0.1 / 0.1 / 0.03; those mean
     // "% of top speed" and are too low to move the robot on plain power. Re-tune on the floor.
-    static final double MAX_DRIVE_POWER = 0.75;       // fastest we drive forward/back
+    static final double MAX_DRIVE_POWER = 0.85;       // fastest we drive forward/back
     static final double MAX_SIDEWAYS_POWER = 0.35;   // fastest we drive sideways (strafing needs more power for the same speed, but slides more)
     static final double MIN_DRIVE_POWER = 0.25;      // slowest we drive (a crawl). Plain power: below ~0.12 the robot doesn't move at all
     static final double BRAKE_LOOKAHEAD_S = 0.1;    // brake this many seconds early (forward/back): a moving robot slides past the spot otherwise

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 850 1100">
 <rect width="850" height="1100" fill="white"/>
-<text x="50.0" y="48.0" font-family="Helvetica, Arial, sans-serif" font-size="21.0" fill="#111827" text-anchor="start" font-weight="bold">Main Auton NEAR FRONT: LEAVE + PARK  (WMS Irondogs)</text>
-<text x="50.0" y="76.0" font-family="Helvetica, Arial, sans-serif" font-size="16.0" fill="#111827" text-anchor="start" font-weight="bold">OpModes:  Main Auton Red / Blue Near Front</text>
+<text x="50.0" y="48.0" font-family="Helvetica, Arial, sans-serif" font-size="21.0" fill="#111827" text-anchor="start" font-weight="bold">Main Auton NEAR A (FRONT): LEAVE + PARK  (WMS Irondogs)</text>
+<text x="50.0" y="76.0" font-family="Helvetica, Arial, sans-serif" font-size="16.0" fill="#111827" text-anchor="start" font-weight="bold">OpModes:  Red Near A  /  Blue Near A</text>
 <text x="50.0" y="98.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#6b7280" text-anchor="start">Robot's BACK against the wall at the back center of A6 (BLUE F1).</text>
 <text x="50.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#111827" text-anchor="start" font-weight="bold">PARKS between tiles A6 and A5 (BLUE: F1 and F2). Drives by COORDINATES (Pinpoint).</text>
 <rect x="620" y="141" width="200" height="490" fill="#fef9c3" stroke="#a16207" stroke-width="2" rx="8"/>
@@ -106,13 +106,13 @@
 <line x1="122.0" y1="192.0" x2="146.3" y2="192.0" stroke="#d62828" stroke-width="2"/><polygon points="146.3,192.0 140.9,194.6 140.9,189.4" fill="#d62828"/>
 <line x1="95.0" y1="216.0" x2="95.0" y2="168.0" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
 <text x="122.0" y="196.5" font-family="Helvetica, Arial, sans-serif" font-size="7.8" fill="#d62828" text-anchor="middle" font-weight="bold">START</text>
-<line x1="122.0" y1="192.0" x2="167.0" y2="195.0" stroke="#d62828" stroke-width="3"/><polygon points="167.0,195.0 161.4,197.2 161.8,192.0" fill="#d62828"/>
-<circle cx="167.0" cy="195.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
-<text x="167.0" y="197.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">1</text>
-<line x1="167.0" y1="195.0" x2="167.0" y2="213.0" stroke="#d62828" stroke-width="3"/><polygon points="167.0,213.0 164.4,207.6 169.6,207.6" fill="#d62828"/>
-<circle cx="167.0" cy="213.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
-<text x="167.0" y="215.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">2</text>
-<line x1="167.0" y1="213.0" x2="128.0" y2="222.0" stroke="#d62828" stroke-width="3"/><polygon points="128.0,222.0 132.7,218.2 133.9,223.3" fill="#d62828"/>
+<line x1="122.0" y1="192.0" x2="167.0" y2="192.0" stroke="#d62828" stroke-width="3"/><polygon points="167.0,192.0 161.6,194.6 161.6,189.4" fill="#d62828"/>
+<circle cx="167.0" cy="192.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
+<text x="167.0" y="194.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">1</text>
+<line x1="167.0" y1="192.0" x2="167.0" y2="222.0" stroke="#d62828" stroke-width="3"/><polygon points="167.0,222.0 164.4,216.6 169.6,216.6" fill="#d62828"/>
+<circle cx="167.0" cy="222.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
+<text x="167.0" y="224.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">2</text>
+<line x1="167.0" y1="222.0" x2="128.0" y2="222.0" stroke="#d62828" stroke-width="3"/><polygon points="128.0,222.0 133.4,219.4 133.4,224.6" fill="#d62828"/>
 <circle cx="128.0" cy="222.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
 <text x="128.0" y="224.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">3</text>
 <polygon points="155.0,198.0 155.0,246.0 101.0,246.0 101.0,198.0" fill="none" fill-opacity="0.35" stroke="#d62828" stroke-width="2.5" stroke-dasharray="6,4"/>
@@ -121,13 +121,13 @@
 <line x1="500.0" y1="552.0" x2="475.7" y2="552.0" stroke="#1d4ed8" stroke-width="2"/><polygon points="475.7,552.0 481.1,549.4 481.1,554.6" fill="#1d4ed8"/>
 <line x1="527.0" y1="528.0" x2="527.0" y2="576.0" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
 <text x="500.0" y="556.5" font-family="Helvetica, Arial, sans-serif" font-size="7.8" fill="#1d4ed8" text-anchor="middle" font-weight="bold">START</text>
-<line x1="500.0" y1="552.0" x2="455.0" y2="549.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="455.0,549.0 460.6,546.8 460.2,552.0" fill="#1d4ed8"/>
-<circle cx="455.0" cy="549.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
-<text x="455.0" y="551.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">1</text>
-<line x1="455.0" y1="549.0" x2="455.0" y2="531.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="455.0,531.0 457.6,536.4 452.4,536.4" fill="#1d4ed8"/>
-<circle cx="455.0" cy="531.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
-<text x="455.0" y="533.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">2</text>
-<line x1="455.0" y1="531.0" x2="494.0" y2="522.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="494.0,522.0 489.3,525.8 488.1,520.7" fill="#1d4ed8"/>
+<line x1="500.0" y1="552.0" x2="455.0" y2="552.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="455.0,552.0 460.4,549.4 460.4,554.6" fill="#1d4ed8"/>
+<circle cx="455.0" cy="552.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
+<text x="455.0" y="554.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">1</text>
+<line x1="455.0" y1="552.0" x2="455.0" y2="522.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="455.0,522.0 457.6,527.4 452.4,527.4" fill="#1d4ed8"/>
+<circle cx="455.0" cy="522.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
+<text x="455.0" y="524.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">2</text>
+<line x1="455.0" y1="522.0" x2="494.0" y2="522.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="494.0,522.0 488.6,524.6 488.6,519.4" fill="#1d4ed8"/>
 <circle cx="494.0" cy="522.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
 <text x="494.0" y="524.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">3</text>
 <polygon points="467.0,546.0 467.0,498.0 521.0,498.0 521.0,546.0" fill="none" fill-opacity="0.35" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6,4"/>
@@ -151,15 +151,15 @@
 <text x="335.0" y="835.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-60, -63</text>
 <text x="470.0" y="835.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">Robot set up here</text>
 <text x="50.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start" font-weight="bold">1</text>
-<text x="105.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">15, -1</text>
-<text x="215.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">59, 48</text>
-<text x="335.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-59, -48</text>
-<text x="470.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">LEAVE: 15 in forward (and 1 in right)</text>
+<text x="105.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">15, 0</text>
+<text x="215.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">60, 48</text>
+<text x="335.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-60, -48</text>
+<text x="470.0" y="852.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">LEAVE: 15 in forward</text>
 <text x="50.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start" font-weight="bold">2</text>
-<text x="105.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">15, -7</text>
-<text x="215.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">53, 48</text>
-<text x="335.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-53, -48</text>
-<text x="470.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">6 in more to the right</text>
+<text x="105.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">15, -10</text>
+<text x="215.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">50, 48</text>
+<text x="335.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-50, -48</text>
+<text x="470.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">10 in to the right</text>
 <text x="50.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start" font-weight="bold">3</text>
 <text x="105.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">2, -10</text>
 <text x="215.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">50, 61</text>

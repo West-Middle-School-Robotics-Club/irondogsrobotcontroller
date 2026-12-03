@@ -11,8 +11,8 @@ Printable diagrams for alliance planning, practice and the engineering portfolio
 
 | File | Use it for |
 |---|---|
-| `competition/shoot-park-front.pdf`, `competition/shoot-park-back.pdf` | **Shoot Auton** Red / Blue Front and Back: starts at C1 (Blue D6), shoots, then parks. Red and Blue drawn, what happens, the steps, a 5-run test log. Read from `ShootAuton.java` |
-| `competition/main-near-front.pdf`, `competition/main-near-back.pdf` | **Main Auton** Red / Blue Near Front and Back (coordinates, Pinpoint): Red and Blue drawn, the steps, a 5-run test log. Read from `MainAuton.java` |
+| `competition/shoot-park-front.pdf`, `competition/shoot-park-back.pdf` | **Red / Blue Shoot A** (Front) and **Red / Blue Shoot B** (Back): starts at C1 (Blue D6), shoots, then parks. Red and Blue drawn, what happens, the steps, a 5-run test log. Read from `ShootAuton.java` |
+| `competition/main-near-front.pdf`, `competition/main-near-back.pdf` | **Red / Blue Near A** (Front) and **Red / Blue Near B** (Back), Main Auton (coordinates, Pinpoint): Red and Blue drawn, the steps, a 5-run test log. Read from `MainAuton.java` |
 
 **`archive/`: route sheets for archived autons** (their OpModes are in `opmodes/archive/`), kept for reference and for the portfolio:
 `auton-near` / `auton-far` (the Competition backups and Basic Auton), `main-far-front` / `main-far-back` (Main Auton Far), `shoot-hive-front` / `shoot-hive-back` (Shoot Auton Under Hive and Timed Shoot), `timed-near-...` / `timed-far-...` (Timed Auton: distances are ESTIMATES from the times in `TimedAuton.java`, 15.5 in/s forward + 7.5 in coasting, 11 in/s sideways + 3 in).

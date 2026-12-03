@@ -115,7 +115,7 @@ Positions are **field coordinates** (011). To tune a route on any clear floor, u
 | `RED_FAR_START`, `RED_FAR_PATH` | (positions) | Same for FAR (faces 0: forward = +X, left = +Y) | Same | 🔧 |
 | `USE_ENCODER_SPEED_CONTROL` | `false` | Basic Auton's own copy of the drive mode: `false` = plain power, % of battery voltage, same as the whole robot (decision 055). Main Auton inherits it | Keep `false`. If a test ever sets it `true`, `MIN_DRIVE_POWER` / `MIN_TURN_POWER` can drop to 0.05 | ✅ |
 | `DRIVE_GAIN` | `0.02` | Power per inch away from the waypoint. Bigger = faster approach, but may overshoot | Taped field: overshoots? lower it. Crawls? raise it | 🔧 |
-| `MAX_DRIVE_POWER` | `0.75` | Fastest Basic Auton drives (plain power since 11/11; the team set 0.5 on the floor) | Same | 🔧 |
+| `MAX_DRIVE_POWER` | `0.85` | Fastest Basic Auton drives (plain power since 11/11; the team set 0.5 on the floor) | Same | 🔧 |
 | `MAX_SIDEWAYS_POWER` | `0.35` | Fastest it drives sideways (strafing). Blended with `MAX_DRIVE_POWER` by how sideways the move is | Slides past sideways waypoints? lower it | 🔧 |
 | `MIN_DRIVE_POWER` | `0.25` | Slowest it drives (lower and the robot may not move). Plain power since 11/11; the team set 0.2 on the floor | Lower until the robot just still moves, then add a little | 🔧 |
 | `BRAKE_LOOKAHEAD_S` | `0.1` | Brake this many seconds early. The code aims the spot the robot will reach in this time (speed from the Pinpoint) at the waypoint, so it doesn't slide past | Still overshoots? raise it. Stops short and crawls the last bit? lower it | 🔧 |

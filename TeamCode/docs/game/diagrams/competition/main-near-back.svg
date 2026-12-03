@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 850 1100">
 <rect width="850" height="1100" fill="white"/>
-<text x="50.0" y="48.0" font-family="Helvetica, Arial, sans-serif" font-size="21.0" fill="#111827" text-anchor="start" font-weight="bold">Main Auton NEAR BACK: LEAVE + PARK  (WMS Irondogs)</text>
-<text x="50.0" y="76.0" font-family="Helvetica, Arial, sans-serif" font-size="16.0" fill="#111827" text-anchor="start" font-weight="bold">OpModes:  Main Auton Red / Blue Near Back</text>
+<text x="50.0" y="48.0" font-family="Helvetica, Arial, sans-serif" font-size="21.0" fill="#111827" text-anchor="start" font-weight="bold">Main Auton NEAR B (BACK): LEAVE + PARK  (WMS Irondogs)</text>
+<text x="50.0" y="76.0" font-family="Helvetica, Arial, sans-serif" font-size="16.0" fill="#111827" text-anchor="start" font-weight="bold">OpModes:  Red Near B  /  Blue Near B</text>
 <text x="50.0" y="98.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#6b7280" text-anchor="start">Robot's BACK against the wall at the back center of A6 (BLUE F1).</text>
 <text x="50.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="12.0" fill="#111827" text-anchor="start" font-weight="bold">PARKS between tiles A5 and A4 (BLUE: F2 and F3). Drives by COORDINATES (Pinpoint).</text>
 <rect x="620" y="141" width="200" height="490" fill="#fef9c3" stroke="#a16207" stroke-width="2" rx="8"/>
@@ -112,12 +112,9 @@
 <line x1="185.0" y1="192.0" x2="185.0" y2="306.0" stroke="#d62828" stroke-width="3"/><polygon points="185.0,306.0 182.4,300.6 187.6,300.6" fill="#d62828"/>
 <circle cx="185.0" cy="306.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
 <text x="185.0" y="308.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">2</text>
-<line x1="185.0" y1="306.0" x2="185.0" y2="306.0" stroke="#d62828" stroke-width="3"/><polygon points="185.0,306.0 179.6,308.6 179.6,303.4" fill="#d62828"/>
-<circle cx="185.0" cy="306.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
-<text x="185.0" y="308.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">3</text>
 <line x1="185.0" y1="306.0" x2="125.0" y2="306.0" stroke="#d62828" stroke-width="3"/><polygon points="125.0,306.0 130.4,303.4 130.4,308.6" fill="#d62828"/>
 <circle cx="125.0" cy="306.0" r="7.8" fill="white" stroke="#d62828" stroke-width="2"/>
-<text x="125.0" y="308.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">4</text>
+<text x="125.0" y="308.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d62828" text-anchor="middle" font-weight="bold">3</text>
 <polygon points="152.0,282.0 152.0,330.0 98.0,330.0 98.0,282.0" fill="none" fill-opacity="0.35" stroke="#d62828" stroke-width="2.5" stroke-dasharray="6,4"/>
 <line x1="125.0" y1="306.0" x2="149.3" y2="306.0" stroke="#d62828" stroke-width="2"/><polygon points="149.3,306.0 143.9,308.6 143.9,303.4" fill="#d62828"/>
 <polygon points="473.0,576.0 473.0,528.0 527.0,528.0 527.0,576.0" fill="#1d4ed8" fill-opacity="0.35" stroke="#1d4ed8" stroke-width="2.5"/>
@@ -130,12 +127,9 @@
 <line x1="437.0" y1="552.0" x2="437.0" y2="438.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="437.0,438.0 439.6,443.4 434.4,443.4" fill="#1d4ed8"/>
 <circle cx="437.0" cy="438.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
 <text x="437.0" y="440.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">2</text>
-<line x1="437.0" y1="438.0" x2="437.0" y2="438.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="437.0,438.0 431.6,440.6 431.6,435.4" fill="#1d4ed8"/>
-<circle cx="437.0" cy="438.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
-<text x="437.0" y="440.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">3</text>
 <line x1="437.0" y1="438.0" x2="497.0" y2="438.0" stroke="#1d4ed8" stroke-width="3"/><polygon points="497.0,438.0 491.6,440.6 491.6,435.4" fill="#1d4ed8"/>
 <circle cx="497.0" cy="438.0" r="7.8" fill="white" stroke="#1d4ed8" stroke-width="2"/>
-<text x="497.0" y="440.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">4</text>
+<text x="497.0" y="440.7" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#1d4ed8" text-anchor="middle" font-weight="bold">3</text>
 <polygon points="470.0,462.0 470.0,414.0 524.0,414.0 524.0,462.0" fill="none" fill-opacity="0.35" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6,4"/>
 <line x1="497.0" y1="438.0" x2="472.7" y2="438.0" stroke="#1d4ed8" stroke-width="2"/><polygon points="472.7,438.0 478.1,435.4 478.1,440.6" fill="#1d4ed8"/>
 <text x="50.0" y="638.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#111827" text-anchor="start">Filled box = START (arrow = FRONT, black bar = BACK).  Numbered circles = waypoints.  Dashed box = PARK.</text>
@@ -167,32 +161,27 @@
 <text x="335.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-22, -42</text>
 <text x="470.0" y="869.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">38 in right</text>
 <text x="50.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start" font-weight="bold">3</text>
-<text x="105.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">21, -38</text>
-<text x="215.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">22, 42</text>
-<text x="335.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-22, -42</text>
-<text x="470.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">38 in right</text>
-<text x="50.0" y="903.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start" font-weight="bold">4</text>
-<text x="105.0" y="903.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">1, -38</text>
-<text x="215.0" y="903.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">22, 62</text>
-<text x="335.0" y="903.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-22, -62</text>
-<text x="470.0" y="903.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">PARK: back to 1 in from the start (still off the wall)</text>
-<text x="50.0" y="944.0" font-family="Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="bold">Test log: 5 good runs in a row = ready for competition</text>
-<text x="50.0" y="966.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Run</text>
-<text x="95.0" y="966.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Red / Blue</text>
-<text x="170.0" y="966.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Delay (s)</text>
-<text x="240.0" y="966.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Parked? (Y/N)</text>
-<text x="340.0" y="966.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Lights</text>
-<text x="405.0" y="966.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Time (s)</text>
-<text x="470.0" y="966.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Notes (overshoot, short, bumped...)</text>
-<line x1="50" y1="992.0" x2="800" y2="992.0" stroke="#c4c8d0" stroke-width="1"/>
-<text x="58.0" y="988.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">1</text>
-<line x1="50" y1="1014.0" x2="800" y2="1014.0" stroke="#c4c8d0" stroke-width="1"/>
-<text x="58.0" y="1010.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">2</text>
-<line x1="50" y1="1036.0" x2="800" y2="1036.0" stroke="#c4c8d0" stroke-width="1"/>
-<text x="58.0" y="1032.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">3</text>
-<line x1="50" y1="1058.0" x2="800" y2="1058.0" stroke="#c4c8d0" stroke-width="1"/>
-<text x="58.0" y="1054.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">4</text>
-<line x1="50" y1="1080.0" x2="800" y2="1080.0" stroke="#c4c8d0" stroke-width="1"/>
-<text x="58.0" y="1076.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">5</text>
+<text x="105.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">1, -38</text>
+<text x="215.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#d62828" text-anchor="start">22, 62</text>
+<text x="335.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#1d4ed8" text-anchor="start">-22, -62</text>
+<text x="470.0" y="886.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">PARK: back to 1 in from the start (still off the wall)</text>
+<text x="50.0" y="927.0" font-family="Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="bold">Test log: 5 good runs in a row = ready for competition</text>
+<text x="50.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Run</text>
+<text x="95.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Red / Blue</text>
+<text x="170.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Delay (s)</text>
+<text x="240.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Parked? (Y/N)</text>
+<text x="340.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Lights</text>
+<text x="405.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Time (s)</text>
+<text x="470.0" y="949.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="bold">Notes (overshoot, short, bumped...)</text>
+<line x1="50" y1="975.0" x2="800" y2="975.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="971.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">1</text>
+<line x1="50" y1="997.0" x2="800" y2="997.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="993.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">2</text>
+<line x1="50" y1="1019.0" x2="800" y2="1019.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="1015.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">3</text>
+<line x1="50" y1="1041.0" x2="800" y2="1041.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="1037.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">4</text>
+<line x1="50" y1="1063.0" x2="800" y2="1063.0" stroke="#c4c8d0" stroke-width="1"/>
+<text x="58.0" y="1059.0" font-family="Helvetica, Arial, sans-serif" font-size="11.0" fill="#111827" text-anchor="start">5</text>
 <text x="425.0" y="1088.0" font-family="Helvetica, Arial, sans-serif" font-size="9.0" fill="#6b7280" text-anchor="middle">Field positions approximate. Source: BIOBUZZ Competition Manual Section 9. Generated by TeamCode/docs/game/diagrams/make_diagrams.py</text>
 </svg>

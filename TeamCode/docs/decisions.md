@@ -751,3 +751,10 @@ Context: The Driver Station list had 36 autons (Competition, Main Auton, Timed A
 Decision: Only **Main Auton Red / Blue Near Front / Back** and **Shoot Auton Red / Blue Front / Back** are on the Driver Station. The other 28 OpModes (the 4 **Competition backups** from 069, Main Auton Far, Timed Auton, Shoot Auton Under Hive, Timed Shoot) move to `opmodes/archive/` with `@Disabled` (like 058, 060). Their shared code stays in `opmodes/auto/`, so any of them comes back by deleting its `@Disabled` line. Route sheets: the 8 we run in `docs/game/diagrams/competition/`, the rest in `docs/game/diagrams/archive/`.
 Note: there is no backup auton on the Driver Station any more. If one is needed at a match, delete its `@Disabled` line and redeploy (build it before the event to be sure).
 Who: Team (12/2)
+
+## 080 – Driver Station names: A and B instead of Front and Back  (2026-12-02)
+Status: Accepted
+Issue: #22
+Context: The 8 autons we run (079) had long names like "Shoot Auton Red Front" and "Main Auton Blue Near Back". Short names are quicker to find and say at a match.
+Decision: The Driver Station names are **Red / Blue Near A / B** (Main Auton NEAR) and **Red / Blue Shoot A / B** (Shoot Auton). **A = the FRONT spot, B = the BACK spot** (as defined in 076). Only the names on the Driver Station change: the file names, the code (`FRONT` / `BACK`) and the archived autons keep Front / Back. The route sheets in `docs/game/diagrams/competition/` show both (for example "Shoot Auton A (PARK FRONT)").
+Who: Team (12/2)
