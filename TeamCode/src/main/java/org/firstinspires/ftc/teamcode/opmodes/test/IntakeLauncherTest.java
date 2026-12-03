@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Power;
 import java.util.List;
 
 /**
- * TEST: Intake Test and Launcher Test in one (issues #4, #5), to check the whole ball path:
+ * TEST: Intake Test and the launcher in one (issues #4, #5), to check the whole ball path:
  * intake pulls a ball IN, the water wheel carries it UP, the trigger opens, and the flywheel launches it.
  * The intake and the launcher run on their own, so you can keep the intake running while you fire.
  *
@@ -58,7 +58,7 @@ import java.util.List;
  *
  * Tuning: like the two tests it combines. The numbers here are NOT saved: when one feels right, copy it into
  * INTAKE_SPEED / WATER_WHEEL_SPEED (Intake.java) or DEFAULT_SPIN_POWER (Launcher.java). For the trigger
- * positions, the flywheel's direction and variable power, use Launcher Test; for the switches, Intake Test.
+ * positions, the flywheel's direction and variable power, use Launcher Tuning; for the switches, Intake Test.
  */
 // Hidden on the Driver Station (decision 052). To use it: delete the @Disabled line below, then build and deploy.
 @Disabled

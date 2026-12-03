@@ -46,11 +46,11 @@ teamcode/
         ├── EncoderModeToggle.java ← drive and switch encoder mode with Y (#11)
         ├── FlowerFlipperTest.java ← shake the flower flipper, find its positions
         ├── IntakeTest.java ← hold buttons to run the intake and water wheel (#4)
-        ├── IntakeLauncherTest.java ← Intake Test + Launcher Test in one: check a ball goes in, up and out (#4, #5)
+        ├── IntakeLauncherTest.java ← Intake Test + the launcher in one: check a ball goes in, up and out (#4, #5)
         ├── LightTest.java ← check the colors on both lights
         ├── PinpointTest.java
         ├── RedCameraTest.java ← camera as RED: only tags 30-37 are targets
-        ├── TestLauncher.java ← test whether the launcher flywheel motor spins (#5)
+        ├── LauncherTuning.java ← "Launcher Tuning": change the target speed and P, I, D, F live (#5, 071). Shown on the Driver Station
         ├── TriggerServoTest.java ← find the trigger gate's REST position and its FIRE angle (either way) live with the gamepad (#5)
         └── TurretTest.java ← turn the (continuous) turret with the dpad, learn the ELC encoder, calibrate (#31)
     └── archive/            ← old programs kept for reference, HIDDEN with @Disabled (decision 052)

@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Power;
 
 /**
- * TEST: run the intake and the water wheel, and tune their speed (issue #4). Controls work like Launcher Test.
+ * TEST: run the intake and the water wheel, and tune their speed (issue #4). Controls work like the old Launcher Test.
  *
  * Needs "intakeServo" (Continuous Rotation Servo) and "waterWheelMotor" (goBILDA 5203 motor) in the Driver Station config.
  * A missing one shows OFFLINE.

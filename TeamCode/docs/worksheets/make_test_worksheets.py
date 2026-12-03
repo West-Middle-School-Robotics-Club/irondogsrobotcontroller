@@ -6,7 +6,7 @@ Run:   python3 make_test_worksheets.py
 Needs: pip install reportlab
 Makes (in this folder):
     intake-test.pdf          Intake Test            (issue #4,  Intake.java)
-    launcher-test.pdf        Launcher Test          (issue #5,  Launcher.java)
+    launcher-tuning.pdf      Launcher Tuning        (issue #5,  Launcher.java)
     turret-test.pdf          Turret Test            (issue #31, Turret.java)
     pinpoint-test.pdf        Pinpoint Test          (issues #6 #21, Odometry.java)
     flower-flipper-test.pdf  Flower Flipper Test    (FlowerFlipper.java)
@@ -207,26 +207,25 @@ story += section("Wiring, for " + c("hardware-config.md") + " (Intake table)",
 story += after("#4", "docs/portfolio/2026-11-04-intake-and-nectar-detection.md")
 build("intake-test.pdf", "Intake Test", "#4", story)
 
-# =============================================================== 2. Launcher Test (#5)
+# =============================================================== 2. Launcher Tuning (#5)
 story = header_block(
-    "Launcher Test",
-    "Does the flywheel spin the right way, where should the trigger gate sit, when is the wheel READY, "
-    "do shots land, and can PIDF velocity control hold the speed?  (issue #5, decisions 029, 032)",
-    "Launcher Test",
+    "Launcher Tuning",
+    "Does the flywheel spin the right way, where should the trigger gate sit, and what TARGET speed and PIDF gains "
+    "hold the speed steady and land the shots?  (issue #5, decisions 029, 032, 071)",
+    "Launcher Tuning",
     c("launcherMotor") + " (Motor, exact goBILDA type), " + c("launcherTriggerServo") + " (Servo)")
 story += [warn("<b>The flywheel is fast and the ball comes out hard.</b> Nobody in front of the launcher. "
                "Aim at a wall or a net for steps 1 to 5. Eye protection on.")]
 story += controls([
-    ["A", "start / stop the flywheel at the test power"],
+    ["A", "start / stop the flywheel (it holds the TARGET speed)"],
     ["B", "STOP the flywheel"],
-    ["RIGHT BUMPER", "switch POWER mode / VELOCITY (PIDF) mode"],
-    ["R2 / L2 (triggers)", "POWER: test power +2.5% / -2.5%.  VELOCITY: HOLD R2 = SLOW STEP (" + now("SLOW_STEP_RPM") + " RPM, let go = back to the target); L2 = target -" + now("TARGET_STEP_RPM") + " RPM. To raise the target: dpad RIGHT in POWER mode copies a speed"],
-    ["Dpad UP / DOWN", "POWER: test power +2.5% / -2.5%.  VELOCITY: raise / lower the picked gain"],
-    ["Dpad LEFT / RIGHT", "VELOCITY: pick P, I, D or F"],
-    ["Y", "POWER: test power 100%.  VELOCITY: next gain step (1, 10, 0.1)"],
+    ["Dpad LEFT / RIGHT", "pick the setting: TARGET, P, I, D or F (starts on TARGET)"],
+    ["Dpad UP / DOWN", "raise / lower the picked setting by the step on screen"],
+    ["Y", "next step size. TARGET: 10, 50, 100 RPM.  Gains: 0.1, 1, 10"],
+    ["HOLD R2", "SLOW STEP (" + now("SLOW_STEP_RPM") + " RPM, let go = back to the target)"],
     ["X", "intake + water wheel ON / OFF (intake IN, water wheel UP: feeds balls)"],
     ["HOLD left bumper", "SHOOT: opens the trigger gate ONLY (the intake + water wheel stay as X set them: press X first). Let go = gate closed. Also measures the shot"],
-    ["Gamepad 2 (optional)", "dpad L/R, U/D = same gains as gamepad 1.  RB / LB = gain step x10 / divided by 10"],
+    ["Gamepad 2 (optional)", "dpad L/R, U/D = same settings as gamepad 1.  RB / LB = bigger / smaller step"],
 ])
 story += steps([
     ["1", "A", "wheel spins so a ball would go OUT the launcher", "",
@@ -235,53 +234,50 @@ story += steps([
      "find " + c("TRIGGER_REST_POSITION") + " with Trigger Servo Test"],
     ["3", "Hold the left bumper", "gate at FIRE (position " + now("TRIGGER_FIRE_POSITION") + ") lets the ball pass freely", "", "change " +
      c("TRIGGER_FIRE_POSITION") + " (Trigger Servo Test)"],
-    ["4", "Y, then A. Wait 3 s. Read \"Launcher Speed\"", "a steady number: ______ RPM", "",
-     c("READY_RPM") + " = about 90% of it: ______"],
+    ["4", "A. Wait 3 s. Read \"Speed\" and \"Speed error\"", "Speed near the target (" + now("TARGET_RPM") + " RPM), error small", "",
+     "speed 0? STOP: encoder cable. Always low? raise F a little"],
     ["5", "B, then A again. Count seconds until \"READY\"", "under 2 s", "", "note it; the operator must wait this long"],
-    ["6", "Launch one ball (A, wait READY, X to feed, hold left bumper)", "ball comes out", "",
+    ["6", "Launch one ball (A, wait READY, X to feed, hold left bumper)", "ball comes out, \"Last shot\" fills in", "",
      "jam: check the gate positions and the water wheel"],
 ])
 story += steps([
-    ["7", "POWER mode, Y (100%), A. Wait 3 s. Read \"F estimate\"", "a steady number: F = ______", "",
-     "if it jumps around, wait longer"],
-    ["8", "Restart the test: POWER mode starts at " + now("DEFAULT_SPIN_POWER") + " (Main TeleOp's power). A, wait for a "
-     "steady \"Speed\", then dpad RIGHT", "\"Copied: VELOCITY target = ______ RPM\"", "",
-     "nothing copied? the wheel isn't spinning, or the speed reads 0 (encoder)"],
-    ["9", "X to feed, launch a ball (hold LB)", "\"Last shot POWER\" fills in", "", "write it in the table below"],
-    ["10", "RB = VELOCITY. Dpad L/R + U/D: F from step 7, P = I = D = 0. A", "\"Speed error\" small", "",
-     "error stays big? adjust F a little"],
-    ["11", "Launch a ball. Compare \"Last shot VELOCITY\" with \"Last shot POWER\"", "smaller drop, back faster", "",
-     "raise P (step 10, then 1) and launch again until fast with NO wobble"],
-    ["12", "Speed shakes around the target?", "steady", "", "too much P: lower it"],
-], title="PIDF velocity control, compared with POWER (steps 7 to 12)")
-story += section("POWER vs VELOCITY (write them down: the test forgets them when it stops)",
-          p("One row per try, same robot spot. VELOCITY wins if it drops less, is back faster, and makes more.", SMALL),
-          table([["Mode", "Power % / target RPM", "P", "F", "Drop (%)", "Back in (s)", "Made / 5", "Battery (V)"],
-                 ["POWER", "", "-", "-", "", "", "", ""], ["VELOCITY", "", "", "", "", "", "", ""],
-                 ["VELOCITY", "", "", "", "", "", "", ""], ["VELOCITY", "", "", "", "", "", "", ""],
-                 ["POWER", "", "-", "-", "", "", "", ""], ["VELOCITY", "", "", "", "", "", "", ""]],
-                [0.95, 1.25, 0.55, 0.55, 0.8, 0.85, 0.8, 0.85], row_height=0.34 * inch))
-story += section("Power vs distance",
-          p("Put the robot a set distance from the goal. For each power, launch 5 balls. The hit-rate test at the end "
-            "uses the best power.", BODY),
-          table([["Power", "Distance to goal (in)", "Made / 5", "Too short / too long?", "Notes"],
-                 ["60%", "", "", "", ""], ["80%", "", "", "", ""], ["100%", "", "", "", ""],
-                 ["___%", "", "", "", ""]], [0.7, 1.6, 0.9, 1.7, 2.1], row_height=0.36 * inch))
+    ["7", "Launch a ball. Read \"Last shot\"", "drop and \"back in ___ s\"", "", "write it in the table below"],
+    ["8", "Pick P (dpad RIGHT). Raise it (step 10, then 1), launch again", "smaller drop, back faster", "",
+     "keep going until fast with NO wobble"],
+    ["9", "Speed shakes around the target?", "steady", "", "too much P: lower it"],
+    ["10", "Settles a bit below the target every time?", "on target", "", "raise F a little (or a tiny I)"],
+    ["11", "Pick TARGET (dpad LEFT until TARGET). Try speeds for the hit-rate test", "shots land", "",
+     "short: raise TARGET.  Long: lower it"],
+], title="Target speed and PIDF gains (steps 7 to 11)")
+story += section("Tries (write them down: the test forgets them when it stops)",
+          p("One row per try, same robot spot. Best = small drop, back fast, and the most made.", SMALL),
+          table([["Target RPM", "P", "I", "D", "F", "Drop (%)", "Back in (s)", "Made / 5", "Battery (V)"]]
+                + [["", "", "", "", "", "", "", "", ""] for _ in range(6)],
+                [0.95, 0.55, 0.5, 0.5, 0.55, 0.75, 0.85, 0.8, 0.85], row_height=0.34 * inch))
+story += section("Target speed vs distance",
+          p("Put the robot a set distance from the goal. For each target, launch 5 balls. The hit-rate test at the end "
+            "uses the best target.", BODY),
+          table([["Target RPM", "Distance to goal (in)", "Made / 5", "Too short / too long?", "Notes"],
+                 [now("TARGET_RPM"), "", "", "", ""], ["", "", "", "", ""], ["", "", "", "", ""],
+                 ["", "", "", "", ""]], [0.95, 1.6, 0.9, 1.7, 1.85], row_height=0.36 * inch))
 story += section("Hit-rate test (the \"done when\" of issue #5)",
-          table([["Power", "Distance (in)", "Battery (V)", "Made / 10", "Who launched"],
+          table([["Target RPM", "Distance (in)", "Battery (V)", "Made / 10", "Who launched"],
                  ["", "", "", "", ""], ["", "", "", "", ""]], [1.0, 1.3, 1.2, 1.2, 2.3], row_height=0.36 * inch))
 story += constants([
     [c("MOTOR_REVERSED"), now("MOTOR_REVERSED"), "", ""],
     [c("TRIGGER_REST_POSITION"), now("TRIGGER_REST_POSITION"), "", ""],
     [c("TRIGGER_FIRE_POSITION"), now("TRIGGER_FIRE_POSITION"), "", ""],
-    [c("ENCODER_TICKS_PER_REV"), now("ENCODER_TICKS_PER_REV"), "", ""],
-    [c("READY_RPM"), now("READY_RPM"), "", ""],
-    [c("DEFAULT_SPIN_POWER"), now("DEFAULT_SPIN_POWER"), "", ""],
+    [c("TARGET_RPM"), now("TARGET_RPM"), "", ""],
+    [c("READY_RPM") + " (about 95% of TARGET)", now("READY_RPM"), "", ""],
+    [c("VELOCITY_P"), now("VELOCITY_P"), "", ""],
+    [c("VELOCITY_I"), now("VELOCITY_I"), "", ""],
+    [c("VELOCITY_D"), now("VELOCITY_D"), "", ""],
+    [c("VELOCITY_F"), now("VELOCITY_F"), "", ""],
 ], "subsystems/Launcher.java")
 story += [p("Also write in " + c("hardware-config.md") + ": Expansion Hub motor port ____, "
             "trigger servo hub ____ port ____.", SMALL)]
 story += after("#5")
-build("launcher-test.pdf", "Launcher Test", "#5", story)
+build("launcher-tuning.pdf", "Launcher Tuning", "#5", story)
 
 # =============================================================== 3. Turret Test (#31)
 story = header_block(

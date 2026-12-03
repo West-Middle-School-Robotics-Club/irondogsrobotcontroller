@@ -57,7 +57,7 @@ public class Launcher {
     // Note 12/1: a plain position again, 0.23 (team). That is about 19 degrees from REST (0.07 x 270).
     public static final double TRIGGER_FIRE_POSITION = 0.24;
 
-    // Flywheel power (0 to 1), decision 032. TODO(#5): tune with "Launcher Test" and a hit-rate test.
+    // Flywheel power (0 to 1), decision 032. Only used if USE_VELOCITY_CONTROL = false (Launcher Tuning has no power mode since 12/2).
     public static final double DEFAULT_SPIN_POWER = 0.68;
     // Note 11/8: 1.0 after testing. Was 0.45 on 11/7 (decision 041) and 0.8 on 11/6.
     // Note 11/6: tuned to 0.8, needs to be checked again once we are actually able to launch a ball
@@ -77,7 +77,7 @@ public class Launcher {
     // Note 11/29: 2755 (team). 95% of 2900 at first; the target is now 2800, so 2755 is about 98% of it.
     public static final double READY_RPM = 2950.0;
 
-    // Steady speed (decision 071). Tuned in "Launcher Test" VELOCITY mode (tuning guide, Launcher section).
+    // Steady speed (decision 071). Tuned in "Launcher Tuning" (tuning guide, Launcher section).
     // false = back to fixed power (DEFAULT_SPIN_POWER), e.g. if the flywheel encoder stops working.
     // Note 11/26: switched ON after tuning. The flywheel encoder cable needed its A and B wires swapped first:
     // a backwards encoder makes P push the speed ABOVE the target.
@@ -94,8 +94,8 @@ public class Launcher {
     public static final double VELOCITY_D = 0.0;
     public static final double VELOCITY_F = 14.7;
 
-    // SLOW STEP (11/29): while the operator holds the button (Main TeleOp: gamepad 2 RIGHT TRIGGER; Launcher Test:
-    // gamepad 1 RIGHT TRIGGER, VELOCITY mode), the flywheel holds this speed instead; let go = back to its normal speed.
+    // SLOW STEP (11/29): while the operator holds the button (Main TeleOp: gamepad 2 RIGHT TRIGGER; Launcher Tuning:
+    // gamepad 1 RIGHT TRIGGER), the flywheel holds this speed instead; let go = back to its normal speed.
     // A step down and back up, to see how the speed control reacts. Careful: to slow down this fast the hub pushes
     // the motor BACKWARDS (hard braking), unlike stop(), which only cuts the power and lets it coast.
     public static final double SLOW_STEP_RPM = 500.0;
@@ -135,7 +135,7 @@ public class Launcher {
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
             motor.setPower(0.0);
             if (USE_VELOCITY_CONTROL) {
-                // Give the hub our gains now (nothing moves). Launcher Test starts from these too.
+                // Give the hub our gains now (nothing moves). Launcher Tuning starts from these too.
                 motor.setVelocityPIDFCoefficients(VELOCITY_P, VELOCITY_I, VELOCITY_D, VELOCITY_F);
             }
         } catch (Exception e) {
@@ -324,8 +324,8 @@ public class Launcher {
      *   Bars in the MIDDLE = on target.  LOWER bars = too slow (e.g. right after a ball).  HIGHER bars = too fast.
      * The graph always includes 0 (on target) and is at least GRAPH_MIN_SPAN_RPM tall (at least +-150), so the small
      * jitter (about 40 RPM) doesn't look like big jumps. The line under it says what the top and bottom mean.
-     * targetRpm = 0 or less (not holding a speed, e.g. POWER mode): no graph, just a line saying so.
-     * Launcher Test passes its own target, because in VELOCITY mode it drives the motor itself.
+     * targetRpm = 0 or less (not holding a speed, e.g. stopped or fixed power): no graph, just a line saying so.
+     * Launcher Tuning passes its own target, because it drives the motor itself.
      */
     public void addSpeedGraph(Telemetry telemetry, double targetRpm) {
         if (launcherMotor == null) {

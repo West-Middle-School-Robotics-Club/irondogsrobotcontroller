@@ -16,7 +16,7 @@ Where each number goes in the code (and what it is now): `TeamCode/docs/tuning-g
 | Sheet | Test OpMode | Numbers it finds | Issue |
 |---|---|---|---|
 | `intake-test.pdf` | Intake Test | directions, speeds, NECTAR switch wiring, NECTAR vs POLLEN | #4 |
-| `launcher-test.pdf` | Launcher Test | flywheel direction, trigger gate positions, READY velocity, power, hit-rate | #5 |
+| `launcher-tuning.pdf` | Launcher Tuning | flywheel direction, trigger gate positions, target speed, PIDF gains, hit-rate | #5 |
 | `turret-test.pdf` | Turret Servo Raw Test, Turret Test | the 5 calibration steps in order, hood limits, home switch | #31 |
 | `pinpoint-test.pdf` | Pinpoint Test | pod directions and offsets, drift over turns and a square | #6, #21 |
 | `flower-flipper-test.pdf` | Flower Flipper Test | rest / A / B positions, shake speed | (decision 024) |
@@ -29,7 +29,7 @@ All six test sheets come from `make_test_worksheets.py`. Basic Auton has its own
 | Sheet | What | Script |
 |---|---|---|
 | `controller-layout.pdf` | driver (page 1) and operator (page 2) buttons | `make_controller_layout.py` |
-| `launcher-test-layout.pdf` | Launcher Test buttons: gamepad 1 POWER mode, gamepad 1 VELOCITY (PIDF) mode, gamepad 2 (optional) (#5) | `make_launcher_test_layout.py` |
+| `launcher-tuning-layout.pdf` | Launcher Tuning buttons: gamepad 1, gamepad 2 (optional) (#5) | `make_launcher_tuning_layout.py` |
 | `trigger-test-layout.pdf` | Trigger Servo Test buttons + steps: find the launcher gate's REST position and FIRE angle (#5) | `make_trigger_test_layout.py` |
 | `hardware-map.pdf` | every device by subsystem, blanks for hub and port | `make_hardware_map.py` |
 | `basic-auton-guide.pdf` | drive team guide for Basic Auton: OpMode choice, INIT screen, start delay, lights | `make_basic_auton_guide.py` |

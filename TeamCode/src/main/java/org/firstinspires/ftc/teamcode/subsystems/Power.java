@@ -23,7 +23,7 @@ import java.util.List;
  * A slow loop = the robot reacts late to a button. So:
  *   - The voltages and currents are read at most every READ_INTERVAL_S (the battery doesn't change faster than that)
  *   - useFastReads() + clearReadCache() let an OpMode get ALL the encoder and switch readings of a hub in ONE
- *     reading per loop (the SDK calls this "bulk caching", MANUAL mode). Used by Main TeleOp and Launcher Test.
+ *     reading per loop (the SDK calls this "bulk caching", MANUAL mode). Used by Main TeleOp and Launcher Tuning.
  */
 public class Power {
 
