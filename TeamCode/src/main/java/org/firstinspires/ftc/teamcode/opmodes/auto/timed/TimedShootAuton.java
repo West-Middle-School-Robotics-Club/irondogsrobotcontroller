@@ -23,30 +23,30 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.shoot.ShootAuton;
  *        HIVE  FRONT  forward, left                  (SHOOT_HIVE_FRONT_PATH, under the HIVE)
  *        HIVE  BACK   forward, left, back            (SHOOT_HIVE_BACK_PATH, under the HIVE)
  *
- * The times below are ESTIMATES (12/1) from the Shoot Auton distances, NOT tested yet: forward = 15.5 in/s x seconds
+ * The times below are ESTIMATES (12/1, re-done 12/2 for the new Shoot Auton numbers) from the Shoot Auton distances, NOT tested yet: forward = 15.5 in/s x seconds
  * + 7.5 in of coasting, sideways = 11 in/s x seconds + 3 in (the same numbers as Timed Auton). Straight moves only,
  * so a diagonal piece of the coordinate path is added into the move before or after it. Tune on the robot with a
  * charged battery: new time = old time x goal / measured (tuning-guide.md has a row for each).
  */
 public abstract class TimedShootAuton extends LinearOpMode {
 
-    // ---- PARK, FRONT (goal: left 24, forward 112, left 25) ----
+    // ---- PARK, FRONT (goal: left 24, forward 112, left 21) ----
     static final double SHOOT_PARK_FRONT_LEFT_1_S = 1.9;
     static final double SHOOT_PARK_FRONT_FORWARD_S = 6.75;
-    static final double SHOOT_PARK_FRONT_LEFT_2_S = 2.0;
+    static final double SHOOT_PARK_FRONT_LEFT_2_S = 1.65;
 
-    // ---- PARK, BACK (goal: left 24, forward 83, left 25) ----
+    // ---- PARK, BACK (goal: left 24, forward 83, left 21) ----
     static final double SHOOT_PARK_BACK_LEFT_1_S = 1.9;
     static final double SHOOT_PARK_BACK_FORWARD_S = 4.85;
-    static final double SHOOT_PARK_BACK_LEFT_2_S = 2.0;
+    static final double SHOOT_PARK_BACK_LEFT_2_S = 1.65;
 
     // ---- HIVE, FRONT (goal: forward 111, left 48) ----
     static final double SHOOT_HIVE_FRONT_FORWARD_S = 6.7;
     static final double SHOOT_HIVE_FRONT_LEFT_S = 4.1;
 
-    // ---- HIVE, BACK (goal: forward 102, left 46, back 19) ----
+    // ---- HIVE, BACK (goal: forward 102, left 48, back 19) ----
     static final double SHOOT_HIVE_BACK_FORWARD_S = 6.1;
-    static final double SHOOT_HIVE_BACK_LEFT_S = 3.9;
+    static final double SHOOT_HIVE_BACK_LEFT_S = 4.1;
     static final double SHOOT_HIVE_BACK_BACK_S = 0.75;
 
     private Robot robot;

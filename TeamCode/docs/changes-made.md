@@ -323,3 +323,7 @@ New **tuning guide** `TeamCode/docs/tuning-guide.md`: every value the team tunes
 
 12/1 (later):
 **Shoot Auton: gate opens BEFORE the intake starts** (#22): Shoot Auton and Timed Shoot now do flywheel ON → wait `FLYWHEEL_SPIN_UP_S` (gate closed) → gate OPEN (trigger to FIRE) → wait the new `GATE_OPEN_WAIT_S` (1 s) → THEN intake + water wheel ON, held for `SHOOT_TIME_S`. Before, the intake and water wheel started with the flywheel and pushed the balls against the closed gate. Tuning guide: new `GATE_OPEN_WAIT_S` row, and `FLYWHEEL_SPIN_UP_S` now shows the code's 3.0. The 4 `shoot-...` route sheets regenerated (the "What happens" line reads the times from the code now). PARK paths unchanged.
+
+12/2:
+**New Shoot Auton coordinates, and Timed Shoot times to match** (#22): Shoot Auton PARK paths updated by the team: FRONT (2, 24) → (112, 24) → (112, 45), BACK (2, 24) → (81, 24) → (83, 45), Under Hive FRONT long drive (109, 0), Under Hive BACK long drive (102, 0). Timed Shoot times re-estimated from them (same speeds as before: 15.5 in/s forward + 7.5 in, 11 in/s sideways + 3 in): `SHOOT_PARK_FRONT_LEFT_2_S` and `SHOOT_PARK_BACK_LEFT_2_S` 2.0 → 1.65 (21 in instead of 25), `SHOOT_HIVE_BACK_LEFT_S` 3.9 → 4.1 (48 in instead of 46). The other times stay the same (same distances). Still estimates, not tested. Tuning guide and the 4 `shoot-...` route sheets updated.
+**Tuning guide caught up with the code** (051): `GATE_OPEN_WAIT_S` 0.5, `READY_RPM` 2973, `TARGET_RPM` 3130, `VELOCITY_P` 25, `TRIGGER_FIRE_POSITION` 0.24 (the team's tuning, already in the code).
