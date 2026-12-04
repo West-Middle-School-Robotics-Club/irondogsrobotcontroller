@@ -89,10 +89,10 @@ public class Launcher {
     public static final double TARGET_RPM = 3100.0;
     // The hub's PIDF gains for speed. F = the power needed for the speed, P brings the speed back after a shot,
     // I fixes an error that stays, D damps wobble.
-    public static final double VELOCITY_P = 30.0;
+    public static final double VELOCITY_P = 35.0;
     public static final double VELOCITY_I = 0.0;
     public static final double VELOCITY_D = 0.0;
-    public static final double VELOCITY_F = 14.7;
+    public static final double VELOCITY_F = 15.2;
 
     // SLOW STEP (11/29): while the operator holds the button (Main TeleOp: gamepad 2 RIGHT TRIGGER; Launcher Tuning:
     // gamepad 1 RIGHT TRIGGER), the flywheel holds this speed instead; let go = back to its normal speed.
