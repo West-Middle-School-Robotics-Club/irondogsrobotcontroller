@@ -98,7 +98,7 @@ public abstract class TimedShootAuton extends LinearOpMode {
     /** Spin up with the gate closed, then HOLD the gate open so the water wheel feeds every ball through. */
     private void shoot() {
         show("SHOOTING");
-        robot.launcher.spinUp();        // same as TeleOp: holds Launcher.TARGET_RPM (decision 071)
+        robot.launcher.spinUpAuton();   // auton speed and gains: Launcher.AUTON_TARGET_RPM (decision 081)
 
         ElapsedTime timer = new ElapsedTime();
         while (opModeIsActive() && timer.seconds() < ShootAuton.FLYWHEEL_SPIN_UP_S) {

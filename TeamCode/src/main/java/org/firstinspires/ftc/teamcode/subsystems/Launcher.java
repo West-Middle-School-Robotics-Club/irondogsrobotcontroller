@@ -94,6 +94,15 @@ public class Launcher {
     public static final double VELOCITY_D = 0.0;
     public static final double VELOCITY_F = 15.2;
 
+    // AUTON ONLY (decision 081): Shoot Auton holds its own speed with its own gains (spinUpAuton()), so the auton
+    // shot can be tuned without changing TeleOp. TeleOp keeps TARGET_RPM and the VELOCITY_ gains above.
+    // Note 12/3: 3000 RPM, P 35, I 0, D 0, F 14.6 (team).
+    public static final double AUTON_TARGET_RPM = 3000.0;
+    public static final double AUTON_VELOCITY_P = 35.0;
+    public static final double AUTON_VELOCITY_I = 0.0;
+    public static final double AUTON_VELOCITY_D = 0.0;
+    public static final double AUTON_VELOCITY_F = 14.6;
+
     // SLOW STEP (11/29): while the operator holds the button (Main TeleOp: gamepad 2 RIGHT TRIGGER; Launcher Tuning:
     // gamepad 1 RIGHT TRIGGER), the flywheel holds this speed instead; let go = back to its normal speed.
     // A step down and back up, to see how the speed control reacts. Careful: to slow down this fast the hub pushes
@@ -115,6 +124,7 @@ public class Launcher {
     private double targetPower = 0.0;
     private boolean velocityMode = false;   // true while holding a speed (spinAtRpm)
     private double targetRpm = 0.0;
+    private boolean autonGains = false;     // true once spinUpAuton() gave the hub the AUTON_ gains
     // The motor's run mode, remembered here so we don't ask the hub every loop (each question takes a few ms)
     private DcMotor.RunMode motorMode = DcMotor.RunMode.RUN_WITHOUT_ENCODER;
 
@@ -149,11 +159,31 @@ public class Launcher {
 
     /**
      * Start the flywheel for shooting: steady TARGET_RPM if USE_VELOCITY_CONTROL is on, otherwise DEFAULT_SPIN_POWER.
-     * Main TeleOp and Shoot Auton use this one, so the switch changes both.
+     * Main TeleOp uses this one. Autons use spinUpAuton().
      */
     public void spinUp() {
         if (USE_VELOCITY_CONTROL) {
+            if (autonGains) {
+                setGains(VELOCITY_P, VELOCITY_I, VELOCITY_D, VELOCITY_F);   // back to the TeleOp gains
+                autonGains = false;
+            }
             spinAtRpm(TARGET_RPM);
+        } else {
+            spinUp(DEFAULT_SPIN_POWER);
+        }
+    }
+
+    /**
+     * Start the flywheel for an AUTON shot (decision 081): steady AUTON_TARGET_RPM with the AUTON_ gains.
+     * If USE_VELOCITY_CONTROL is off, the same DEFAULT_SPIN_POWER as TeleOp.
+     */
+    public void spinUpAuton() {
+        if (USE_VELOCITY_CONTROL) {
+            if (!autonGains) {
+                setGains(AUTON_VELOCITY_P, AUTON_VELOCITY_I, AUTON_VELOCITY_D, AUTON_VELOCITY_F);
+                autonGains = true;
+            }
+            spinAtRpm(AUTON_TARGET_RPM);
         } else {
             spinUp(DEFAULT_SPIN_POWER);
         }
@@ -177,6 +207,13 @@ public class Launcher {
             setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             // The hub works in ticks per second: RPM / 60 seconds x ticks per turn
             launcherMotor.setVelocity(rpm / 60.0 * ENCODER_TICKS_PER_REV);
+        }
+    }
+
+    /** Give the hub new PIDF gains for holding a speed. */
+    private void setGains(double p, double i, double d, double f) {
+        if (launcherMotor != null) {
+            launcherMotor.setVelocityPIDFCoefficients(p, i, d, f);
         }
     }
 

@@ -758,3 +758,10 @@ Issue: #22
 Context: The 8 autons we run (079) had long names like "Shoot Auton Red Front" and "Main Auton Blue Near Back". Short names are quicker to find and say at a match.
 Decision: The Driver Station names are **Red / Blue Near A / B** (Main Auton NEAR) and **Red / Blue Shoot A / B** (Shoot Auton). **A = the FRONT spot, B = the BACK spot** (as defined in 076). Only the names on the Driver Station change: the file names, the code (`FRONT` / `BACK`) and the archived autons keep Front / Back. The route sheets in `docs/game/diagrams/competition/` show both (for example "Shoot Auton A (PARK FRONT)").
 Who: Team (12/2)
+
+## 081 – Shoot Auton has its own flywheel speed and gains  (2026-12-03)
+Status: Accepted
+Issue: #5
+Context: The auton shot is taken from a fixed spot and needs a different speed than TeleOp. With one `TARGET_RPM` (071), tuning the auton shot changed TeleOp too.
+Decision: `Launcher` gets `AUTON_TARGET_RPM` and `AUTON_VELOCITY_P` / `I` / `D` / `F`, and a `spinUpAuton()` method that gives the hub those gains and holds that speed. Shoot Auton (and the archived Timed Shoot) use `spinUpAuton()`; Main TeleOp keeps `spinUp()` with `TARGET_RPM` and the `VELOCITY_` gains (`spinUp()` puts the TeleOp gains back if the auton ones were set). `READY_RPM` is shared. If `USE_VELOCITY_CONTROL` is off, both use `DEFAULT_SPIN_POWER`. Starting values (team, 12/3): 3000 RPM, P 35, I 0, D 0, F 14.6.
+Who: Mentor (12/3)

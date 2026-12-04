@@ -99,7 +99,7 @@ public abstract class ShootAuton extends MainAuton {
         if (index != SHOOT_WAYPOINT) {
             return;
         }
-        robot.launcher.spinUp();        // same as TeleOp: holds Launcher.TARGET_RPM (decision 071)
+        robot.launcher.spinUpAuton();   // auton speed and gains: Launcher.AUTON_TARGET_RPM (decision 081)
 
         // Step 1: gate CLOSED while the flywheel gets up to speed (intake and water wheel still OFF)
         ElapsedTime timer = new ElapsedTime();

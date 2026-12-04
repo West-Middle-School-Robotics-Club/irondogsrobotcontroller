@@ -200,7 +200,7 @@ Worksheet: `intake-test.pdf`. Test with **Intake Test**. Issue #4.
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
 | `INTAKE_SPEED` | `1.0` | Intake servo speed (0 to 1). 1.0 since 11/8 testing (was 0.65, decision 041) | Intake Test: dpad up / down changes the speed of both live (0.05 steps), then copy the number here. Lower it if balls bounce off | 🔧 |
-| `WATER_WHEEL_SPEED` | `0.15` | Water wheel MOTOR power (0 to 1). Since 11/11 the water wheel is a goBILDA 117 RPM motor (decision 056); 0.3 since 11/23 (set on the robot), 0.2 from 11/12 (was 0.4). About twice as fast as the old servo at the same number, so 1.0 may be too fast: re-tune. (Servo history: 1.0 since 11/8, was 0.65) | Intake Test: same dpad speed as the intake; use X = water wheel only to tune it alone, then copy the number here. Lower it if balls jam at the top | 🔧 |
+| `WATER_WHEEL_SPEED` | `0.25` | Water wheel MOTOR power (0 to 1). Since 11/11 the water wheel is a goBILDA 117 RPM motor (decision 056); 0.3 since 11/23 (set on the robot), 0.2 from 11/12 (was 0.4). About twice as fast as the old servo at the same number, so 1.0 may be too fast: re-tune. (Servo history: 1.0 since 11/8, was 0.65) | Intake Test: same dpad speed as the intake; use X = water wheel only to tune it alone, then copy the number here. Lower it if balls jam at the top | 🔧 |
 | `INTAKE_REVERSED` | `true` | Set `true` if "intake IN" pushes balls OUT. 11/7: Main TeleOp ran OUT at start, so `true`. Confirmed 11/7: IN at start, eject pushes balls out | Intake Test, A button | ✅ |
 | `WATER_WHEEL_REVERSED` | `true` | Set `true` if "water wheel UP" moves balls DOWN. Was confirmed 11/7 for the old servo; the new motor (11/11) has NOT been checked | Intake Test step 2: X = water wheel only, A, balls must go UP | 🔧 |
 | `NECTAR_DETECTOR_ENABLED` | `false` | Are the nectar detector switches used? `false` = OFF everywhere: no NECTAR auto-launch, no purple lights, Y launches every ball (decision 065) | Set `true` to turn them back on | 🔧 |
@@ -225,12 +225,17 @@ Worksheet: `launcher-tuning.pdf`. Tune with **Launcher Tuning** (was Launcher Te
 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|
-| `USE_VELOCITY_CONTROL` | `true` | `false` = fixed power (`DEFAULT_SPIN_POWER`). `true` = hold `TARGET_RPM` with the gains below (Main TeleOp and Shoot Auton). Set `false` if the flywheel encoder stops working | | ✅ 11/26 |
+| `USE_VELOCITY_CONTROL` | `true` | `false` = fixed power (`DEFAULT_SPIN_POWER`). `true` = hold a steady speed: `TARGET_RPM` with the `VELOCITY_` gains in Main TeleOp, `AUTON_TARGET_RPM` with the `AUTON_` gains in Shoot Auton. Set `false` if the flywheel encoder stops working | | ✅ 11/26 |
 | `TARGET_RPM` | `3100.0` | The speed the hub holds (RPM). Change `READY_RPM` with it (95%) | Hit-rate test. 3130 since 12/1 (team; `READY_RPM` 2973 = 95%); 2900 on 11/30; 2800, 3400 and 2900 tried on 11/29; 3200 on 11/26 (about what 70% power gave) | 🔧 11/29 |
-| `VELOCITY_F` | `14.7` | Feedforward: the power for the target speed | 11/29: back to 15.5 (team; 2.0 and 16.2 tried that day). Also 15.5 on 11/26 ("F estimate" said 15.3; 15.5 held 3200 alone) | 🔧 11/29 |
-| `VELOCITY_P` | `30.0` | Pushes harder the further the speed is below the target: brings it back after a shot. Too much = the speed shakes around the target | 12/1: 25 set by the team. 11/29: 30 (15, 510 and 40 tried that day). Was 20 on 11/26 (lowest speed over 4 balls: P 0 → 3000, 10 → 3100, 20 → 3130) | 🔧 11/29 |
+| `VELOCITY_F` | `15.2` | Feedforward: the power for the target speed | 11/29: back to 15.5 (team; 2.0 and 16.2 tried that day). Also 15.5 on 11/26 ("F estimate" said 15.3; 15.5 held 3200 alone) | 🔧 11/29 |
+| `VELOCITY_P` | `35.0` | Pushes harder the further the speed is below the target: brings it back after a shot. Too much = the speed shakes around the target | 12/1: 25 set by the team. 11/29: 30 (15, 510 and 40 tried that day). Was 20 on 11/26 (lowest speed over 4 balls: P 0 → 3000, 10 → 3100, 20 → 3130) | 🔧 11/29 |
 | `VELOCITY_I` | `0.0` | Fixes an error that stays. Too much = the speed overshoots and swings | 11/29: 0 (PR #104; 4 tried earlier that day) | 🔧 11/29 |
 | `VELOCITY_D` | `0.0` | Damps wobble | 11/29: 0 (PR #104; 2 tried earlier that day) | 🔧 11/29 |
+| `AUTON_TARGET_RPM` | `3000.0` | **Auton only** (decision 081): the speed Shoot Auton holds (`spinUpAuton()`). TeleOp keeps `TARGET_RPM` | Hit-rate test from the auton shooting spot. 3000 since 12/3 (team) | 🔧 12/3 |
+| `AUTON_VELOCITY_F` | `14.6` | **Auton only**: feedforward for `AUTON_TARGET_RPM` | 12/3: 14.6 (team) | 🔧 12/3 |
+| `AUTON_VELOCITY_P` | `35.0` | **Auton only**: brings the speed back after a shot | 12/3: 35 (team) | 🔧 12/3 |
+| `AUTON_VELOCITY_I` | `0.0` | **Auton only**: fixes an error that stays | 12/3: 0 (team) | 🔧 12/3 |
+| `AUTON_VELOCITY_D` | `0.0` | **Auton only**: damps wobble | 12/3: 0 (team) | 🔧 12/3 |
 | `SLOW_STEP_RPM` | `500.0` | SLOW STEP: the speed held while the button is held (Main TeleOp: gamepad 2 right trigger; Launcher Tuning: gamepad 1 R2), then back to normal. Slowing this fast = the hub pushes the motor backwards (hard braking); `stop()` only coasts (decisions 074, 075) | Pick the step you want to watch on the Speed error graph | 🔧 11/29 |
 | `GRAPH_SAMPLES` | `30` | Bars on the Speed error graph line (speed minus target, middle = on target) | Line wraps on the Driver Station? fewer | 🔧 11/29 |
 | `GRAPH_SAMPLE_S` | `0.1` | Seconds per bar (30 × 0.1 = the last 3 s) | Longer history: bigger | 🔧 11/29 |
