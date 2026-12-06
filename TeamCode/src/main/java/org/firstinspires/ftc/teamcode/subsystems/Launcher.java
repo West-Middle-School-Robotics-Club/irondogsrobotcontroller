@@ -98,10 +98,10 @@ public class Launcher {
     // shot can be tuned without changing TeleOp. TeleOp keeps TARGET_RPM and the VELOCITY_ gains above.
     // Note 12/3: 3000 RPM, P 35, I 0, D 0, F 14.6 (team).
     public static final double AUTON_TARGET_RPM = 3000.0;
-    public static final double AUTON_VELOCITY_P = 35.0;
-    public static final double AUTON_VELOCITY_I = 0.0;
+    public static final double AUTON_VELOCITY_P = 50.0;
+    public static final double AUTON_VELOCITY_I = 0.2;
     public static final double AUTON_VELOCITY_D = 0.0;
-    public static final double AUTON_VELOCITY_F = 14.7;
+    public static final double AUTON_VELOCITY_F = 14.2;
 
     // SLOW STEP (11/29): while the operator holds the button (Main TeleOp: gamepad 2 RIGHT TRIGGER; Launcher Tuning:
     // gamepad 1 RIGHT TRIGGER), the flywheel holds this speed instead; let go = back to its normal speed.
