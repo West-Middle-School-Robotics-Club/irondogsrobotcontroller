@@ -76,7 +76,7 @@ public class Launcher {
     // Note 11/26: 3040 = 95% of 3200. Was a 2000 placeholder. Change it together with TARGET_RPM.
     // Note 11/29: 2755 (team). 95% of 2900 at first; the target is now 2800, so 2755 is about 98% of it.
     // Note 12/3: new target RPM set to 3100. READY_RPM adjusted to 2950 accordingly.
-    public static final double READY_RPM = 2960.0;
+    public static final double READY_RPM = 2950.0;
 
     // Steady speed (decision 071). Tuned in "Launcher Tuning" (tuning guide, Launcher section).
     // false = back to fixed power (DEFAULT_SPIN_POWER), e.g. if the flywheel encoder stops working.
