@@ -75,7 +75,8 @@ public class Launcher {
     // The flywheel counts as READY once it spins at least this fast (RPM). About 95% of TARGET_RPM.
     // Note 11/26: 3040 = 95% of 3200. Was a 2000 placeholder. Change it together with TARGET_RPM.
     // Note 11/29: 2755 (team). 95% of 2900 at first; the target is now 2800, so 2755 is about 98% of it.
-    public static final double READY_RPM = 2950.0;
+    // Note 12/3: new target RPM set to 3100. READY_RPM adjusted to 2950 accordingly.
+    public static final double READY_RPM = 2960.0;
 
     // Steady speed (decision 071). Tuned in "Launcher Tuning" (tuning guide, Launcher section).
     // false = back to fixed power (DEFAULT_SPIN_POWER), e.g. if the flywheel encoder stops working.
@@ -83,7 +84,6 @@ public class Launcher {
     // a backwards encoder makes P push the speed ABOVE the target.
     public static final boolean USE_VELOCITY_CONTROL = true;
     // The speed the hub holds (RPM). Note 11/26: 3200 = about what 70% power gave (3171-3214).
-    // Landings looked consistent by eye; TODO(#5): hit-rate test on the field (Sunday 11/29).
     // Shots short with the speed steady? Raise this and READY_RPM with it.
     // Note 11/29: tried 2900 and 3400 the same day; now 2800 (team, with P 30 and F 15.5).
     public static final double TARGET_RPM = 3100.0;
@@ -92,7 +92,7 @@ public class Launcher {
     public static final double VELOCITY_P = 35.0;
     public static final double VELOCITY_I = 0.0;
     public static final double VELOCITY_D = 0.0;
-    public static final double VELOCITY_F = 15.2;
+    public static final double VELOCITY_F = 15.1;
 
     // AUTON ONLY (decision 081): Shoot Auton holds its own speed with its own gains (spinUpAuton()), so the auton
     // shot can be tuned without changing TeleOp. TeleOp keeps TARGET_RPM and the VELOCITY_ gains above.
@@ -101,7 +101,7 @@ public class Launcher {
     public static final double AUTON_VELOCITY_P = 35.0;
     public static final double AUTON_VELOCITY_I = 0.0;
     public static final double AUTON_VELOCITY_D = 0.0;
-    public static final double AUTON_VELOCITY_F = 14.6;
+    public static final double AUTON_VELOCITY_F = 14.7;
 
     // SLOW STEP (11/29): while the operator holds the button (Main TeleOp: gamepad 2 RIGHT TRIGGER; Launcher Tuning:
     // gamepad 1 RIGHT TRIGGER), the flywheel holds this speed instead; let go = back to its normal speed.
