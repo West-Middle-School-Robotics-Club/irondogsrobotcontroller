@@ -765,3 +765,10 @@ Issue: #5
 Context: The auton shot is taken from a fixed spot and needs a different speed than TeleOp. With one `TARGET_RPM` (071), tuning the auton shot changed TeleOp too.
 Decision: `Launcher` gets `AUTON_TARGET_RPM` and `AUTON_VELOCITY_P` / `I` / `D` / `F`, and a `spinUpAuton()` method that gives the hub those gains and holds that speed. Shoot Auton (and the archived Timed Shoot) use `spinUpAuton()`; Main TeleOp keeps `spinUp()` with `TARGET_RPM` and the `VELOCITY_` gains (`spinUp()` puts the TeleOp gains back if the auton ones were set). `READY_RPM` is shared. If `USE_VELOCITY_CONTROL` is off, both use `DEFAULT_SPIN_POWER`. Starting values (team, 12/3): 3000 RPM, P 35, I 0, D 0, F 14.6.
 Who: Mentor (12/3)
+
+## 082 – Main TeleOp Tuning: tune the flywheel inside the real Main TeleOp  (2026-12-06)
+Status: Accepted
+Issue: #5
+Context: The flywheel shot differently in Launcher Tuning and in Main TeleOp. In Main TeleOp the robot drives, so the drive motors pull on the battery while the flywheel runs. Launcher Tuning sits still, and the numbers it finds only reach Main TeleOp when they are typed into `Launcher.java`.
+Decision: A new test OpMode, "Main TeleOp Tuning" (`opmodes/test/MainTeleOpTuning.java`), extends `MainTeleOp`, so it IS Main TeleOp (driving, operator buttons, lights, match screen). `MainTeleOp` gets one empty method, `duringMatchLoop(robot)`, called every match loop; Main TeleOp RED / BLUE leave it empty, and the tuning OpMode uses it to change TARGET, P, I, D, F live on gamepad 2's dpad and bumpers (buttons Main TeleOp doesn't use). Real code still never uses test code (rule 8): the test extends the real OpMode, not the other way round. Nothing is saved: the numbers go into `Launcher.java` by hand, like Launcher Tuning.
+Who: Mentor (12/6)

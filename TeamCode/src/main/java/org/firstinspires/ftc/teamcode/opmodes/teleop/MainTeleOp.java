@@ -35,6 +35,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Power;
  * Loop speed (11/29): fast reads are on (Power.useFastReads(): all encoder and switch readings of a hub in one go), so
  * the robot reacts to buttons sooner. "Loop time" on the screen shows how long one loop takes (lower = quicker reactions).
  * The launcher's "Speed error graph" shows how far the flywheel speed was from its target over the last 3 seconds.
+ *
+ * To TUNE the flywheel in this exact OpMode, run "Main TeleOp Tuning" (opmodes/test/MainTeleOpTuning.java, decision 082).
  */
 public abstract class MainTeleOp extends LinearOpMode {
 
@@ -132,6 +134,7 @@ public abstract class MainTeleOp extends LinearOpMode {
             // Mechanisms always go through OperatorControls (gamepad 2).
             operator.update(robot, gamepad2);
             robot.turret.update(); // every loop: turns the turret and keeps it inside its limits
+            duringMatchLoop(robot);   // nothing in the match OpModes; Main TeleOp Tuning tunes the flywheel here
 
             // Lights, the LAST match wins:
             //   our alliance color          normally
@@ -186,6 +189,15 @@ public abstract class MainTeleOp extends LinearOpMode {
         leftLight.off();
         rightLight.off();
         power.useNormalReads();
+    }
+
+    /**
+     * Called once every match loop, after the driver and operator controls and before the telemetry lines (decision 082).
+     * Does NOTHING in Main TeleOp RED / BLUE. "Main TeleOp Tuning" (opmodes/test) fills it in to change the flywheel
+     * speed and gains live, so the launcher is tuned in the real match code, with driving and everything else running.
+     * Telemetry added here shows at the top of the screen.
+     */
+    protected void duringMatchLoop(Robot robot) {
     }
 
     /** The light color for an alliance: the OpMode decides what colors mean (decision 018). */

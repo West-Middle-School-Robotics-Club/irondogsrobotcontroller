@@ -336,3 +336,6 @@ New **tuning guide** `TeamCode/docs/tuning-guide.md`: every value the team tunes
 
 12/3:
 **Auton launcher speed** (#5, decision 081): Shoot Auton now holds its own flywheel speed with its own gains: `AUTON_TARGET_RPM` **3000**, `AUTON_VELOCITY_P` **35**, I **0**, D **0**, F **14.6** (new `Launcher.spinUpAuton()`). Main TeleOp is unchanged (`TARGET_RPM` and the `VELOCITY_` gains). Tuning guide updated. Not tested on the robot yet.
+
+12/6:
+**Main TeleOp Tuning** (#5, decision 082): new test OpMode "Main TeleOp Tuning" (`opmodes/test/MainTeleOpTuning.java`). It is the real Main TeleOp, plus live flywheel tuning on gamepad 2: dpad left / right picks TARGET, P, I, D or F, dpad up / down changes it, RB / LB = step size. Shows "Last shot" like Launcher Tuning. `MainTeleOp` gets an empty `duringMatchLoop()` method that the tuning OpMode fills in; Main TeleOp RED / BLUE behave the same as before. Tuning guide and code-structure updated; the guide also caught up with the team's launcher tuning (`READY_RPM` 2960, `VELOCITY_F` 15.1, `AUTON_VELOCITY_F` 14.7). Not tested on the robot yet.

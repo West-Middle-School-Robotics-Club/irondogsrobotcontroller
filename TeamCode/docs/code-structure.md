@@ -51,6 +51,7 @@ teamcode/
         ├── PinpointTest.java
         ├── RedCameraTest.java ← camera as RED: only tags 30-37 are targets
         ├── LauncherTuning.java ← "Launcher Tuning": change the target speed and P, I, D, F live (#5, 071). Shown on the Driver Station
+        ├── MainTeleOpTuning.java ← "Main TeleOp Tuning": the real Main TeleOp + live TARGET / P / I / D / F on gamepad 2 (#5, 082). Shown on the Driver Station
         ├── TriggerServoTest.java ← find the trigger gate's REST position and its FIRE angle (either way) live with the gamepad (#5)
         └── TurretTest.java ← turn the (continuous) turret with the dpad, learn the ELC encoder, calibrate (#31)
     └── archive/            ← old programs kept for reference, HIDDEN with @Disabled (decision 052)
