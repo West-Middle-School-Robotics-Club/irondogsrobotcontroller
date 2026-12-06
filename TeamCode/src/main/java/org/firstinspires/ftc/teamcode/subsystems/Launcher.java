@@ -86,13 +86,13 @@ public class Launcher {
     // The speed the hub holds (RPM). Note 11/26: 3200 = about what 70% power gave (3171-3214).
     // Shots short with the speed steady? Raise this and READY_RPM with it.
     // Note 11/29: tried 2900 and 3400 the same day; now 2800 (team, with P 30 and F 15.5).
-    public static final double TARGET_RPM = 3100.0;
+    public static final double TARGET_RPM = 3050.0;
     // The hub's PIDF gains for speed. F = the power needed for the speed, P brings the speed back after a shot,
     // I fixes an error that stays, D damps wobble.
-    public static final double VELOCITY_P = 35.0;
-    public static final double VELOCITY_I = 0.0;
+    public static final double VELOCITY_P = 50.0;
+    public static final double VELOCITY_I = 0.2;
     public static final double VELOCITY_D = 0.0;
-    public static final double VELOCITY_F = 15.1;
+    public static final double VELOCITY_F = 14.5;
 
     // AUTON ONLY (decision 081): Shoot Auton holds its own speed with its own gains (spinUpAuton()), so the auton
     // shot can be tuned without changing TeleOp. TeleOp keeps TARGET_RPM and the VELOCITY_ gains above.
