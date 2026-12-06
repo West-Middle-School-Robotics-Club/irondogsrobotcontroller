@@ -207,7 +207,7 @@ Worksheet: `intake-test.pdf`. Test with **Intake Test**. Issue #4.
 | `NECTAR_SWITCH_WIRING` | `NORMALLY_CLOSED` | How the NECTAR switches are wired. If "PRESSED" shows when NOT pressed, use `NORMALLY_CLOSED` | Intake Test: press each lever | ✅ |
 
 ## Launcher (flywheel + trigger gate): `subsystems/Launcher.java`
-Worksheet: `launcher-tuning.pdf`. Tune with **Launcher Tuning** (was Launcher Test). Issue #5, decision 032.
+Worksheet: `launcher-tuning.pdf`. Tune with **Main TeleOp Tuning** (decision 082, below). **Launcher Tuning** (was Launcher Test) is hidden since 12/6: delete its `@Disabled` line to use it. Issue #5, decision 032.
 
 | Setting | Now | What it does | How to find it | Status |
 |---|---|---|---|---|

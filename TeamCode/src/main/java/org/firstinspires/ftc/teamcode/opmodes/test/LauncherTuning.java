@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.test;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -67,8 +68,9 @@ import java.util.Arrays;
  *
  * Hardware config name in Driver Station: "launcherMotor" (goBILDA 5203 Series, exact type, see decision 008)
  */
-// Shown on the Driver Station, for tuning the launcher. To hide it like the other tests (decision 052): add a line
-// @Disabled above @TeleOp (and import com.qualcomm.robotcore.eventloop.opmode.Disabled).
+// Hidden on the Driver Station like the other tests (decision 052): "Main TeleOp Tuning" tunes the flywheel now (082).
+// To use this one again, delete the @Disabled line below.
+@Disabled
 @TeleOp(name = "Launcher Tuning", group = "Tests")
 public class LauncherTuning extends LinearOpMode {
 

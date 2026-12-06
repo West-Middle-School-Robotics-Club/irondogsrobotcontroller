@@ -339,3 +339,4 @@ New **tuning guide** `TeamCode/docs/tuning-guide.md`: every value the team tunes
 
 12/6:
 **Main TeleOp Tuning** (#5, decision 082): new test OpMode "Main TeleOp Tuning" (`opmodes/test/MainTeleOpTuning.java`). It is the real Main TeleOp, plus live flywheel tuning on gamepad 2: dpad left / right picks TARGET, P, I, D or F, dpad up / down changes it, RB / LB = step size. Shows "Last shot" like Launcher Tuning. `MainTeleOp` gets an empty `duringMatchLoop()` method that the tuning OpMode fills in; Main TeleOp RED / BLUE behave the same as before. Tuning guide and code-structure updated; the guide also caught up with the team's launcher tuning (`READY_RPM` 2960, `VELOCITY_F` 15.1, `AUTON_VELOCITY_F` 14.7). Not tested on the robot yet.
+**Launcher Tuning hidden** (#5): `@Disabled` added (decision 052), so only "Main TeleOp Tuning" shows for flywheel tuning. Code kept: delete the `@Disabled` line to bring it back.
